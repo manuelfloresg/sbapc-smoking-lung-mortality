@@ -46,7 +46,7 @@
 3. Create a release:
 
    - tag: `v1.0-submission`
-   - title: `Replication repository for Biostatistics submission`
+   - title: `Replication repository for journal submission`
    - description: include the manuscript title and state that this is the
      submission replication archive.
 
