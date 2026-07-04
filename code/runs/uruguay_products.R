@@ -72,7 +72,12 @@ URUGUAY_SITE_COLORS <- c(
 
 fmt_int <- function(x) {
   x <- suppressWarnings(as.numeric(x))
-  ifelse(is.finite(x), format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE), "")
+  ifelse(is.finite(x), format(round(x), big.mark = "\\,", scientific = FALSE, trim = TRUE), "")
+}
+
+fmt_year <- function(x) {
+  x <- suppressWarnings(as.integer(round(as.numeric(x))))
+  ifelse(is.finite(x), as.character(x), "")
 }
 
 fmt_num <- function(x, digits = 1) {
@@ -1129,10 +1134,10 @@ export_uruguay_horizon_boundaries <- function(run_list,
     row <- h[i, ]
     lines <- c(lines, sprintf("%s & %s & %s & %s & %s \\\\",
                               latex_escape(row$sex_label),
-                              fmt_int(row$end_year_credible),
-                              fmt_int(row$end_year_caution),
-                              fmt_int(row$end_year_risky),
-                              fmt_int(row$max_projection_year_endogenous)))
+                              fmt_year(row$end_year_credible),
+                              fmt_year(row$end_year_caution),
+                              fmt_year(row$end_year_risky),
+                              fmt_year(row$max_projection_year_endogenous)))
   }
   writeLines(c(lines, latex_close()), tex_out, useBytes = TRUE)
   invisible(h)

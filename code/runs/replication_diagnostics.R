@@ -1506,7 +1506,7 @@ latex_scenario_labels <- function() {
 }
 
 fmt_int <- function(x) {
-  ifelse(is.finite(x), formatC(round(x), format = "f", digits = 0, big.mark = ","), "")
+  ifelse(is.finite(x), formatC(round(x), format = "f", digits = 0, big.mark = "\\,"), "")
 }
 
 fmt_num <- function(x, digits = 2) {
