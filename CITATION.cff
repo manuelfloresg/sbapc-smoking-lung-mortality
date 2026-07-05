@@ -5,9 +5,8 @@ authors:
   - family-names: "Flores"
     given-names: "Manuel"
 type: software
-version: "1.0-submission"
-date-released: 2026-06-09
+version: "1.0.3-submission"
+date-released: 2026-07-04
 license: MIT
 abstract: "Replication code and lightweight outputs for the SBAPC simulation study and Uruguay empirical application."
 repository-code: "https://github.com/manuelfloresg/sbapc-smoking-lung-mortality"
-doi: "10.5281/zenodo.20635784"
