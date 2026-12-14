@@ -1,4 +1,5 @@
-# Safe serializer: muffles the known non-fatal warning produced by namespace refs in INLA objects
+# Replication implementation. Effective settings are supplied by configs/.
+
 safe_saveRDS <- function(object, file, ...) {
   withCallingHandlers(
     saveRDS(object, file = file, ...),
@@ -18,10 +19,6 @@ safe_saveRDS <- function(object, file, ...) {
   }
   invisible(file)
 }
-
-# =============================================================
-# 9) Helpers multi-causa: guardado estándar + empaquetado
-# =============================================================
 
 save_all_outputs <- function(res_both,
                              cause_id = NULL,
@@ -49,7 +46,7 @@ save_all_outputs <- function(res_both,
 
     invisible(NULL)
   }
-  # fallbacks para cause_id/label
+
   if (is.null(cause_id) || !length(cause_id) || !nzchar(cause_id)) {
     cause_id <- attr(res_both, "cause_id", exact = TRUE)
     if (is.null(cause_id) || !length(cause_id) || !nzchar(cause_id)) {
@@ -72,14 +69,11 @@ save_all_outputs <- function(res_both,
   static_plots_dir <- file.path(static_dir, "plots")
   dir.create(static_plots_dir, recursive = TRUE, showWarnings = FALSE)
 
-  # Full result object (scenario-specific because projections differ)
   safe_saveRDS(res_both, file.path(scenario_dir, sprintf("%s_res_both.rds", cause_id)))
 
-  # --- Scenario-specific diagnostics useful for downstream tables/figures ---
   .export_external_kernel_diags(res_both$resM, "M", scenario_diag_dir)
   .export_external_kernel_diags(res_both$resF, "F", scenario_diag_dir)
 
-  # --- Static outputs shared across scenarios but still cause-specific ---
   calib_file <- file.path(static_plots_dir, sprintf("%s_Astar_calibration_bothsex.png", cause_id))
   if (!file.exists(calib_file) || isTRUE(overwrite_static)) {
     try(save_ai_calibration_png(res_both, file = calib_file, width = 10, height = 4, dpi = 300), silent = TRUE)
@@ -88,7 +82,6 @@ save_all_outputs <- function(res_both,
   if (!is.null(res_both$resM)) save_apc_plots_for_sex(res_both$resM, file.path(static_plots_dir, "APC_M"), label, "Males", overwrite = overwrite_static)
   if (!is.null(res_both$resF)) save_apc_plots_for_sex(res_both$resF, file.path(static_plots_dir, "APC_F"), label, "Females", overwrite = overwrite_static)
 
-  # --- Scenario-dependent outputs ---
   if (!is.null(res_both$resM)) {
     ggplot2::ggsave(file.path(scenario_plots_dir, sprintf("%s_mort_M.png", cause_id)),
                     plot_projections_mort(res_both$resM, paste0("Cancer mortality for ", label)),
@@ -118,7 +111,6 @@ save_all_outputs <- function(res_both,
     static_plots_dir = static_plots_dir
   ))
 }
-
 
 pack_params <- function(res_both, cause_id, label) {
   out <- list()
@@ -164,7 +156,6 @@ pack_params <- function(res_both, cause_id, label) {
   )
   dplyr::bind_rows(out)
 }
-
 
 .common_horizon_row <- function(h_rows, cause_id, label) {
   h_rows <- tibble::as_tibble(h_rows)
@@ -316,8 +307,6 @@ pack_proj <- function(res_both, cause_id, label) {
   proj_tbl
 }
 
-
-# Suma TOTAL de causas: método normal-approx para IC
 agregar_todas_causas <- function(proj_tbl, method = c("normal","conservador")) {
   method <- match.arg(method)
 
@@ -330,7 +319,7 @@ agregar_todas_causas <- function(proj_tbl, method = c("normal","conservador")) {
       dplyr::filter(.n_causes_present >= expected_causes) %>%
       dplyr::select(-.n_causes_present)
   }
-  
+
   if (method == "normal") {
     by_sex <- proj_tbl %>%
       dplyr::group_by(sex, metric, series, period) %>%
@@ -353,7 +342,7 @@ agregar_todas_causas <- function(proj_tbl, method = c("normal","conservador")) {
         .groups="drop"
       )
   }
-  
+
   total <- by_sex %>%
     dplyr::group_by(metric, series, period) %>%
     dplyr::summarise(
@@ -364,14 +353,10 @@ agregar_todas_causas <- function(proj_tbl, method = c("normal","conservador")) {
     ) %>%
     dplyr::mutate(sex = "T") %>%
     dplyr::select(sex, dplyr::everything())
-  
+
   dplyr::bind_rows(by_sex, total) %>%
     dplyr::arrange(metric, series, sex, period)
 }
-
-
-# =============================================================
-
 
 map_to_cause_id <- function(x) {
   k <- norm_txt(x)
@@ -404,7 +389,7 @@ get_res_both_from_rds <- function(cause,
   id <- map_to_cause_id(cause)
   dir_cause <- file.path(out_dir, paste0("cause_", id))
   if (!dir.exists(dir_cause)) {
-    if (isTRUE(strict)) stop("No existe la carpeta: ", dir_cause, call. = FALSE) else return(NULL)
+    if (isTRUE(strict)) stop("Directory does not exist: ", dir_cause, call. = FALSE) else return(NULL)
   }
   avail <- list.files(dir_cause, pattern = sprintf("^%s_res_both_.*\\.rds$", id), full.names = TRUE)
   target <- list.files(dir_cause, pattern = sprintf("^%s_res_both_%s\\.rds$", id, scenario), full.names = TRUE)

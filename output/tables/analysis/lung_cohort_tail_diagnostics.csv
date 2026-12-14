@@ -1,0 +1,217 @@
+sex,layer,cohort,mean,rule,sex_label
+M,P,2002,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2003,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2004,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2005,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2006,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2007,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2008,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2009,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2010,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2011,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2012,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2013,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2014,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2015,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2016,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2017,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2018,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2019,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2020,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2021,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2022,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2023,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2024,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2025,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2026,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2027,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2028,-0.2557025448845296,CC: constant new-cohort tail,Male
+M,P,2002,-0.2557025448845296,CC: damped new-cohort tail,Male
+M,P,2003,-0.28973691237035837,CC: damped new-cohort tail,Male
+M,P,2004,-0.31696440635902146,CC: damped new-cohort tail,Male
+M,P,2005,-0.3387464015499519,CC: damped new-cohort tail,Male
+M,P,2006,-0.3561719977026962,CC: damped new-cohort tail,Male
+M,P,2007,-0.3701124746248917,CC: damped new-cohort tail,Male
+M,P,2008,-0.38126485616264805,CC: damped new-cohort tail,Male
+M,P,2009,-0.3901867613928532,CC: damped new-cohort tail,Male
+M,P,2010,-0.39732428557701727,CC: damped new-cohort tail,Male
+M,P,2011,-0.40303430492434855,CC: damped new-cohort tail,Male
+M,P,2012,-0.40760232040221356,CC: damped new-cohort tail,Male
+M,P,2013,-0.4112567327845056,CC: damped new-cohort tail,Male
+M,P,2014,-0.41418026269033925,CC: damped new-cohort tail,Male
+M,P,2015,-0.4165190866150061,CC: damped new-cohort tail,Male
+M,P,2016,-0.4183901457547396,CC: damped new-cohort tail,Male
+M,P,2017,-0.41988699306652644,CC: damped new-cohort tail,Male
+M,P,2018,-0.42108447091595586,CC: damped new-cohort tail,Male
+M,P,2019,-0.4220424531954994,CC: damped new-cohort tail,Male
+M,P,2020,-0.42280883901913424,CC: damped new-cohort tail,Male
+M,P,2021,-0.4234219476780421,CC: damped new-cohort tail,Male
+M,P,2022,-0.4239124346051685,CC: damped new-cohort tail,Male
+M,P,2023,-0.4243048241468695,CC: damped new-cohort tail,Male
+M,P,2024,-0.4246187357802303,CC: damped new-cohort tail,Male
+M,P,2025,-0.424869865086919,CC: damped new-cohort tail,Male
+M,P,2026,-0.4250707685322699,CC: damped new-cohort tail,Male
+M,P,2027,-0.42523149128855064,CC: damped new-cohort tail,Male
+M,P,2028,-0.42536006949357524,CC: damped new-cohort tail,Male
+M,I,1987,-0.021179651310460068,Frozen residual tail,Male
+M,I,1988,-0.021179651310460068,Frozen residual tail,Male
+M,I,1989,-0.021179651310460068,Frozen residual tail,Male
+M,I,1990,-0.021179651310460068,Frozen residual tail,Male
+M,I,1991,-0.021179651310460068,Frozen residual tail,Male
+M,I,1992,-0.021179651310460068,Frozen residual tail,Male
+M,I,1993,-0.021179651310460068,Frozen residual tail,Male
+M,I,1994,-0.021179651310460068,Frozen residual tail,Male
+M,I,1995,-0.021179651310460068,Frozen residual tail,Male
+M,I,1996,-0.021179651310460068,Frozen residual tail,Male
+M,I,1997,-0.021179651310460068,Frozen residual tail,Male
+M,I,1998,-0.021179651310460068,Frozen residual tail,Male
+M,I,1999,-0.021179651310460068,Frozen residual tail,Male
+M,I,2000,-0.021179651310460068,Frozen residual tail,Male
+M,I,2001,-0.021179651310460068,Frozen residual tail,Male
+M,I,2002,-0.021179651310460068,Frozen residual tail,Male
+M,I,2003,-0.021179651310460068,Frozen residual tail,Male
+M,I,2004,-0.021179651310460068,Frozen residual tail,Male
+M,I,2005,-0.021179651310460068,Frozen residual tail,Male
+M,I,2006,-0.021179651310460068,Frozen residual tail,Male
+M,I,2007,-0.021179651310460068,Frozen residual tail,Male
+M,I,2008,-0.021179651310460068,Frozen residual tail,Male
+M,I,2009,-0.021179651310460068,Frozen residual tail,Male
+M,I,2010,-0.021179651310460068,Frozen residual tail,Male
+M,I,2011,-0.021179651310460068,Frozen residual tail,Male
+M,I,2012,-0.021179651310460068,Frozen residual tail,Male
+M,I,2013,-0.021179651310460068,Frozen residual tail,Male
+M,M,1987,-0.0934061591120425,Frozen residual tail,Male
+M,M,1988,-0.0934061591120425,Frozen residual tail,Male
+M,M,1989,-0.0934061591120425,Frozen residual tail,Male
+M,M,1990,-0.0934061591120425,Frozen residual tail,Male
+M,M,1991,-0.0934061591120425,Frozen residual tail,Male
+M,M,1992,-0.0934061591120425,Frozen residual tail,Male
+M,M,1993,-0.0934061591120425,Frozen residual tail,Male
+M,M,1994,-0.0934061591120425,Frozen residual tail,Male
+M,M,1995,-0.0934061591120425,Frozen residual tail,Male
+M,M,1996,-0.0934061591120425,Frozen residual tail,Male
+M,M,1997,-0.0934061591120425,Frozen residual tail,Male
+M,M,1998,-0.0934061591120425,Frozen residual tail,Male
+M,M,1999,-0.0934061591120425,Frozen residual tail,Male
+M,M,2000,-0.0934061591120425,Frozen residual tail,Male
+M,M,2001,-0.0934061591120425,Frozen residual tail,Male
+M,M,2002,-0.0934061591120425,Frozen residual tail,Male
+M,M,2003,-0.0934061591120425,Frozen residual tail,Male
+M,M,2004,-0.0934061591120425,Frozen residual tail,Male
+M,M,2005,-0.0934061591120425,Frozen residual tail,Male
+M,M,2006,-0.0934061591120425,Frozen residual tail,Male
+M,M,2007,-0.0934061591120425,Frozen residual tail,Male
+M,M,2008,-0.0934061591120425,Frozen residual tail,Male
+M,M,2009,-0.0934061591120425,Frozen residual tail,Male
+M,M,2010,-0.0934061591120425,Frozen residual tail,Male
+M,M,2011,-0.0934061591120425,Frozen residual tail,Male
+M,M,2012,-0.0934061591120425,Frozen residual tail,Male
+M,M,2013,-0.0934061591120425,Frozen residual tail,Male
+F,P,2002,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2003,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2004,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2005,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2006,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2007,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2008,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2009,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2010,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2011,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2012,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2013,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2014,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2015,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2016,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2017,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2018,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2019,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2020,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2021,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2022,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2023,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2024,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2025,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2026,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2027,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2028,-0.6089164458709511,CC: constant new-cohort tail,Female
+F,P,2002,-0.6089164458709511,CC: damped new-cohort tail,Female
+F,P,2003,-0.6759803536291287,CC: damped new-cohort tail,Female
+F,P,2004,-0.7296314798356707,CC: damped new-cohort tail,Female
+F,P,2005,-0.7725523808009043,CC: damped new-cohort tail,Female
+F,P,2006,-0.8068891015730912,CC: damped new-cohort tail,Female
+F,P,2007,-0.8343584781908407,CC: damped new-cohort tail,Female
+F,P,2008,-0.8563339794850404,CC: damped new-cohort tail,Female
+F,P,2009,-0.8739143805204,CC: damped new-cohort tail,Female
+F,P,2010,-0.887978701348688,CC: damped new-cohort tail,Female
+F,P,2011,-0.899230158011318,CC: damped new-cohort tail,Female
+F,P,2012,-0.9082313233414222,CC: damped new-cohort tail,Female
+F,P,2013,-0.9154322556055056,CC: damped new-cohort tail,Female
+F,P,2014,-0.9211930014167722,CC: damped new-cohort tail,Female
+F,P,2015,-0.9258015980657855,CC: damped new-cohort tail,Female
+F,P,2016,-0.9294884753849962,CC: damped new-cohort tail,Female
+F,P,2017,-0.9324379772403648,CC: damped new-cohort tail,Female
+F,P,2018,-0.9347975787246596,CC: damped new-cohort tail,Female
+F,P,2019,-0.9366852599120954,CC: damped new-cohort tail,Female
+F,P,2020,-0.9381954048620441,CC: damped new-cohort tail,Female
+F,P,2021,-0.9394035208220031,CC: damped new-cohort tail,Female
+F,P,2022,-0.9403700135899702,CC: damped new-cohort tail,Female
+F,P,2023,-0.941143207804344,CC: damped new-cohort tail,Female
+F,P,2024,-0.9417617631758429,CC: damped new-cohort tail,Female
+F,P,2025,-0.9422566074730421,CC: damped new-cohort tail,Female
+F,P,2026,-0.9426524829108015,CC: damped new-cohort tail,Female
+F,P,2027,-0.942969183261009,CC: damped new-cohort tail,Female
+F,P,2028,-0.943222543541175,CC: damped new-cohort tail,Female
+F,I,1987,0.3254361593229349,Frozen residual tail,Female
+F,I,1988,0.3254361593229349,Frozen residual tail,Female
+F,I,1989,0.3254361593229349,Frozen residual tail,Female
+F,I,1990,0.3254361593229349,Frozen residual tail,Female
+F,I,1991,0.3254361593229349,Frozen residual tail,Female
+F,I,1992,0.3254361593229349,Frozen residual tail,Female
+F,I,1993,0.3254361593229349,Frozen residual tail,Female
+F,I,1994,0.3254361593229349,Frozen residual tail,Female
+F,I,1995,0.3254361593229349,Frozen residual tail,Female
+F,I,1996,0.3254361593229349,Frozen residual tail,Female
+F,I,1997,0.3254361593229349,Frozen residual tail,Female
+F,I,1998,0.3254361593229349,Frozen residual tail,Female
+F,I,1999,0.3254361593229349,Frozen residual tail,Female
+F,I,2000,0.3254361593229349,Frozen residual tail,Female
+F,I,2001,0.3254361593229349,Frozen residual tail,Female
+F,I,2002,0.3254361593229349,Frozen residual tail,Female
+F,I,2003,0.3254361593229349,Frozen residual tail,Female
+F,I,2004,0.3254361593229349,Frozen residual tail,Female
+F,I,2005,0.3254361593229349,Frozen residual tail,Female
+F,I,2006,0.3254361593229349,Frozen residual tail,Female
+F,I,2007,0.3254361593229349,Frozen residual tail,Female
+F,I,2008,0.3254361593229349,Frozen residual tail,Female
+F,I,2009,0.3254361593229349,Frozen residual tail,Female
+F,I,2010,0.3254361593229349,Frozen residual tail,Female
+F,I,2011,0.3254361593229349,Frozen residual tail,Female
+F,I,2012,0.3254361593229349,Frozen residual tail,Female
+F,I,2013,0.3254361593229349,Frozen residual tail,Female
+F,M,1987,0.020869109169502725,Frozen residual tail,Female
+F,M,1988,0.020869109169502725,Frozen residual tail,Female
+F,M,1989,0.020869109169502725,Frozen residual tail,Female
+F,M,1990,0.020869109169502725,Frozen residual tail,Female
+F,M,1991,0.020869109169502725,Frozen residual tail,Female
+F,M,1992,0.020869109169502725,Frozen residual tail,Female
+F,M,1993,0.020869109169502725,Frozen residual tail,Female
+F,M,1994,0.020869109169502725,Frozen residual tail,Female
+F,M,1995,0.020869109169502725,Frozen residual tail,Female
+F,M,1996,0.020869109169502725,Frozen residual tail,Female
+F,M,1997,0.020869109169502725,Frozen residual tail,Female
+F,M,1998,0.020869109169502725,Frozen residual tail,Female
+F,M,1999,0.020869109169502725,Frozen residual tail,Female
+F,M,2000,0.020869109169502725,Frozen residual tail,Female
+F,M,2001,0.020869109169502725,Frozen residual tail,Female
+F,M,2002,0.020869109169502725,Frozen residual tail,Female
+F,M,2003,0.020869109169502725,Frozen residual tail,Female
+F,M,2004,0.020869109169502725,Frozen residual tail,Female
+F,M,2005,0.020869109169502725,Frozen residual tail,Female
+F,M,2006,0.020869109169502725,Frozen residual tail,Female
+F,M,2007,0.020869109169502725,Frozen residual tail,Female
+F,M,2008,0.020869109169502725,Frozen residual tail,Female
+F,M,2009,0.020869109169502725,Frozen residual tail,Female
+F,M,2010,0.020869109169502725,Frozen residual tail,Female
+F,M,2011,0.020869109169502725,Frozen residual tail,Female
+F,M,2012,0.020869109169502725,Frozen residual tail,Female
+F,M,2013,0.020869109169502725,Frozen residual tail,Female

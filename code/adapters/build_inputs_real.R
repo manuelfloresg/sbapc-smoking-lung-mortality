@@ -1,26 +1,19 @@
-# 3) Carga de datos y preprocesamiento
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
-# ---------------------------
-# 3A) Mortalidad y población
-# ---------------------------
-# Real-data globals are optional. Simulation replication should source this file
-# without requiring private Uruguay inputs to exist.
 if (all(file.exists(c(PATH_MORT_CSV, PATH_POP_DTA)))) {
   mort_hist <- readr::read_csv(PATH_MORT_CSV, show_col_types = FALSE) %>%
   mutate(
-    causa2_norm = norm_txt(causa2),       # <= normalizado para regex robusto
+    causa2_norm = norm_txt(causa2),
     period = as.integer(año),
     age    = as.integer(edad),
     sex    = factor(ifelse(mujer == 1, "F", "M"), levels = c("M","F")),
     deaths = as.numeric(muertes_suavizadas),
     cohort = period - age,
-    cause  = causa2_norm                  # <= *** NUEVO: garantizamos 'cause' ***
+    cause  = causa2_norm
   ) %>%
-  select(period, age, sex, cause, deaths, cohort) %>%   # <= usamos 'cause'
+  select(period, age, sex, cause, deaths, cohort) %>%
   arrange(sex, period, age)
 
-# === 3A) Mortalidad y población — CARGA DE POBLACIÓN (REEMPLAZO COMPLETO) ===
 pop_raw <- haven::read_dta(PATH_POP_DTA)
 
 nm <- names(pop_raw)
@@ -34,10 +27,8 @@ if (is.na(age_col))  stop("No encuentro columna de edad en la base de población
 if (is.na(sex_col))  stop("No encuentro columna de sexo en la base de población.")
 if (is.na(pop_col))  stop("No encuentro columna de población/exposición en la base de población.")
 
-# Año máximo disponible en el archivo original (aún con su nombre original)
 MAX_POP_YEAR <- max(pop_raw[[year_col]], na.rm = TRUE)
 
-# Si PROJ_TO todavía no existe, usamos MAX_POP_YEAR como tope
 proj_to_lim <- if (exists("PROJ_TO", inherits = FALSE)) min(get("PROJ_TO"), MAX_POP_YEAR) else MAX_POP_YEAR
 
 pop_all <- pop_raw %>%
@@ -69,8 +60,6 @@ if (!"exposure.pop" %in% names(pop_all)) {
   pop_future <- tibble::tibble()
 }
 
-
-# Loader general de mortalidad por causa (usa regex normalizado)
 load_mortality_by_cause <- function(path_csv, cause_regex, pop_all_tbl, cause_id = NA_character_) {
   readr::read_csv(path_csv, show_col_types = FALSE) %>%
     dplyr::mutate(causa2_norm = norm_txt(causa2)) %>%
@@ -84,13 +73,10 @@ load_mortality_by_cause <- function(path_csv, cause_regex, pop_all_tbl, cause_id
     ) %>%
     dplyr::mutate(cohort = period - age) %>%
     dplyr::left_join(pop_all_tbl, by = c("period","age","sex")) %>%
-    { if (any(is.na(.$exposure))) stop("Exposures faltantes en mort_hist para ", cause_regex); . } %>%
+    { if (any(is.na(.$exposure))) stop("Missing mortality-history exposures for ", cause_regex); . } %>%
     dplyr::arrange(sex, period, age)
 }
 
-# ---------------------------
-# 3B) Prevalencia (constructor desde micro)
-# ---------------------------
 build_prev_from_micro_df <- function(micro_df,
                                      sex_sel = c("M","F"),
                                      period_min = 1998, period_max = 2022,
@@ -99,7 +85,7 @@ build_prev_from_micro_df <- function(micro_df,
   sex_sel <- match.arg(sex_sel)
   req <- c("period","age","cohort","sex","fuma","w","d_act","d_12m","d_30d")
   miss <- setdiff(req, names(micro_df))
-  if (length(miss)) stop("Faltan columnas en micro_df: ", paste(miss, collapse = ", "))
+  if (length(miss)) stop("Missing columns in micro_df: ", paste(miss, collapse = ", "))
 
   micro <- micro_df %>%
     transmute(
@@ -228,12 +214,9 @@ diag_prev <- function(df) {
   invisible(df)
 }
 
-# ---------------------------
-# 3C) Incidencia (cáncer pulmón) desde CSV
-# ---------------------------
 load_incidence_lung <- function(path_csv, pop_all_tbl) {
   inc_raw <- readr::read_csv(path_csv, show_col_types = FALSE)
-  
+
   cause_col <- intersect(c("causa","causa2","diagnostico","dx"), names(inc_raw))[1]
   year_col  <- intersect(c("año","anio","ano","year","periodo"), names(inc_raw))[1]
   age_col   <- intersect(c("edad","age"), names(inc_raw))[1]
@@ -241,9 +224,9 @@ load_incidence_lung <- function(path_csv, pop_all_tbl) {
   case_col  <- intersect(c("casos_pred","casos_suavizados","casos","y","n","incid_suavizada","incid_suavizadas","conteo"),
                          names(inc_raw))[1]
   if (any(is.na(c(cause_col, year_col, age_col, sex_col, case_col)))) {
-    stop(sprintf("Incidencia: faltan columnas clave. Disponibles: %s", paste(names(inc_raw), collapse=", ")))
+    stop(sprintf("Incidence input is missing required columns. Available: %s", paste(names(inc_raw), collapse=", ")))
   }
-  
+
   inc_raw %>%
     mutate(causa_norm = str_to_lower(str_trim(.data[[cause_col]]))) %>%
     filter(str_detect(causa_norm, "pulm")) %>%
@@ -262,17 +245,16 @@ load_incidence_lung <- function(path_csv, pop_all_tbl) {
     filter(is.finite(exposure), exposure > 0)
 }
 
-# Loader general de incidencia por causa (usa regex normalizado)
 load_incidence_by_cause <- function(path_csv, cause_regex, pop_all_tbl) {
   inc_raw <- readr::read_csv(path_csv, show_col_types = FALSE)
-  
+
   cause_col <- intersect(c("causa2","causa","diagnostico","dx"), names(inc_raw))[1]
   year_col  <- intersect(c("año","anio","ano","year","periodo"), names(inc_raw))[1]
   age_col   <- intersect(c("edad","age"), names(inc_raw))[1]
   sex_col   <- intersect(c("mujer","sexo","sex"), names(inc_raw))[1]
   case_col  <- intersect(c("casos_pred","casos_suavizados","casos","y","n",
                            "incid_suavizada","incid_suavizadas","conteo"), names(inc_raw))[1]
-  
+
   inc_raw %>%
     dplyr::mutate(causa_norm = norm_txt(.data[[cause_col]])) %>%
     dplyr::filter(stringr::str_detect(causa_norm, cause_regex)) %>%
@@ -294,13 +276,6 @@ load_incidence_by_cause <- function(path_csv, cause_regex, pop_all_tbl) {
     dplyr::arrange(sex, period, age)
 }
 
-
-# =============================================================
-
-
-# ---------------------------
-# 3D) Contrato de inputs estandarizado
-# ---------------------------
 make_bapc_inputs <- function(mort_hist_tbl,
                              pop_all_tbl,
                              inc_hist_tbl = NULL,
@@ -324,7 +299,7 @@ validate_bapc_inputs <- function(inputs) {
   stopifnot(is.list(inputs))
   req <- c("mort_hist_tbl", "pop_all_tbl")
   miss <- req[!req %in% names(inputs)]
-  if (length(miss)) stop("Faltan componentes en inputs: ", paste(miss, collapse = ", "))
+  if (length(miss)) stop("Missing input components: ", paste(miss, collapse = ", "))
   if (!is.data.frame(inputs$mort_hist_tbl) || nrow(inputs$mort_hist_tbl) == 0) stop("inputs$mort_hist_tbl debe ser un data.frame no vacío.")
   if (!is.data.frame(inputs$pop_all_tbl) || nrow(inputs$pop_all_tbl) == 0) stop("inputs$pop_all_tbl debe ser un data.frame no vacío.")
   invisible(inputs)

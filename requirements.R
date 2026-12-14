@@ -1,4 +1,4 @@
-# Required packages for the SBAPC replication repository.
+# Replication implementation. Effective settings are supplied by configs/.
 
 cran_packages <- c(
   "sn",
@@ -20,7 +20,10 @@ cran_packages <- c(
   "stringi",
   "future",
   "future.apply",
-  "svglite"
+  "svglite",
+  "jsonlite",
+  "akima",
+  "digest"
 )
 
 inla_package <- "INLA"

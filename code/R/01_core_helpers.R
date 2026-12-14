@@ -1,7 +1,5 @@
-# 2) Helpers (utilidades generales)
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
-# A partir del último año observado calcula horizonte y años futuros
 proj_horizon <- function(last_hist_year, proj_to = PROJ_TO) {
   if (proj_to < last_hist_year + 1)
     stop("proj_to debe ser >= último observado + 1")
@@ -9,11 +7,9 @@ proj_horizon <- function(last_hist_year, proj_to = PROJ_TO) {
   list(n_ahead = length(yrs), years = yrs)
 }
 
-# Filtro práctico por año máximo (para tablas o plots)
 clip_to_proj <- function(df, year_var = "period", proj_to = PROJ_TO) {
   df[df[[year_var]] <= proj_to, , drop = FALSE]
 }
-
 
 .bapc_verbose <- function(..., verbose = BAPC_VERBOSE) {
   if (isTRUE(verbose)) message(...)
@@ -25,10 +21,6 @@ clip_to_proj <- function(df, year_var = "period", proj_to = PROJ_TO) {
   invisible(NULL)
 }
 
-
-
-# Exposure-weighted annual Lexis/border diagnostics used to define the
-# endogenous reporting horizon for projected outputs.
 make_projection_horizon_year_diag <- function(border_df, exposure_col = NULL) {
   if (!is.data.frame(border_df) || !nrow(border_df)) {
     return(tibble::tibble())
@@ -207,7 +199,6 @@ kish_neff <- function(w) { s1 <- sum(w); s2 <- sum(w^2); if (s2 <= 0) return(0);
 
 pc_hyper <- function(u, a) list(prec = list(prior = "pc.prec", param = c(u, a)))
 
-
 .beta_postfit_transform <- function(beta_raw, rule = BETA_P_POSTFIT_RULE) {
   rule <- match.arg(rule, choices = c("floor0", "softplus", "identity"))
   if (length(beta_raw) == 0 || !is.finite(beta_raw)) {
@@ -226,8 +217,6 @@ pc_hyper <- function(u, a) list(prec = list(prior = "pc.prec", param = c(u, a)))
   .beta_postfit_transform(beta_raw = beta_raw, rule = rule)$eff
 }
 
-
-# ---------- Forecast γ^P y otros coeficientes APC
 .forecast_apc_tail <- function(levels_hist, values_hist, future_levels,
                                method = c("freeze", "arima", "trend", "damped_trend"),
                                arima_args = list(stepwise = FALSE, approximation = FALSE, seasonal = FALSE),
@@ -236,59 +225,59 @@ pc_hyper <- function(u, a) list(prec = list(prior = "pc.prec", param = c(u, a)))
                                damping = COHORT_FC_DAMPING) {
   method <- match.arg(method)
   trend_type <- match.arg(trend_type)
-  
+
   levels_hist <- suppressWarnings(as.numeric(levels_hist))
   values_hist <- suppressWarnings(as.numeric(values_hist))
   future_levels <- suppressWarnings(as.numeric(future_levels))
-  
+
   keep_hist <- is.finite(levels_hist) & is.finite(values_hist)
   levels_hist <- levels_hist[keep_hist]
   values_hist <- values_hist[keep_hist]
   if (!length(future_levels)) return(numeric(0))
   if (!length(levels_hist)) return(rep(0, length(future_levels)))
-  
+
   ord <- order(levels_hist)
   levels_hist <- levels_hist[ord]
   values_hist <- values_hist[ord]
-  
+
   last_val <- tail(values_hist, 1)
   h <- length(future_levels)
-  
+
   if (method == "freeze") {
     return(rep(as.numeric(last_val), h))
   }
-  
+
   yts <- ts(values_hist, start = min(levels_hist), frequency = 1)
-  
+
   if (method == "arima") {
     fit <- do.call(forecast::auto.arima, c(list(yts), arima_args))
     fc <- forecast::forecast(fit, h = h)$mean
     return(as.numeric(fc))
   }
-  
+
   if (method == "trend") {
     fit <- StructTS(yts, type = trend_type)
     pr <- predict(fit, n.ahead = h)$pred
     return(as.numeric(pr))
   }
-  
+
   k <- suppressWarnings(as.integer(window))[1]
   if (!is.finite(k) || k < 2L) k <- 2L
   k <- min(k, length(values_hist))
   xk <- tail(levels_hist, k)
   yk <- tail(values_hist, k)
-  
+
   if (length(unique(xk)) < 2L) {
     slope <- 0
   } else {
     slope <- tryCatch(unname(stats::coef(stats::lm(yk ~ xk))[2]), error = function(e) NA_real_)
     if (!is.finite(slope)) slope <- 0
   }
-  
+
   delta <- suppressWarnings(as.numeric(damping))[1]
   if (!is.finite(delta)) delta <- 0.8
   delta <- max(min(delta, 1), 0)
-  
+
   increments <- slope * cumsum(delta ^ (seq_len(h) - 1L))
   as.numeric(last_val + increments)
 }
@@ -315,12 +304,12 @@ forecast_gammaP <- function(gammaP_hist_df, cohorts_future,
   trend_type <- match.arg(trend_type)
   h <- length(cohorts_future)
   if (h <= 0) return(tibble(cohort = integer(0), gammaP = numeric(0)))
-  
+
   g <- gammaP_hist_df %>% dplyr::arrange(cohort)
   hist_levels <- suppressWarnings(as.numeric(g$cohort))
   hist_values <- suppressWarnings(as.numeric(g$gammaP))
   future_levels <- suppressWarnings(as.numeric(cohorts_future))
-  
+
   fc <- .forecast_apc_tail(
     levels_hist = hist_levels,
     values_hist = hist_values,
@@ -331,11 +320,10 @@ forecast_gammaP <- function(gammaP_hist_df, cohorts_future,
     window = window,
     damping = damping
   )
-  
+
   tibble::tibble(cohort = future_levels, gammaP = fc)
 }
 
-# Ajusta γ^P futuro según el escenario (cohortes no observadas)
 adjust_gammaP_future <- function(gammaP_hist_df, gammaP_fut_df,
                                  scenario = PREV_SCENARIO,
                                  annual_rate = PREV_ANNUAL_RATE,
@@ -345,11 +333,11 @@ adjust_gammaP_future <- function(gammaP_hist_df, gammaP_fut_df,
                                  base_year = PREV_BASE_YEAR) {
   if (!nrow(gammaP_fut_df)) return(gammaP_fut_df)
   gammaP_fut_df <- gammaP_fut_df %>% arrange(cohort)
-  
+
   if (identical(scenario, "freeze")) {
     last_val <- tail(gammaP_hist_df$gammaP[order(gammaP_hist_df$cohort)], 1)
     gammaP_fut_df$gammaP <- last_val
-    
+
   } else if (scenario %in% c("up1pc","down1pc","down3pc")) {
     step <- if (identical(scenario, "up1pc")) {
       abs(annual_rate_up %||% annual_rate)
@@ -358,16 +346,14 @@ adjust_gammaP_future <- function(gammaP_hist_df, gammaP_fut_df,
     } else {
       -abs(annual_rate_down3)
     }
-    k <- pmax(0, gammaP_fut_df$cohort - base_year)  # años desde 2022
-    # odds_t = odds_ref * (1+step)^k  =>  logit shift = k*log(1+step)
+    k <- pmax(0, gammaP_fut_df$cohort - base_year)
+
     gammaP_fut_df$gammaP <- gammaP_fut_df$gammaP + k * log1p(step)
   }
-  # "quit": no tocamos γ^P aquí; se maneja poniendo z_prev = 0 en futuro
+
   gammaP_fut_df
 }
 
-
-# ---------- Infraestructura v1 del nuevo canal PREV -> INC (stock/flow por cohorte)
 prev_inc_channel_assumptions <- function() {
   tibble::tribble(
     ~assumption_id, ~label, ~description,
@@ -383,7 +369,7 @@ prev_inc_channel_assumptions <- function() {
 get_prev_inc_quit_horizon <- function(cause_id = NA_character_, sex = NA_character_, fallback = QUIT_A_I_MAX) {
   fb <- suppressWarnings(as.integer(fallback))[1]
   if (is.finite(fb) && fb > 0L) return(fb)
-  
+
   if (exists("risk_reversal_schedule_tbl", inherits = TRUE) && exists("normalize_rr_schedule_site", inherits = TRUE)) {
     site <- tryCatch(normalize_rr_schedule_site(cause_id), error = function(e) NA_character_)
     sx <- .normalize_rr_lookup_sex(sex)
@@ -396,20 +382,9 @@ get_prev_inc_quit_horizon <- function(cause_id = NA_character_, sex = NA_charact
       if (length(yrs)) return(max(yrs, na.rm = TRUE))
     }
   }
-  
-  # Ultimate fallback to QUIT_A_I_MAX (L_q from paper logic)
+
   as.integer(fallback %||% QUIT_A_I_MAX %||% 50L)
 }
-
-# =========================================================
-# Hard-coded excess-risk reversal schedules after smoking cessation
-# Target quantity:
-#   w(s) = (RR(s) - 1) / (RR(0) - 1)
-# Curated for model use:
-# - non-negative
-# - non-increasing in years since quit
-# - linear interpolation between anchors, clamped at endpoints
-# =========================================================
 
 risk_reversal_schedule_tbl <- function() {
   tibble::tribble(
@@ -529,15 +504,14 @@ normalize_rr_schedule_site <- function(cause_id) {
 
 get_risk_reversal_w <- function(cause_id = NULL, sex = NULL, years_since_quit = 0, half_life = QUIT_HALF_LIFE) {
   t <- suppressWarnings(as.numeric(years_since_quit))
-  
-  # Try table lookup first
+
   site <- normalize_rr_schedule_site(cause_id)
   sx <- toupper(substr(as.character(sex)[1], 1, 1))
   tab <- risk_reversal_schedule_tbl()
   sub <- tab[tab$site == site & tab$sex == sx, , drop = FALSE]
-  
+
   if (nrow(sub) > 0) {
-    # Linear interpolation from table
+
     sub <- sub[order(sub$years_since_quit), , drop = FALSE]
     x_coords <- as.numeric(sub$years_since_quit)
     y_coords <- pmax(0, pmin(1, as.numeric(sub$w_remaining)))
@@ -545,8 +519,7 @@ get_risk_reversal_w <- function(cause_id = NULL, sex = NULL, years_since_quit = 
     out <- stats::approx(x = x_coords, y = y_coords, xout = t, method = "linear", rule = 2, ties = "ordered")$y
     return(pmin(pmax(as.numeric(out), 0), 1))
   }
-  
-  # Fallback to Exponential decay: weight = 2^(-t/hl)
+
   hl <- suppressWarnings(as.numeric(half_life))[1]
   if (!is.finite(hl) || hl <= 0) hl <- 2.0
   out <- exp(-log(2) * t / hl)
@@ -554,15 +527,14 @@ get_risk_reversal_w <- function(cause_id = NULL, sex = NULL, years_since_quit = 
 }
 
 .prev_rr_schedule_vec <- function(cause_id, sex, L_q) {
-  # Robust handling of horizon
+
   L_q_val <- suppressWarnings(as.integer(L_q))[1]
   if (is.na(L_q_val)) L_q_val <- suppressWarnings(as.integer(get_prev_inc_quit_horizon(cause_id, sex)))
   if (is.na(L_q_val)) L_q_val <- 50L
-  
+
   L_q <- max(0L, L_q_val)
   if (L_q <= 0L) return(numeric(0))
-  # Use seq(0, L_q - 1) instead of seq_len(L_q) to include year 0 (w=1)
-  # This avoids the immediate jump at the 2022/2023 boundary when p_curr changes.
+
   out <- get_risk_reversal_w(cause_id = cause_id, sex = sex, years_since_quit = seq(0, L_q - 1))
   out <- pmax(0, pmin(1, as.numeric(out)))
   out[!is.finite(out)] <- 0
@@ -583,7 +555,6 @@ get_risk_reversal_w <- function(cause_id = NULL, sex = NULL, years_since_quit = 
   }
   out
 }
-
 
 .prev_fixed_anchor <- function(fit_prev, prev_inla = NULL) {
   if (is.null(prev_inla)) prev_inla <- tryCatch(fit_prev$.args$data, error = function(e) NULL)
@@ -630,7 +601,7 @@ get_risk_reversal_w <- function(cause_id = NULL, sex = NULL, years_since_quit = 
   beta1 <- dplyr::coalesce(as.numeric(beta1), 0)
   beta2 <- dplyr::coalesce(as.numeric(beta2), 0)
   out <- beta1 * t + beta2 * (t^2)
-  dplyr::coalesce(as.numeric(out), 0) # Blindaje final contra NAs en tendencia
+  dplyr::coalesce(as.numeric(out), 0)
 }
 
 .prev_hist_surface_from_fit <- function(fit_prev, prev_inla = NULL) {
@@ -754,6 +725,39 @@ backcast_gammaP <- function(gammaP_hist_df, cohorts_past, method = c('freeze_old
     dplyr::arrange(value)
 }
 
+complete_prev_period_effect <- function(per_re_hist) {
+  stopifnot(all(c("period", "period_eff") %in% names(per_re_hist)))
+  z <- as.data.frame(per_re_hist[, c("period", "period_eff")])
+  z <- z[order(z$period), , drop = FALSE]
+  if (!nrow(z) || any(!is.finite(z$period)) || any(!is.finite(z$period_eff))) {
+    stop("Finite fitted prevalence period effects are required.", call. = FALSE)
+  }
+  if (anyDuplicated(z$period)) stop("Duplicate fitted prevalence period years.", call. = FALSE)
+  years <- seq.int(min(z$period), max(z$period))
+  eff <- if (nrow(z) == 1L) rep(z$period_eff[1], length(years)) else {
+    stats::approx(z$period, z$period_eff, xout = years,
+                  method = "linear", rule = 2, ties = "ordered")$y
+  }
+  data.frame(period = as.integer(years), period_eff = as.numeric(eff))
+}
+
+assert_future_incidence_age_support <- function(pop_all, historical_ages,
+                                                age_min, age_max, last_year,
+                                                stage = "incidence") {
+  stopifnot(all(c("age", "period") %in% names(pop_all)))
+  take <- is.finite(pop_all$age) & is.finite(pop_all$period) &
+    pop_all$age >= age_min & pop_all$age <= age_max & pop_all$period > last_year
+  future_ages <- pop_all$age[take]
+  missing <- sort(unique(future_ages[is.na(match(future_ages, historical_ages))]))
+  if (length(missing)) {
+    stop(sprintf(
+      "%s: future incidence ages absent from historical support: %s. Complete the training age support explicitly or restrict projection ages; age_id=NA must not become a zero age effect.",
+      stage, paste(missing, collapse = ", ")
+    ), call. = FALSE)
+  }
+  invisible(TRUE)
+}
+
 build_prev_current_surface_for_inc <- function(target_grid,
                                                fit_prev,
                                                prev_inla = NULL,
@@ -777,7 +781,7 @@ build_prev_current_surface_for_inc <- function(target_grid,
   }
   req <- c('age', 'period')
   miss <- setdiff(req, names(target_grid))
-  if (length(miss)) stop('build_prev_current_surface_for_inc: faltan columnas: ', paste(miss, collapse = ', '))
+  if (length(miss)) stop('build_prev_current_surface_for_inc: missing columns: ', paste(miss, collapse = ', '))
   target_grid <- tibble::as_tibble(target_grid)
   if (!'sex' %in% names(target_grid)) target_grid$sex <- sex_sel %||% NA_character_
   if (!'cohort' %in% names(target_grid)) target_grid$cohort <- target_grid$period - target_grid$age
@@ -797,11 +801,11 @@ build_prev_current_surface_for_inc <- function(target_grid,
     dplyr::rename(age = value, age_eff = eff)
   per_re_hist <- .prev_extract_random_mean(tryCatch(fit_prev$summary.random$period_id, error = function(e) NULL), lev_per) %>%
     dplyr::rename(period = value, period_eff = eff)
+  per_re_hist <- complete_prev_period_effect(per_re_hist)
   coh_hist <- .prev_extract_random_mean(tryCatch(fit_prev$summary.random$cohort_id, error = function(e) NULL), lev_coh) %>%
     dplyr::rename(cohort = value, cohort_eff = eff) %>%
     dplyr::arrange(cohort)
 
-  # cohorts needed on PREV support ages only
   support_target <- target_grid %>% dplyr::filter(age >= age_min_p, age <= age_max_p)
   cohorts_needed <- sort(unique(suppressWarnings(as.integer(support_target$cohort))))
   if (!length(cohorts_needed)) cohorts_needed <- sort(unique(suppressWarnings(as.integer(target_grid$cohort))))
@@ -877,8 +881,6 @@ build_prev_current_surface_for_inc <- function(target_grid,
                                      'within_prev_observed_support.fill', 'within_prev_support.fill', 'prev_scenario_name.fill', 'prev_scenario_applied.fill')))
   }
 
-
-
   out <- target_grid %>% dplyr::left_join(
     support_grid %>% dplyr::select(.row_id_prev_current, p_cur, prev_source,
                                    within_prev_age_support, within_prev_period_support,
@@ -899,8 +901,8 @@ build_prev_current_surface_for_inc <- function(target_grid,
   } else {
     trend_type
   }
-  completion_mode <- if (completion_mode %in% c("apc_posterior", "damped_apc", "constant_boundary")) completion_mode else "legacy"
-  if (!identical(completion_mode, "legacy")) {
+  completion_mode <- if (completion_mode %in% c("apc_posterior", "damped_apc", "constant_boundary")) completion_mode else "uncompleted"
+  if (!identical(completion_mode, "uncompleted")) {
     age_ext <- .prev_extend_effect(age_re, "age", "age_eff", out$age,
                                    mode = completion_mode, trend_type = completion_trend_type,
                                    window = edge_completion_window, damping = edge_completion_damping) %>%
@@ -1047,10 +1049,6 @@ build_prev_current_surface_for_inc <- function(target_grid,
     )
   }
 
-  # (Scenario applied at support_grid level for consistent stock-model history)
-
-
-  # --- APLICAR ESCENARIO AL FINAL (afecta a todas las edades y fuentes) ---
   if (!is.null(prev_cfg) && identical(prev_cfg$axis, 'period')) {
     scen_prev <- tryCatch(normalize_prev_scenario_name(prev_cfg$scenario), error = function(e) 'freeze')
     k_prev <- pmax(0L, suppressWarnings(as.integer(out$period)) - suppressWarnings(as.integer(prev_cfg$base_year))[1])
@@ -1091,26 +1089,26 @@ build_prev_current_surface_for_inc <- function(target_grid,
 .calculate_stock_former_q_eff <- function(p_cur_vec, w_vec, L_q, return_all = FALSE) {
   L_q <- max(0L, suppressWarnings(as.integer(L_q))[1])
   if (!is.finite(L_q)) L_q <- 0L
-  
+
   n <- length(p_cur_vec)
   if (n == 0) return(numeric(0))
-  
+
   former <- if (L_q > 0) matrix(0, nrow = n, ncol = L_q) else NULL
   q_eff <- rep(NA_real_, n)
-  
+
   p0 <- pmin(pmax(as.numeric(p_cur_vec[1]), 0), 1)
   q_eff[1] <- p0
-  
+
   if (n >= 2) {
     for (i in 2:n) {
       p_prev <- pmin(pmax(as.numeric(p_cur_vec[i - 1]), 0), 1)
       p_now  <- pmin(pmax(as.numeric(p_cur_vec[i]), 0), 1)
       dlt <- p_now - p_prev
-      
+
       aged_former <- if (L_q > 0) {
         c(max(-dlt, 0), former[i - 1, seq_len(max(L_q - 1, 1))])[seq_len(L_q)]
       } else numeric(0)
-      
+
       if (isTRUE(dlt > 0)) {
         prev_sum_former <- if (L_q > 0) sum(former[i - 1, ], na.rm = TRUE) else 0
         never_prev <- max(0, 1 - p_prev - prev_sum_former)
@@ -1125,7 +1123,7 @@ build_prev_current_surface_for_inc <- function(target_grid,
       q_eff[i] <- p_now + sum_w_former
     }
   }
-  
+
   if (isTRUE(return_all)) {
     p_former_total <- if (L_q > 0) rowSums(former, na.rm = TRUE) else rep(0, n)
     p_never <- pmax(0, 1 - p_cur_vec - p_former_total)
@@ -1138,9 +1136,9 @@ build_prev_current_surface_for_inc <- function(target_grid,
       p_never = p_never
     ))
   }
-  
+
   q_eff <- pmin(pmax(q_eff, 0), 1)
-  q_eff[!is.finite(q_eff)] <- p_cur_vec[!is.finite(q_eff)] # Fallback to current if error
+  q_eff[!is.finite(q_eff)] <- p_cur_vec[!is.finite(q_eff)]
   q_eff
 }
 
@@ -1162,7 +1160,7 @@ build_prev_rr_offset_stock_for_inc <- function(df_inc_grid,
                                                return_internal = FALSE) {
   req <- c('age', 'period')
   miss <- setdiff(req, names(df_inc_grid))
-  if (length(miss)) stop('build_prev_rr_offset_stock_for_inc: faltan columnas: ', paste(miss, collapse = ', '))
+  if (length(miss)) stop('build_prev_rr_offset_stock_for_inc: missing columns: ', paste(miss, collapse = ', '))
   if (is.null(prev_cfg)) prev_cfg <- make_prev_config()
   grid <- tibble::as_tibble(df_inc_grid)
   if (!'sex' %in% names(grid)) grid$sex <- sex_sel %||% NA_character_
@@ -1182,9 +1180,9 @@ build_prev_rr_offset_stock_for_inc <- function(df_inc_grid,
     cohort_window <- gsx %>%
       dplyr::group_by(sex, cohort) %>%
       dplyr::summarise(
-        # age_min_p is usually 20. We can't go below that.
+
         age_min_need = max(age_min_p, min(age, na.rm = TRUE) - L_q, na.rm = TRUE),
-        age_max_need = max(age, na.rm = TRUE), 
+        age_max_need = max(age, na.rm = TRUE),
         .groups = 'drop'
       ) %>%
       dplyr::filter(is.finite(age_min_need), is.finite(age_max_need))
@@ -1212,7 +1210,7 @@ build_prev_rr_offset_stock_for_inc <- function(df_inc_grid,
     )
 
     w_vec <- .prev_rr_schedule_vec(cause_id = cause_id, sex = sx, L_q = L_q)
-    
+
     state_all <- prev_surface %>%
       dplyr::arrange(sex, cohort, age) %>%
       dplyr::group_by(sex, cohort) %>%
@@ -1237,7 +1235,6 @@ build_prev_rr_offset_stock_for_inc <- function(df_inc_grid,
   dplyr::bind_rows(res_list) %>% dplyr::arrange(.row_id_prev_stock) %>% dplyr::select(-.row_id_prev_stock)
 }
 
-# ---------- Anti-"esquinas" (pesos de cobertura para RW1 de cohorte)
 cohort_coverage_weights <- function(df, coh_var = "cohort", age_var = "age") {
   df %>% distinct(.data[[coh_var]], .data[[age_var]]) %>% count(.data[[coh_var]], name = "n_age") %>%
     mutate(w = n_age / max(n_age))
@@ -1247,9 +1244,8 @@ make_Q_rw1_weighted <- function(nC, w) {
   t(D) %*% W %*% D
 }
 
-# ---------- Garantizar que existe variable exposición
 ensure_exposure <- function(df) {
-  # Busca cualquier columna plausible de exposición y la normaliza a 'exposure'
+
   exp_cols <- intersect(c("exposure","exposure.x","exposure.y","poblacion","E"), names(df))
   if (length(exp_cols) == 0)
     stop("No encuentro columna de exposición en el data.frame pasado.")
@@ -1258,11 +1254,10 @@ ensure_exposure <- function(df) {
     dplyr::select(-dplyr::any_of(setdiff(exp_cols, "exposure")))
 }
 
-# ---- Calibración del lag Incidencia -> Mortalidad
 choose_inc_lag <- function(mort_hist, inc_rates_hist,
                            ages_use = 40:89, Lmax = 15, Da = 0) {
   mh <- mort_hist %>% dplyr::filter(age %in% ages_use)
-  
+
   best <- list(dev = Inf, L = 0)
   for (L in 0:Lmax) {
     df <- mh %>%
@@ -1270,18 +1265,17 @@ choose_inc_lag <- function(mort_hist, inc_rates_hist,
       dplyr::left_join(inc_rates_hist %>% dplyr::rename(rate = rate_hat),
                        by = c("ageL" = "age", "perL" = "period", "sex")) %>%
       dplyr::filter(is.finite(rate), rate > 0)
-    
+
     if (nrow(df) < 200) next
-    
+
     fit <- stats::glm(deaths ~ 1 + offset(log(exposure) + log(rate)),
                       family = stats::poisson(), data = df)
-    
+
     if (fit$deviance < best$dev) best <- list(dev = fit$deviance, L = L)
   }
   best$L
 }
 
-# ---- Crear tendencias polinómicas
 make_trend_vars <- function(period, center, degree = 1, prefix = "") {
   t  <- if (degree >= 1) (period - center) else 0
   t2 <- if (degree >= 2) (period - center)^2 else 0
@@ -1297,18 +1291,13 @@ apply_trend_scenario_future <- function(period, last_hist, center, degree = 1,
   scenario <- match.arg(scenario)
   base <- dplyr::case_when(
     scenario == "freeze"   ~ make_trend_vars(last_hist, center, degree, prefix),
-    TRUE                   ~ make_trend_vars(period,    center, degree, prefix) # "continue"/"delta"
+    TRUE                   ~ make_trend_vars(period,    center, degree, prefix)
   )
   off <- if (scenario == "delta") log1p(delta) * pmax(0, period - last_hist) else 0
   base[[paste0(prefix,"tech_offset")]] <- off
   base
 }
 
-# Pronóstico del efecto APC (cohorte/período) y descomposición del offset futuro
-# en dos piezas:
-#   signal   = pronóstico futuro del componente centrado
-#   recenter = ajuste constante respecto del último histórico (=-último histórico centrado)
-# de modo que: offset = signal + recenter
 build_coef_fc_components <- function(summary_df, levels_vec, fut_levels,
                                      method = c("freeze", "arima", "trend", "damped_trend"),
                                      ref_levels = pmin(pmax(fut_levels, min(levels_vec, na.rm = TRUE)), max(levels_vec, na.rm = TRUE)),
@@ -1320,19 +1309,19 @@ build_coef_fc_components <- function(summary_df, levels_vec, fut_levels,
   if (h <= 0) {
     return(list(signal = rep(0, 0), recenter = rep(0, 0), offset = rep(0, 0), ref = numeric(0), fc = numeric(0)))
   }
-  
+
   ord <- order(levels_vec[summary_df$ID])
   hist_levels <- suppressWarnings(as.numeric(levels_vec[summary_df$ID][ord]))
   hist_values <- suppressWarnings(as.numeric(summary_df$mean[ord]))
   hist_values <- hist_values - mean(hist_values)
-  
+
   fut_levels <- suppressWarnings(as.numeric(fut_levels))
   ref_levels <- suppressWarnings(as.numeric(ref_levels))
-  
+
   signal <- .lookup_apc_hist_effect(hist_levels, hist_values, fut_levels)
   need_hi <- is.na(signal) & is.finite(fut_levels) & fut_levels > max(hist_levels, na.rm = TRUE)
   need_lo <- is.na(signal) & is.finite(fut_levels) & fut_levels < min(hist_levels, na.rm = TRUE)
-  
+
   if (any(need_hi)) {
     hi_levels <- sort(unique(fut_levels[need_hi]))
     hi_fc <- .forecast_apc_tail(
@@ -1349,18 +1338,17 @@ build_coef_fc_components <- function(summary_df, levels_vec, fut_levels,
   if (any(need_lo)) {
     signal[need_lo] <- hist_values[1]
   }
-  
+
   ref <- .lookup_apc_hist_effect(hist_levels, hist_values, ref_levels)
   ref[is.na(ref) & is.finite(ref_levels) & ref_levels > max(hist_levels, na.rm = TRUE)] <- tail(hist_values, 1)
   ref[is.na(ref) & is.finite(ref_levels) & ref_levels < min(hist_levels, na.rm = TRUE)] <- hist_values[1]
   ref[is.na(ref)] <- tail(hist_values, 1)
-  
+
   recenter <- -ref
   offset <- signal + recenter
   list(signal = as.numeric(signal), recenter = as.numeric(recenter), offset = as.numeric(offset), ref = as.numeric(ref), fc = as.numeric(signal))
 }
 
-# Compatibilidad hacia atrás: devuelve el offset total legacy.
 build_coef_fc_offset <- function(summary_df, levels_vec, fut_levels,
                                  method = c("freeze", "arima", "trend", "damped_trend"),
                                  ref_levels = pmin(pmax(fut_levels, min(levels_vec, na.rm = TRUE)), max(levels_vec, na.rm = TRUE)),
@@ -1392,7 +1380,7 @@ apply_mort_cohort_fc_posthoc <- function(pred_df,
                                          damping = COHORT_FC_DAMPING) {
   if (!isTRUE(enabled) || !is.data.frame(pred_df) || !nrow(pred_df)) return(pred_df)
   if (is.null(summary_df) || !is.data.frame(summary_df) || !nrow(summary_df)) return(pred_df)
-  
+
   parts <- build_coef_fc_components(
     summary_df = summary_df,
     levels_vec = levels_vec,
@@ -1403,12 +1391,12 @@ apply_mort_cohort_fc_posthoc <- function(pred_df,
     window = window,
     damping = damping
   )
-  
+
   out <- pred_df
   hist_flag <- if ("hist_flag" %in% names(out)) isTRUE(FALSE) | out$hist_flag else rep(FALSE, nrow(out))
   adj <- exp(ifelse(hist_flag, 0, dplyr::coalesce(parts$offset, 0)))
-  
-  for (nm in c("mu_hat", "mu_lwr", "mu_upr", "mu_hat_legacy")) {
+
+  for (nm in c("mu_hat", "mu_lwr", "mu_upr", "mu_hat_lp")) {
     if (nm %in% names(out)) out[[nm]] <- as.numeric(out[[nm]]) * adj
   }
   for (nm in c("eta_lp_hat", "eta_lp_lwr", "eta_lp_upr")) {
@@ -1417,7 +1405,7 @@ apply_mort_cohort_fc_posthoc <- function(pred_df,
   if (all(c("mu_hat", "offset_total") %in% names(out))) out$eta_resid_hat <- log(pmax(as.numeric(out$mu_hat), 1e-12)) - as.numeric(out$offset_total)
   if (all(c("mu_lwr", "offset_total") %in% names(out))) out$eta_resid_lwr <- log(pmax(as.numeric(out$mu_lwr), 1e-12)) - as.numeric(out$offset_total)
   if (all(c("mu_upr", "offset_total") %in% names(out))) out$eta_resid_upr <- log(pmax(as.numeric(out$mu_upr), 1e-12)) - as.numeric(out$offset_total)
-  
+
   out$cohort_fc_target <- suppressWarnings(as.numeric(target_levels))
   out$cohort_fc_ref_level <- suppressWarnings(as.numeric(ref_levels))
   out$cohort_fc_signal <- parts$signal
@@ -1447,7 +1435,6 @@ apply_coef_fc_recenter_lock <- function(recenter,
   recenter
 }
 
-
 apply_coef_fc_lock <- function(off,
                                mode = INC_COEF_FC_LOCK_MODE,
                                fixed_value = INC_COEF_FC_LOCK_VALUE) {
@@ -1466,7 +1453,6 @@ apply_coef_fc_lock <- function(off,
   warning(sprintf("apply_coef_fc_lock: modo desconocido '%s'; se deja sin cambios.", mode))
   off
 }
-
 
 apply_inc_coef_fc_posthoc_lock <- function(grid_all,
                                            last_hist_year,
@@ -1511,9 +1497,6 @@ apply_inc_coef_fc_posthoc_lock <- function(grid_all,
   out
 }
 
-
-
-# ---- Diagnóstico explícito del borde en incidencia futura ----
 make_incidence_border_diag <- function(df_future, lev_per, lev_coh, hist_df = NULL, last_hist_year = NULL) {
   if (!is.data.frame(df_future) || !nrow(df_future)) {
     return(tibble::tibble())
@@ -1620,12 +1603,10 @@ summarise_incidence_border_diag <- function(border_df, exposure_col = NULL) {
     dplyr::arrange(sex, horizon_block)
 }
 
-# --- ORTOGONALIDAD RW2(period) vs tendencia ----
 make_slope_constr <- function(levels_vec, center) {
   t <- levels_vec - center
-  list(A = matrix(t, nrow = 1), e = 0)   # impone sum(t_c * gamma_t) = 0
+  list(A = matrix(t, nrow = 1), e = 0)
 }
-
 
 normalize_cause_id <- function(x) {
   k <- norm_txt(x)
@@ -1795,7 +1776,6 @@ attach_external_mortality_offset <- function(mort_all, inc_rates_all, pop_all_tb
       .groups = "drop"
     )
 
-
   out <- base %>%
     dplyr::left_join(offset_tbl, by = "row_id") %>%
     dplyr::mutate(
@@ -1813,22 +1793,18 @@ attach_external_mortality_offset <- function(mort_all, inc_rates_all, pop_all_tb
   out
 }
 
-# ---- Construir logI_lag a partir de cualquier tabla de tasas de Incidencia ----
 attach_logI_to_mort <- function(mort_all, inc_rates_all,
                                 L_I, Da_I, bridge_years, last_hist_year_m) {
-  # mort_all: data.frame con sex, age, period, exposure, etc.
-  # inc_rates_all: sex, age, period, rate_hat (hist+fut si aplica)
+
   stopifnot(all(c("sex","age","period") %in% names(mort_all)))
   stopifnot(all(c("sex","age","period","rate_hat") %in% names(inc_rates_all)))
-  
-  # 1) variables rezagadas para alinear Inc -> Mort
+
   df <- mort_all %>%
     dplyr::mutate(
       ageL = age - Da_I,
       perL = period - L_I
     )
-  
-  # 2) mapa de incidencia por (sex, ageL, perL)
+
   inc_map <- inc_rates_all %>%
     dplyr::transmute(
       sex,
@@ -1836,17 +1812,14 @@ attach_logI_to_mort <- function(mort_all, inc_rates_all,
       perL = period,
       rate_I = pmax(rate_hat, 1e-12)
     )
-  
+
   df <- df %>% dplyr::left_join(inc_map, by = c("sex","ageL","perL"))
-  
-  # 3) tasa "congelada" al último año histórico de incidencia (para el bridge)
-  #    si no coincide exactamente con el último año histórico de mortalidad,
-  #    tomamos el mayor período de incidencia <= last_hist_year_m; si no hay, tomamos el máximo global.
+
   last_hist_inc <- tryCatch(
     max(inc_rates_all$period[inc_rates_all$period <= last_hist_year_m], na.rm = TRUE),
     error = function(e) max(inc_rates_all$period, na.rm = TRUE)
   )
-  
+
   inc_last <- inc_rates_all %>%
     dplyr::filter(period == last_hist_inc) %>%
     dplyr::transmute(
@@ -1854,10 +1827,9 @@ attach_logI_to_mort <- function(mort_all, inc_rates_all,
       ageL = age - Da_I,
       rate_I0 = pmax(rate_hat, 1e-12)
     )
-  
+
   df <- df %>% dplyr::left_join(inc_last, by = c("sex","ageL"))
-  
-  # 4) bridge: mezcla entre la tasa congelada (histórica) y la tasa rezagada (si existe)
+
   if (isTRUE(bridge_years > 0)) {
     df <- df %>%
       dplyr::mutate(
@@ -1877,13 +1849,12 @@ attach_logI_to_mort <- function(mort_all, inc_rates_all,
       ) %>%
       dplyr::select(-rate_use)
   }
-  
+
   df$logI_lag[!is.finite(df$logI_lag)] <- log(1e-12)
   attr(df, "L_I") <- L_I
   return(df)
 }
 
-# Extrae efecto de período histórico (centrado) del fit APC de incidencia
 extract_period_hist <- function(fit, lev_period, last_hist_year) {
   sp  <- fit$summary.random$period_id
   yrs <- lev_period[sp$ID]
@@ -1891,7 +1862,6 @@ extract_period_hist <- function(fit, lev_period, last_hist_year) {
   tibble::tibble(period = yrs[idx],
                  per_eff = sp$mean[idx] - mean(sp$mean[idx]))
 }
-
 
 .rolling_mean_full <- function(x, k = 3L) {
   x <- as.numeric(x)
@@ -1912,7 +1882,6 @@ extract_period_hist <- function(fit, lev_period, last_hist_year) {
   out
 }
 
-
 .expose_selected <- function(sex, A_I_used = NA, L_I_used = NA, bridge_years = NA) {
   if (!isTRUE(EXPOSE_SELECTED_LAGS_TO_ENV)) return(invisible())
   sx <- ifelse(identical(sex, "F"), "F", "M")
@@ -1922,7 +1891,7 @@ extract_period_hist <- function(fit, lev_period, last_hist_year) {
 }
 
 extract_beta_I <- function(fit, link_mode = MORT_I_LINK_MODE) {
-  # En el nuevo camino externo no se estima beta: el enlace ya viene impuesto por el kernel.
+
   if (identical(link_mode, "external_kernel")) return(c(mean = 1, lwr = 1, upr = 1))
   if (identical(link_mode, "offset")) return(c(mean = 1, lwr = 1, upr = 1))
   if (!"logI_lag" %in% rownames(fit$summary.fixed)) return(c(mean = NA, lwr = NA, upr = NA))
@@ -1931,31 +1900,23 @@ extract_beta_I <- function(fit, link_mode = MORT_I_LINK_MODE) {
   as.numeric(v)
 }
 
-# =============================================================
-# Helpers: scores (WAIC/DIC/LCPO) y export LaTeX
-# =============================================================
-
 get_fit_scores <- function(fit) {
-  # Devuelve WAIC/DIC/LCPO para un objeto inla (o NA si no están disponibles)
+
   if (is.null(fit) || !inherits(fit, "inla")) {
     return(data.frame(WAIC = NA_real_, DIC = NA_real_, LCPO = NA_real_))
   }
-  
+
   waic <- if (!is.null(fit$waic) && !is.null(fit$waic$waic)) fit$waic$waic else NA_real_
   dic  <- if (!is.null(fit$dic)  && !is.null(fit$dic$dic))   fit$dic$dic   else NA_real_
-  
+
   cpo  <- if (!is.null(fit$cpo) && !is.null(fit$cpo$cpo)) fit$cpo$cpo else NA_real_
   fail <- if (!is.null(fit$cpo) && !is.null(fit$cpo$failure)) fit$cpo$failure else rep(FALSE, length(cpo))
-  
+
   ok <- is.finite(cpo) & !is.na(cpo) & !fail
   lcpo <- if (any(ok)) sum(log(pmax(cpo[ok], 1e-15)), na.rm = TRUE) else NA_real_
-  
+
   data.frame(WAIC = waic, DIC = dic, LCPO = lcpo)
 }
-
-# =============================================================
-# Helpers: ΔLCPO con SE (pointwise) + backtest temporal Poisson
-# =============================================================
 
 .get_logcpo_vec <- function(fit, eps = 1e-15) {
   if (is.null(fit) || !inherits(fit, "inla") || is.null(fit$cpo) || is.null(fit$cpo$cpo)) {
@@ -1977,12 +1938,12 @@ delta_lcpo_se <- function(fit_alt, fit_ref, eps = 1e-15) {
   d  <- la[ok] - lr[ok]
   if (!length(d)) return(list(delta = NA_real_, se = NA_real_, n = 0L))
   delta <- sum(d)
-  se    <- sqrt(length(d) * stats::var(d))   # estilo loo: se(elpd_diff)
+  se    <- sqrt(length(d) * stats::var(d))
   list(delta = delta, se = se, n = as.integer(length(d)))
 }
 
 .log_pred_from_marg_mu <- function(y, marg_mu, eps_w = 1e-300) {
-  # marg_mu: matriz (x, density) para mu = E[Y] (INLA fitted.values)
+
   if (is.null(marg_mu) || nrow(marg_mu) < 2) return(NA_real_)
   x <- marg_mu[, 1]
   d <- pmax(marg_mu[, 2], 0)
@@ -1992,7 +1953,7 @@ delta_lcpo_se <- function(fit_alt, fit_ref, eps = 1e-15) {
   s <- sum(w)
   if (!is.finite(s) || s <= 0) return(NA_real_)
   w <- w / s
-  
+
   lt <- stats::dpois(y, lambda = pmax(x, 1e-12), log = TRUE) + log(pmax(w, eps_w))
   m  <- max(lt)
   m + log(sum(exp(lt - m)))
@@ -2004,57 +1965,57 @@ backtest_inla_poisson <- function(formula, data, train_end,
                                   control.family = NULL,
                                   control.fixed = NULL,
                                   control.inla = NULL) {
-  stopifnot(is.data.frame(data))
+  stopifnot(is.data.frame(data), all(c(y_col, period_col) %in% names(data)))
   dat <- data
   y   <- dat[[y_col]]
   per <- dat[[period_col]]
-  hold <- !is.na(y) & per > train_end
-  
+  hold <- !is.na(y) & is.finite(per) & per > train_end
+
   if (!any(hold)) {
-    return(list(train_end = train_end, n = 0L, BT_LPD = NA_real_, BT_RMSE = NA_real_))
+    return(list(train_end = train_end, n = 0L, BT_LPD = NA_real_, BT_RMSE = NA_real_,
+                BT_LPD_method = "not_scored", validation_scope = "single_stage_response_holdout",
+                upstream_offsets_reestimated = FALSE, full_chain_validation = FALSE))
   }
-  
+
   dat[[y_col]][hold] <- NA
-  
+
   fit_bt <- inla_tag(tag, formula = formula, family = "poisson", data = dat,
                      control.family    = control.family,
                      control.fixed     = control.fixed,
-                     control.predictor = list(compute = TRUE),
+                     control.predictor = list(compute = TRUE, link = 1L),
                      control.compute   = list(config = FALSE),
                      control.inla      = control.inla)
-  
-  mu_mean <- fit_bt$summary.fitted.values$mean[hold]
-  BT_RMSE <- sqrt(mean((y[hold] - mu_mean)^2, na.rm = TRUE))
-  
+
   idx <- which(hold)
-  lpd_i <- vapply(idx, function(i) .log_pred_from_marg_mu(y[i], fit_bt$marginals.fitted.values[[i]]),
-                  numeric(1))
-  # --- BT LPD robusto ---
-  # (A) Plug-in LPD usando el posterior mean de mu (siempre disponible)
-  y_hold  <- y[hold]
-  mu_hold <- pmax(mu_mean[hold], 1e-12)  # guardrail numérico
-  BT_LPD_plugin <- sum(stats::dpois(y_hold, lambda = mu_hold, log = TRUE), na.rm = TRUE)
-  
-  # (B) Posterior-predictive LPD si existen marginals (opcional)
-  BT_LPD_pp <- NA_real_
-  if (!is.null(fit_bt$marginals.fitted.values)) {
-    lpd_i <- vapply(which(hold), function(i) .log_pred_from_marg_mu(
-      y = y[i],
-      marg = fit_bt$marginals.fitted.values[[i]],
-      w = if (!is.null(w)) w[i] else 1
-    ), numeric(1))
-    
-    if (!all(is.na(lpd_i))) BT_LPD_pp <- sum(lpd_i, na.rm = TRUE)
+  mu_all <- as.numeric(fit_bt$summary.fitted.values$mean)
+  if (length(mu_all) != nrow(dat) || any(!is.finite(mu_all[idx]))) {
+    stop("Invalid held-out Poisson fitted means; refusing to score incomplete predictions.", call. = FALSE)
   }
-  
-  # Prioridad: si pp existe, úsalo; si no, caé al plug-in
+  y_hold <- y[idx]
+  mu_hold <- pmax(mu_all[idx], 1e-12)
+  BT_RMSE <- sqrt(mean((y_hold - mu_hold)^2))
+  BT_LPD_plugin <- sum(stats::dpois(y_hold, lambda = mu_hold, log = TRUE))
+
+  BT_LPD_pp <- NA_real_
+  marginals <- fit_bt$marginals.fitted.values
+  if (!is.null(marginals) && length(marginals) >= max(idx)) {
+    lpd_i <- vapply(idx, function(i) .log_pred_from_marg_mu(
+      y = y[i], marg_mu = marginals[[i]]
+    ), numeric(1))
+
+    if (all(is.finite(lpd_i))) BT_LPD_pp <- sum(lpd_i)
+  }
+
   BT_LPD <- if (is.finite(BT_LPD_pp)) BT_LPD_pp else BT_LPD_plugin
-  
+  method <- if (is.finite(BT_LPD_pp)) "posterior_predictive_marginal" else "plugin_Poisson_mean"
+
   if (is.null(fit_bt$marginals.fitted.values)) {
     .bapc_verbose("Backtest: marginals.fitted.values is NULL -> using plugin LPD")
   }
-  
-  list(train_end = train_end, n = as.integer(sum(hold)), BT_LPD = BT_LPD, BT_RMSE = BT_RMSE)
+
+  list(train_end = train_end, n = length(idx), BT_LPD = BT_LPD, BT_RMSE = BT_RMSE,
+       BT_LPD_method = method, validation_scope = "single_stage_response_holdout",
+       upstream_offsets_reestimated = FALSE, full_chain_validation = FALSE)
 }
 
 score_row <- function(model_label, fit) {
@@ -2071,11 +2032,10 @@ score_row <- function(model_label, fit) {
 write_fit_scores_tex <- function(df, file, digits = 1) {
   stopifnot(is.data.frame(df))
   dir.create(dirname(file), showWarnings = FALSE, recursive = TRUE)
-  
+
   keep <- intersect(c("sex","model","WAIC","DIC","LCPO","dLCPO","se_dLCPO","BT_LPD","BT_RMSE"), names(df))
   df2  <- df[, keep, drop = FALSE]
-  
-  # --- Bloques y etiquetas cortas ---
+
   df2 <- df2 %>%
     dplyr::mutate(
       block = dplyr::case_when(
@@ -2097,14 +2057,13 @@ write_fit_scores_tex <- function(df, file, digits = 1) {
       sex   = factor(sex, levels = c("F","M"))
     ) %>%
     dplyr::arrange(sex, block, model_short)
-  
+
   fmt_num <- function(x) ifelse(is.na(x), "", formatC(x, format = "f", digits = digits))
   num_cols <- intersect(c("WAIC","DIC","LCPO","dLCPO","se_dLCPO","BT_LPD","BT_RMSE"), names(df2))
   for (nm in num_cols) df2[[nm]] <- fmt_num(df2[[nm]])
-  
-  # --- Cabecera (sin repetir "Prevalence/Incidence/Mortality" en cada fila) ---
+
   head_names <- c("Model","WAIC","DIC","LCPO","$\\Delta$LCPO","SE($\\Delta$LCPO)","BT LPD","BT RMSE")
-  
+
   lines <- c(
     sprintf("%% Auto-generated by BAPC_PIM_8_loop.R on %s", Sys.Date()),
     "\\begin{tabular}{@{}lrrrrrrr@{}}",
@@ -2112,22 +2071,21 @@ write_fit_scores_tex <- function(df, file, digits = 1) {
     paste(head_names, collapse = " & "), "\\\\",
     "\\midrule"
   )
-  
+
   for (sx in levels(df2$sex)) {
     subx <- df2[df2$sex == sx, , drop = FALSE]
     if (nrow(subx) == 0) next
-    
-    # Sex header row (saves width vs a Sex column)
+
     sex_title <- if (sx == "F") "Females" else "Males"
     lines <- c(lines, sprintf("\\multicolumn{8}{@{}l}{\\textbf{%s}} \\\\", sex_title))
     lines <- c(lines, "\\addlinespace[0.25em]")
-    
+
     for (blk in levels(subx$block)) {
       subb <- subx[subx$block == blk, , drop = FALSE]
       if (nrow(subb) == 0) next
-      
+
       lines <- c(lines, sprintf("\\multicolumn{8}{@{}l}{\\textit{%s}} \\\\", blk))
-      
+
       for (i in seq_len(nrow(subb))) {
         r <- subb[i, ]
         row <- c(
@@ -2139,27 +2097,23 @@ write_fit_scores_tex <- function(df, file, digits = 1) {
         )
         lines <- c(lines, paste(row, collapse = " & "), "\\\\")
       }
-      
+
       lines <- c(lines, "\\addlinespace[0.35em]")
     }
-    
+
     lines <- c(lines, "\\midrule")
   }
-  
+
   if (tail(lines, 1) == "\\midrule") lines <- head(lines, -1)
-  
+
   lines <- c(lines, "\\bottomrule", "\\end{tabular}")
   writeLines(lines, file, useBytes = TRUE)
 }
 
-
-
-
-# ---------- ARMAR EJES REALES DESDE LOS PARÁMETROS DEVUELTOS POR EL PIPELINE ----------
 apc_axes_from_params <- function(res_sex, which = c("M","IP","I")) {
   which <- match.arg(which)
   p <- res_sex$params %||% list()
-  
+
   if (which == "M") {
     a_min <- p$age_min_m %||% get0("AGE_M_MIN", ifnotfound = 35, envir = .GlobalEnv)
     a_max <- p$age_max_m %||% get0("AGE_M_MAX", ifnotfound = 89, envir = .GlobalEnv)
@@ -2169,32 +2123,25 @@ apc_axes_from_params <- function(res_sex, which = c("M","IP","I")) {
   }
   t_min <- p$period_min_m %||% get0("PERIOD_M_MIN", ifnotfound = 1996, envir = .GlobalEnv)
   t_max <- p$period_max_m %||% get0("PERIOD_M_MAX", ifnotfound = 2022, envir = .GlobalEnv)
-  
+
   age_vec    <- seq.int(as.integer(a_min), as.integer(a_max))
   period_vec <- seq.int(as.integer(t_min), as.integer(t_max))
   cohort_vec <- seq.int(min(period_vec) - max(age_vec), max(period_vec) - min(age_vec))
-  
+
   list(age = age_vec, period = period_vec, cohort = cohort_vec)
 }
-
 
 .align_axis <- function(x_vals, n) {
   x_vals <- as.numeric(x_vals)
   if (length(x_vals) == n) return(x_vals)
-  if (length(x_vals) >  n) return(tail(x_vals, n))  # si sobran, me quedo con el final
-  if (length(x_vals) <  n) return(seq_len(n))       # fallback seguro
+  if (length(x_vals) >  n) return(tail(x_vals, n))
+  if (length(x_vals) <  n) return(seq_len(n))
 }
 
-# Requiere patchwork
 if (!"package:patchwork" %in% search()) {
   try({ library(patchwork) }, silent = TRUE)
 }
 
-
-
-## ===== Helpers diagnóstico PREV (tabla + export) =====
-
-## ===== Helpers diagnóstico PREV =====
 diag_prev_from_resboth <- function(rb) {
   suppressPackageStartupMessages({
     requireNamespace("dplyr"); requireNamespace("purrr"); requireNamespace("tibble")
@@ -2219,31 +2166,27 @@ diag_prev_from_scn <- function(scn) {
 }
 
 emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_label = NULL, also_print = TRUE, write_csv = TRUE) {
-  # deps sin ensuciar el search path
-  if (!requireNamespace("dplyr", quietly = TRUE)) stop("Falta 'dplyr'")
-  if (!requireNamespace("readr", quietly = TRUE)) stop("Falta 'readr'")
-  
-  # carpeta de salida
+
+  if (!requireNamespace("dplyr", quietly = TRUE)) stop("Package 'dplyr' is required")
+  if (!requireNamespace("readr", quietly = TRUE)) stop("Package 'readr' is required")
+
   if (is.null(out_dir) || !length(out_dir) || !nzchar(out_dir)) {
     out_dir <- get0("BASE_RESULTS_DIR", ifnotfound = getwd(), inherits = TRUE)
   }
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-  
-  # construir tabla (acepta objeto 'res_both' o un elemento de 'scn')
+
   tbl <- if (!is.null(obj$resM) || !is.null(obj$resF)) {
     sc <- if (!is.null(scenario_label) && nzchar(as.character(scenario_label)[1])) as.character(scenario_label)[1] else "scenario"
     dplyr::mutate(diag_prev_from_resboth(obj), scenario = sc, .before = 1)
   } else {
     diag_prev_from_scn(obj)
   }
-  
-  # nada que reportar
+
   if (is.null(tbl) || !NROW(tbl)) {
     message(">> PREV diagnostic: no rows available (prev = NULL in both sexes).")
     return(invisible(NULL))
   }
-  
-  # etiqueta de causa
+
   if (is.null(cause_label) || !nzchar(cause_label)) {
     cause_label <- get0("CAUSE_ID", ifnotfound = NA_character_, inherits = TRUE)
     if (is.na(cause_label) || !nzchar(cause_label)) {
@@ -2252,8 +2195,7 @@ emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_lab
       } else "unknown_cause"
     }
   }
-  
-  # print compacto en consola (si se pide)
+
   if (isTRUE(also_print)) {
     if (!"sex" %in% names(tbl)) {
       tbl <- dplyr::mutate(tbl, sex = NA_character_, .before = 1)
@@ -2268,8 +2210,7 @@ emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_lab
               "beta_mode","rr_inc","s_histP","z_base")
     print(dplyr::select(tbl, dplyr::any_of(cols)), n = Inf)
   }
-  
-  # guardar CSV (si se pide)
+
   if (isTRUE(write_csv)) {
     out_file <- file.path(out_dir, sprintf("diag_prev_%s.csv", cause_label))
     readr::write_csv(tbl, out_file)
@@ -2278,9 +2219,6 @@ emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_lab
 
   invisible(tbl)
 }
-
-
-# Calibración de QUIT_FLOOR_SD a partir de FAP (sin exfumadores)
 
 .calib_floor_z_one_sex <- function(beta_pos, z_freeze_end,
                                    FAP_freeze_end,
@@ -2291,9 +2229,9 @@ emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_lab
                                    base_year= PREV_BASE_YEAR) {
   if (!is.finite(beta_pos) || beta_pos <= 1e-8 || !is.finite(z_freeze_end)) return(NA_real_)
   Rtarget <- 1 - FAP_freeze_end
-  Rtarget <- max(min(Rtarget, 1 - 1e-6), 1e-6)   # guardarraíl numérico
+  Rtarget <- max(min(Rtarget, 1 - 1e-6), 1e-6)
   z_quit_end <- z_freeze_end + (1/beta_pos) * log(Rtarget)
-  
+
   if (identical(quit_mode, "floor")) {
     zf <- z_quit_end
   } else if (identical(quit_mode, "decay")) {
@@ -2301,7 +2239,7 @@ emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_lab
     lam <- log(2) / HL
     a   <- exp(-lam * t)
     zf  <- (z_quit_end - a * z_freeze_end) / (1 - a)
-  } else { # "ramp"
+  } else {
     t <- proj_to - base_year
     w <- if (rampY > 0) min(1, t / rampY) else 1
     zf <- (z_quit_end - (1 - w) * z_freeze_end) / w
@@ -2309,27 +2247,24 @@ emit_diag_prev <- function(obj, out_dir = NULL, cause_label = NULL, scenario_lab
   zf
 }
 
-# diag_freeze_tbl: salida de diag_prev_from_scn(...) filtrada a scenario=="freeze"
-# Devuelve c(M=..., F=...) en **SD** del índice (lo que espera QUIT_FLOOR_SD)
 calibrate_quit_floor_sd_by_sex <- function(diag_freeze_tbl, FAP_M, FAP_F, wI = W_I) {
   if (nrow(diag_freeze_tbl) == 0) return(c(M=NA_real_, F=NA_real_))
   zcol <- paste0("z_", PROJ_TO)
   if (!zcol %in% names(diag_freeze_tbl) && "z_proj_end" %in% names(diag_freeze_tbl)) zcol <- "z_proj_end"
-  
+
   get_row <- function(sex_code) {
     dplyr::filter(diag_freeze_tbl, .data$sex == sex_code) %>% dplyr::slice(1)
   }
   rowM <- get_row("M"); rowF <- get_row("F")
-  
+
   beta_pos_M <- if ("beta_P_pos" %in% names(rowM) && is.finite(rowM$beta_P_pos[1])) rowM$beta_P_pos[1] else 1
   beta_pos_F <- if ("beta_P_pos" %in% names(rowF) && is.finite(rowF$beta_P_pos[1])) rowF$beta_P_pos[1] else 1
   zM <- .calib_floor_z_one_sex(beta_pos = beta_pos_M, z_freeze_end = rowM[[zcol]][1], FAP_freeze_end = FAP_M)
   zF <- .calib_floor_z_one_sex(beta_pos = beta_pos_F, z_freeze_end = rowF[[zcol]][1], FAP_freeze_end = FAP_F)
-  
+
   c(M = zM / wI, F = zF / wI)
 }
 
-# === DEBUG + WRAPPER LIMPIO ==================================
 ok_modes <- c("logical","integer","double","numeric","complex","character","raw","list","expression")
 
 .check_no_mode_in_f <- function(form) {
@@ -2341,7 +2276,7 @@ ok_modes <- c("logical","integer","double","numeric","complex","character","raw"
 
 .inla_dump_on_error <- function(tag, e) {
   cat(sprintf("\n[INLA-FAIL:%s] %s\n", tag, conditionMessage(e)))
-  dump.frames("dump_inla_err", TRUE)  # para traceback si querés
+  dump.frames("dump_inla_err", TRUE)
   stop(sprintf("[%s] %s", tag, conditionMessage(e)), call. = FALSE)
 }
 
@@ -2360,24 +2295,24 @@ build_edge_weights_hist <- function(df,
                                     weight_min = EDGE_WEIGHT_MIN,
                                     geometry = EDGE_WEIGHT_GEOMETRY) {
   if (!is.data.frame(df) || nrow(df) == 0) return(tibble::tibble())
-  
+
   d_age_edge <- .edge_distance_to_border(df[[age_col]])
   d_period_edge <- .edge_distance_to_border(df[[period_col]])
-  
+
   k_age <- max(as.numeric(k_age), 1)
   k_period <- max(as.numeric(k_period), 1)
-  
+
   e_age <- pmax(0, 1 - d_age_edge / k_age)
   e_period <- pmax(0, 1 - d_period_edge / k_period)
-  
+
   edge_score <- switch(
     geometry,
     additive_mean = (e_age + e_period) / 2,
     stop("EDGE_WEIGHT_GEOMETRY no soportada: ", geometry)
   )
-  
+
   edge_weight <- pmax(as.numeric(weight_min), 1 - as.numeric(strength) * edge_score)
-  
+
   tibble::tibble(
     d_age_edge = as.integer(d_age_edge),
     d_period_edge = as.integer(d_period_edge),
@@ -2399,7 +2334,7 @@ attach_edge_weights_hist <- function(df,
                                      weight_min = EDGE_WEIGHT_MIN,
                                      geometry = EDGE_WEIGHT_GEOMETRY) {
   if (!is.data.frame(df) || nrow(df) == 0) return(df)
-  
+
   if (!isTRUE(enabled)) {
     return(
       df %>%
@@ -2415,7 +2350,7 @@ attach_edge_weights_hist <- function(df,
         )
     )
   }
-  
+
   ew <- build_edge_weights_hist(
     df = df,
     age_col = age_col,
@@ -2426,7 +2361,7 @@ attach_edge_weights_hist <- function(df,
     weight_min = weight_min,
     geometry = geometry
   )
-  
+
   dplyr::bind_cols(
     df,
     tibble::tibble(
@@ -2441,7 +2376,7 @@ summarise_edge_weights_hist <- function(df, stage = NA_character_) {
   if (!is.data.frame(df) || nrow(df) == 0 || !("edge_weight" %in% names(df))) {
     return(tibble::tibble())
   }
-  
+
   out <- df %>%
     dplyr::group_by(dplyr::across(dplyr::any_of("sex"))) %>%
     dplyr::summarise(
@@ -2457,28 +2392,28 @@ summarise_edge_weights_hist <- function(df, stage = NA_character_) {
       mean_edge_score = mean(edge_score, na.rm = TRUE),
       .groups = "drop"
     )
-  
+
   if (!is.na(stage)) out <- dplyr::mutate(out, stage = stage, .before = 1)
   out
 }
 
 inla_tag <- function(tag,
                      formula,
-                     family,                 # <-- ahora explícito
+                     family,
                      data,
                      control.family = NULL,
                      control.fixed = NULL,
                      control.predictor = NULL,
                      control.compute = NULL,
                      control.inla = NULL,
-                     ...) {                  # <-- ... al final (reenvío limpio)
+                     ...) {
   .check_no_mode_in_f(formula)
-  
+
   dots_extra <- list(...)
   if (!is.null(dots_extra$weights)) {
     old_enable_weights <- tryCatch(INLA::inla.getOption("enable.inla.argument.weights"), error = function(e) NULL)
     tryCatch(INLA::inla.setOption(enable.inla.argument.weights = TRUE), error = function(e) NULL)
-    
+
     if (!is.null(old_enable_weights)) {
       on.exit(
         tryCatch(INLA::inla.setOption(enable.inla.argument.weights = old_enable_weights), error = function(e) NULL),
@@ -2486,10 +2421,7 @@ inla_tag <- function(tag,
       )
     }
   }
-  
-  # INLA ya no acepta `scale` dentro de `control.family` para Poisson en esta rama.
-  # Conservamos la validación mínima y lo removemos antes del ajuste para evitar warnings
-  # ruidosos y mantener la semántica del pipeline estable.
+
   if (!is.null(control.family) && !is.null(control.family$scale)) {
     sc <- control.family$scale
     if (!is.numeric(sc)) stop(sprintf("[%s] control.family$scale debe ser numérico", tag), call. = FALSE)
@@ -2499,19 +2431,19 @@ inla_tag <- function(tag,
     control.family$scale <- NULL
     if (!length(control.family)) control.family <- NULL
   }
-  
+
   .bapc_verbose(sprintf("[INLA-START:%s]", tag))
   out <- tryCatch(
     INLA::inla(
       formula = formula,
-      family  = family,          # <-- reenviado explícitamente
+      family  = family,
       data    = data,
       control.family    = control.family,
       control.fixed     = control.fixed,
       control.predictor = control.predictor,
       control.compute   = control.compute,
       control.inla      = control.inla,
-      ...               # Ntrials, E, etc.
+      ...
     ),
     error = function(e) .inla_dump_on_error(tag, e)
   )
@@ -2522,31 +2454,22 @@ inla_tag <- function(tag,
 .chk <- function(tag) .bapc_verbose(sprintf("[CHK:%s]", tag))
 
 .chk_vec <- function(tag, x) {
-  if (inherits(x, "integer64")) x <- as.numeric(x)  # por si viniera de readr/bit64
+  if (inherits(x, "integer64")) x <- as.numeric(x)
   if (!is.numeric(x)) stop(sprintf("[%s] vector no numérico (mode=%s, class=%s)",
                                    tag, mode(x), paste(class(x), collapse=",")), call. = FALSE)
   if (any(!is.finite(x))) stop(sprintf("[%s] vector con valores no finitos", tag), call. = FALSE)
   x
 }
-# =============================================================
 
-
-
-
-
-# --- Sanitización de objetos INLA para evitar referencias circulares y archivos pesados ---
 clean_res_inla <- function(obj) {
   if (is.null(obj)) return(NULL)
   if (inherits(obj, "inla")) {
-    # PRESERVAR solo lo mínimo para reconstrucción y diagnóstico
-    # .args$data es necesario para lev_age, lev_per, etc. en el rebuilder
+
     data_keep <- obj$.args$data
-    
-    # Limpiar ambientes de fórmulas para evitar arrastrar todo el workspace
+
     if (!is.null(obj$formula)) environment(obj$formula) <- .GlobalEnv
     if (!is.null(obj$.args$formula)) environment(obj$.args$formula) <- .GlobalEnv
-    
-    # Remover componentes pesados que no se usan en el pipeline de simulación masiva
+
     obj$all.hyper <- NULL
     obj$marginals.random <- NULL
     obj$marginals.fixed <- NULL
@@ -2554,11 +2477,9 @@ clean_res_inla <- function(obj) {
     obj$marginals.linear.predictor <- NULL
     obj$marginals.fitted.values <- NULL
     obj$latent <- NULL
-    
-    # Reducir .args
+
     obj$.args <- list(data = data_keep, formula = obj$.args$formula)
-    
-    # Limpiar summaries (a veces tienen atributos pesados)
+
     for (nm in names(obj)) {
       if (grepl("^summary", nm) && is.data.frame(obj[[nm]])) {
         attr(obj[[nm]], "post.sample") <- NULL
@@ -2568,25 +2489,20 @@ clean_res_inla <- function(obj) {
   obj
 }
 
-# --- Sanitización recursiva de listas de resultados ---
 sanitize_pipeline_output <- function(out, keep_rebuilder = FALSE) {
   if (!is.list(out)) return(out)
-  
-  # keep_rebuilder=TRUE preserves internals needed only while rebuilding
-  # scenarios from the freeze benchmark within the same run.
+
   if (isTRUE(keep_rebuilder)) {
     if (!is.null(out$fit_prev)) out$fit_prev <- clean_res_inla(out$fit_prev)
   } else {
     out$fit_prev <- NULL
   }
-  
-  # 2. DISCARD heavy mortality fits (ya tenemos los dataframes extraídos)
-  # Estos son los que pesan 250MB+ por seed
+
   out$fit_anchor <- NULL
   out$fit_anchor_cond <- NULL
   out$fit_anchor_noP <- NULL
   out$fit_bapc <- NULL
-  
+
   if (!is.null(out$inc_fit$fit_inc)) out$inc_fit$fit_inc <- clean_res_inla(out$inc_fit$fit_inc)
   if (!is.null(out$inc_fit$fit)) out$inc_fit$fit <- clean_res_inla(out$inc_fit$fit)
   if (!isTRUE(keep_rebuilder)) {
@@ -2599,7 +2515,7 @@ sanitize_pipeline_output <- function(out, keep_rebuilder = FALSE) {
     if (!is.null(out$inc_fit_bapc$fit_inc)) out$inc_fit_bapc$fit_inc <- NULL
     if (!is.null(out$inc_fit_bapc$fit)) out$inc_fit_bapc$fit <- NULL
   }
-  
+
   out$inc_fit_inla <- NULL
   out$inc_annual_cond_inla <- NULL
   out$annual_anchor_inla <- NULL
@@ -2615,6 +2531,6 @@ sanitize_pipeline_output <- function(out, keep_rebuilder = FALSE) {
     out$annual_anchor_components_cond <- NULL
     out$annual_anchor_components_noP <- NULL
   }
-  
+
   out
 }

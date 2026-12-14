@@ -1,0 +1,811 @@
+sex,age,period,rule,prevalence,sex_label,rule_label
+M,35,2022,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2022,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2022,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2023,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2023,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2023,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2024,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2024,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2024,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2025,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2025,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2025,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2026,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2026,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2026,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2027,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2027,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2027,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2028,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2028,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2028,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2029,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2029,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2029,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2030,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2030,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2030,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2031,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2031,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2031,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2032,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2032,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2032,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2033,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2033,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2033,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2034,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2034,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2034,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2035,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2035,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2035,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2036,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2036,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2036,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2037,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2037,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2037,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2038,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2038,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2038,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2039,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2039,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2039,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2040,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2040,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2040,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2041,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2041,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2041,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2042,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2042,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2042,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2043,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2043,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2043,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2044,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2044,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2044,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2045,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2045,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2045,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2046,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2046,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2046,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2047,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2047,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2047,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2048,freeze,0.305018684865146,Male,Frozen age profile
+M,55,2048,freeze,0.2353810354002667,Male,Frozen age profile
+M,75,2048,freeze,0.1682577418694078,Male,Frozen age profile
+M,35,2022,cohort_continuation,0.305018684865146,Male,CC constant tail
+M,55,2022,cohort_continuation,0.2353810354002667,Male,CC constant tail
+M,75,2022,cohort_continuation,0.1682577418694078,Male,CC constant tail
+M,35,2023,cohort_continuation,0.29953592002656126,Male,CC constant tail
+M,55,2023,cohort_continuation,0.23641858276984418,Male,CC constant tail
+M,75,2023,cohort_continuation,0.17201483243285182,Male,CC constant tail
+M,35,2024,cohort_continuation,0.2934439390248767,Male,CC constant tail
+M,55,2024,cohort_continuation,0.23932047018068572,Male,CC constant tail
+M,75,2024,cohort_continuation,0.17565498850929231,Male,CC constant tail
+M,35,2025,cohort_continuation,0.28798605029440444,Male,CC constant tail
+M,55,2025,cohort_continuation,0.25157945002538457,Male,CC constant tail
+M,75,2025,cohort_continuation,0.1802389919471098,Male,CC constant tail
+M,35,2026,cohort_continuation,0.2833491189805955,Male,CC constant tail
+M,55,2026,cohort_continuation,0.2527819292577684,Male,CC constant tail
+M,75,2026,cohort_continuation,0.18439958858048447,Male,CC constant tail
+M,35,2027,cohort_continuation,0.2762697773103469,Male,CC constant tail
+M,55,2027,cohort_continuation,0.25082864793571824,Male,CC constant tail
+M,75,2027,cohort_continuation,0.1885157079486801,Male,CC constant tail
+M,35,2028,cohort_continuation,0.26908748154464207,Male,CC constant tail
+M,55,2028,cohort_continuation,0.25564517430219924,Male,CC constant tail
+M,75,2028,cohort_continuation,0.19208988144233413,Male,CC constant tail
+M,35,2029,cohort_continuation,0.25827517218872836,Male,CC constant tail
+M,55,2029,cohort_continuation,0.2596765772739016,Male,CC constant tail
+M,75,2029,cohort_continuation,0.19670542628191953,Male,CC constant tail
+M,35,2030,cohort_continuation,0.25122324499669707,Male,CC constant tail
+M,55,2030,cohort_continuation,0.26102247563282377,Male,CC constant tail
+M,75,2030,cohort_continuation,0.19855171325015936,Male,CC constant tail
+M,35,2031,cohort_continuation,0.24619782420422834,Male,CC constant tail
+M,55,2031,cohort_continuation,0.26407063278797266,Male,CC constant tail
+M,75,2031,cohort_continuation,0.1974632975617617,Male,CC constant tail
+M,35,2032,cohort_continuation,0.2406255642247573,Male,CC constant tail
+M,55,2032,cohort_continuation,0.27240405155034914,Male,CC constant tail
+M,75,2032,cohort_continuation,0.20032384596144537,Male,CC constant tail
+M,35,2033,cohort_continuation,0.2313896108469511,Male,CC constant tail
+M,55,2033,cohort_continuation,0.2852335123797476,Male,CC constant tail
+M,75,2033,cohort_continuation,0.20081055327583044,Male,CC constant tail
+M,35,2034,cohort_continuation,0.22322199252081648,Male,CC constant tail
+M,55,2034,cohort_continuation,0.2817677055472846,Male,CC constant tail
+M,75,2034,cohort_continuation,0.19960593937768314,Male,CC constant tail
+M,35,2035,cohort_continuation,0.21826469410048147,Male,CC constant tail
+M,55,2035,cohort_continuation,0.28181568594855183,Male,CC constant tail
+M,75,2035,cohort_continuation,0.19665995659135938,Male,CC constant tail
+M,35,2036,cohort_continuation,0.210893418317359,Male,CC constant tail
+M,55,2036,cohort_continuation,0.28819267187977565,Male,CC constant tail
+M,75,2036,cohort_continuation,0.19899405273698426,Male,CC constant tail
+M,35,2037,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2037,cohort_continuation,0.2895085596411779,Male,CC constant tail
+M,75,2037,cohort_continuation,0.19537709204657988,Male,CC constant tail
+M,35,2038,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2038,cohort_continuation,0.29237612369766613,Male,CC constant tail
+M,75,2038,cohort_continuation,0.19078408716738393,Male,CC constant tail
+M,35,2039,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2039,cohort_continuation,0.2944624355851853,Male,CC constant tail
+M,75,2039,cohort_continuation,0.19141535131591994,Male,CC constant tail
+M,35,2040,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2040,cohort_continuation,0.29613529979929243,Male,CC constant tail
+M,75,2040,cohort_continuation,0.18958697651613543,Male,CC constant tail
+M,35,2041,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2041,cohort_continuation,0.29252148652118537,Male,CC constant tail
+M,75,2041,cohort_continuation,0.1859267724485027,Male,CC constant tail
+M,35,2042,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2042,cohort_continuation,0.29314563810242605,Male,CC constant tail
+M,75,2042,cohort_continuation,0.18698805184479697,Male,CC constant tail
+M,35,2043,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2043,cohort_continuation,0.28778791729105757,Male,CC constant tail
+M,75,2043,cohort_continuation,0.18786469603891895,Male,CC constant tail
+M,35,2044,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2044,cohort_continuation,0.2818387313949969,Male,CC constant tail
+M,75,2044,cohort_continuation,0.19031915772520971,Male,CC constant tail
+M,35,2045,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2045,cohort_continuation,0.27651221942694154,Male,CC constant tail
+M,75,2045,cohort_continuation,0.2007304480162944,Male,CC constant tail
+M,35,2046,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2046,cohort_continuation,0.2719894591647825,Male,CC constant tail
+M,75,2046,cohort_continuation,0.20175540183309387,Male,CC constant tail
+M,35,2047,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2047,cohort_continuation,0.2650889498163294,Male,CC constant tail
+M,75,2047,cohort_continuation,0.20009082647907062,Male,CC constant tail
+M,35,2048,cohort_continuation,0.20843697592938817,Male,CC constant tail
+M,55,2048,cohort_continuation,0.2580936680908382,Male,CC constant tail
+M,75,2048,cohort_continuation,0.20419862053684706,Male,CC constant tail
+M,35,2022,cohort_continuation_damped,0.305018684865146,Male,CC damped tail
+M,55,2022,cohort_continuation_damped,0.2353810354002667,Male,CC damped tail
+M,75,2022,cohort_continuation_damped,0.1682577418694078,Male,CC damped tail
+M,35,2023,cohort_continuation_damped,0.29953592002656126,Male,CC damped tail
+M,55,2023,cohort_continuation_damped,0.23641858276984418,Male,CC damped tail
+M,75,2023,cohort_continuation_damped,0.17201483243285182,Male,CC damped tail
+M,35,2024,cohort_continuation_damped,0.2934439390248767,Male,CC damped tail
+M,55,2024,cohort_continuation_damped,0.23932047018068572,Male,CC damped tail
+M,75,2024,cohort_continuation_damped,0.17565498850929231,Male,CC damped tail
+M,35,2025,cohort_continuation_damped,0.28798605029440444,Male,CC damped tail
+M,55,2025,cohort_continuation_damped,0.25157945002538457,Male,CC damped tail
+M,75,2025,cohort_continuation_damped,0.1802389919471098,Male,CC damped tail
+M,35,2026,cohort_continuation_damped,0.2833491189805955,Male,CC damped tail
+M,55,2026,cohort_continuation_damped,0.2527819292577684,Male,CC damped tail
+M,75,2026,cohort_continuation_damped,0.18439958858048447,Male,CC damped tail
+M,35,2027,cohort_continuation_damped,0.2762697773103469,Male,CC damped tail
+M,55,2027,cohort_continuation_damped,0.25082864793571824,Male,CC damped tail
+M,75,2027,cohort_continuation_damped,0.1885157079486801,Male,CC damped tail
+M,35,2028,cohort_continuation_damped,0.26908748154464207,Male,CC damped tail
+M,55,2028,cohort_continuation_damped,0.25564517430219924,Male,CC damped tail
+M,75,2028,cohort_continuation_damped,0.19208988144233413,Male,CC damped tail
+M,35,2029,cohort_continuation_damped,0.25827517218872836,Male,CC damped tail
+M,55,2029,cohort_continuation_damped,0.2596765772739016,Male,CC damped tail
+M,75,2029,cohort_continuation_damped,0.19670542628191953,Male,CC damped tail
+M,35,2030,cohort_continuation_damped,0.25122324499669707,Male,CC damped tail
+M,55,2030,cohort_continuation_damped,0.26102247563282377,Male,CC damped tail
+M,75,2030,cohort_continuation_damped,0.19855171325015936,Male,CC damped tail
+M,35,2031,cohort_continuation_damped,0.24619782420422834,Male,CC damped tail
+M,55,2031,cohort_continuation_damped,0.26407063278797266,Male,CC damped tail
+M,75,2031,cohort_continuation_damped,0.1974632975617617,Male,CC damped tail
+M,35,2032,cohort_continuation_damped,0.2406255642247573,Male,CC damped tail
+M,55,2032,cohort_continuation_damped,0.27240405155034914,Male,CC damped tail
+M,75,2032,cohort_continuation_damped,0.20032384596144537,Male,CC damped tail
+M,35,2033,cohort_continuation_damped,0.2313896108469511,Male,CC damped tail
+M,55,2033,cohort_continuation_damped,0.2852335123797476,Male,CC damped tail
+M,75,2033,cohort_continuation_damped,0.20081055327583044,Male,CC damped tail
+M,35,2034,cohort_continuation_damped,0.22322199252081648,Male,CC damped tail
+M,55,2034,cohort_continuation_damped,0.2817677055472846,Male,CC damped tail
+M,75,2034,cohort_continuation_damped,0.19960593937768314,Male,CC damped tail
+M,35,2035,cohort_continuation_damped,0.21826469410048147,Male,CC damped tail
+M,55,2035,cohort_continuation_damped,0.28181568594855183,Male,CC damped tail
+M,75,2035,cohort_continuation_damped,0.19665995659135938,Male,CC damped tail
+M,35,2036,cohort_continuation_damped,0.210893418317359,Male,CC damped tail
+M,55,2036,cohort_continuation_damped,0.28819267187977565,Male,CC damped tail
+M,75,2036,cohort_continuation_damped,0.19899405273698426,Male,CC damped tail
+M,35,2037,cohort_continuation_damped,0.20843697592938817,Male,CC damped tail
+M,55,2037,cohort_continuation_damped,0.2895085596411779,Male,CC damped tail
+M,75,2037,cohort_continuation_damped,0.19537709204657988,Male,CC damped tail
+M,35,2038,cohort_continuation_damped,0.20287731755185337,Male,CC damped tail
+M,55,2038,cohort_continuation_damped,0.29237612369766613,Male,CC damped tail
+M,75,2038,cohort_continuation_damped,0.19078408716738393,Male,CC damped tail
+M,35,2039,cohort_continuation_damped,0.1985097417360305,Male,CC damped tail
+M,55,2039,cohort_continuation_damped,0.2944624355851853,Male,CC damped tail
+M,75,2039,cohort_continuation_damped,0.19141535131591994,Male,CC damped tail
+M,35,2040,cohort_continuation_damped,0.19506689287437023,Male,CC damped tail
+M,55,2040,cohort_continuation_damped,0.29613529979929243,Male,CC damped tail
+M,75,2040,cohort_continuation_damped,0.18958697651613543,Male,CC damped tail
+M,35,2041,cohort_continuation_damped,0.1923453292303737,Male,CC damped tail
+M,55,2041,cohort_continuation_damped,0.29252148652118537,Male,CC damped tail
+M,75,2041,cohort_continuation_damped,0.1859267724485027,Male,CC damped tail
+M,35,2042,cohort_continuation_damped,0.19018897879873162,Male,CC damped tail
+M,55,2042,cohort_continuation_damped,0.29314563810242605,Male,CC damped tail
+M,75,2042,cohort_continuation_damped,0.18698805184479697,Male,CC damped tail
+M,35,2043,cohort_continuation_damped,0.18847725296675308,Male,CC damped tail
+M,55,2043,cohort_continuation_damped,0.28778791729105757,Male,CC damped tail
+M,75,2043,cohort_continuation_damped,0.18786469603891895,Male,CC damped tail
+M,35,2044,cohort_continuation_damped,0.18711640696875897,Male,CC damped tail
+M,55,2044,cohort_continuation_damped,0.2818387313949969,Male,CC damped tail
+M,75,2044,cohort_continuation_damped,0.19031915772520971,Male,CC damped tail
+M,35,2045,cohort_continuation_damped,0.18603318567325083,Male,CC damped tail
+M,55,2045,cohort_continuation_damped,0.27651221942694154,Male,CC damped tail
+M,75,2045,cohort_continuation_damped,0.2007304480162944,Male,CC damped tail
+M,35,2046,cohort_continuation_damped,0.18517009656374941,Male,CC damped tail
+M,55,2046,cohort_continuation_damped,0.2719894591647825,Male,CC damped tail
+M,75,2046,cohort_continuation_damped,0.20175540183309387,Male,CC damped tail
+M,35,2047,cohort_continuation_damped,0.18448185563888747,Male,CC damped tail
+M,55,2047,cohort_continuation_damped,0.2650889498163294,Male,CC damped tail
+M,75,2047,cohort_continuation_damped,0.20009082647907062,Male,CC damped tail
+M,35,2048,cohort_continuation_damped,0.18393268932463086,Male,CC damped tail
+M,55,2048,cohort_continuation_damped,0.2580936680908382,Male,CC damped tail
+M,75,2048,cohort_continuation_damped,0.20419862053684706,Male,CC damped tail
+M,35,2022,cohort_curvature,0.305018684865146,Male,Cohort curvature
+M,55,2022,cohort_curvature,0.2353810354002667,Male,Cohort curvature
+M,75,2022,cohort_curvature,0.1682577418694078,Male,Cohort curvature
+M,35,2023,cohort_curvature,0.29868740002638383,Male,Cohort curvature
+M,55,2023,cohort_curvature,0.23568869947789853,Male,Cohort curvature
+M,75,2023,cohort_curvature,0.17143913824693716,Male,Cohort curvature
+M,35,2024,cohort_curvature,0.2917684022292845,Male,Cohort curvature
+M,55,2024,cohort_curvature,0.2378499402706095,Male,Cohort curvature
+M,75,2024,cohort_curvature,0.17448592394189089,Male,Cohort curvature
+M,35,2025,cohort_curvature,0.28550269175071824,Male,Cohort curvature
+M,55,2025,cohort_curvature,0.24930011117325954,Male,Cohort curvature
+M,75,2025,cohort_curvature,0.17845189082073182,Male,Cohort curvature
+M,35,2026,cohort_curvature,0.2800731518414217,Male,Cohort curvature
+M,55,2026,cohort_curvature,0.24973621393242962,Male,Cohort curvature
+M,75,2026,cohort_curvature,0.181977139323473,Male,Cohort curvature
+M,35,2027,cohort_curvature,0.2722418320739782,Male,Cohort curvature
+M,55,2027,cohort_curvature,0.24704501286287028,Male,Cohort curvature
+M,75,2027,cohort_curvature,0.18543936994755184,Male,Cohort curvature
+M,35,2028,cohort_curvature,0.26433806250521036,Male,Cohort curvature
+M,55,2028,cohort_curvature,0.25105152061626573,Male,Cohort curvature
+M,75,2028,cohort_curvature,0.18834927188335593,Male,Cohort curvature
+M,35,2029,cohort_curvature,0.25288490075612463,Male,Cohort curvature
+M,55,2029,cohort_curvature,0.25426708440566553,Male,Cohort curvature
+M,75,2029,cohort_curvature,0.19226704503585182,Male,Cohort curvature
+M,35,2030,cohort_curvature,0.24518152901425042,Male,Cohort curvature
+M,55,2030,cohort_curvature,0.25482529760356426,Male,Cohort curvature
+M,75,2030,cohort_curvature,0.19344944605486164,Male,Cohort curvature
+M,35,2031,cohort_curvature,0.23950021282310854,Male,Cohort curvature
+M,55,2031,cohort_curvature,0.2570526094987805,Male,Cohort curvature
+M,75,2031,cohort_curvature,0.19175421304797702,Male,Cohort curvature
+M,35,2032,cohort_curvature,0.2333077103835538,Male,Cohort curvature
+M,55,2032,cohort_curvature,0.2644563253359858,Male,Cohort curvature
+M,75,2032,cohort_curvature,0.1939186504203858,Male,Cohort curvature
+M,35,2033,cohort_curvature,0.22356632662838255,Male,Cohort curvature
+M,55,2033,cohort_curvature,0.27624405276170694,Male,Cohort curvature
+M,75,2033,cohort_curvature,0.1937605148035886,Male,Cohort curvature
+M,35,2034,cohort_curvature,0.21491370039128183,Male,Cohort curvature
+M,55,2034,cohort_curvature,0.2720435024303464,Male,Cohort curvature
+M,75,2034,cohort_curvature,0.19195941613473808,Male,Cohort curvature
+M,35,2035,cohort_curvature,0.20942011319894988,Male,Cohort curvature
+M,55,2035,cohort_curvature,0.2712895698802176,Male,Cohort curvature
+M,75,2035,cohort_curvature,0.18847976836509742,Male,Cohort curvature
+M,35,2036,cohort_curvature,0.20161795545646335,Male,Cohort curvature
+M,55,2036,cohort_curvature,0.2767096173460513,Male,Cohort curvature
+M,75,2036,cohort_curvature,0.19011585533400097,Male,Cohort curvature
+M,35,2037,cohort_curvature,0.19859731140162973,Male,Cohort curvature
+M,55,2037,cohort_curvature,0.2771819070352784,Male,Cohort curvature
+M,75,2037,cohort_curvature,0.18600906921185884,Male,Cohort curvature
+M,35,2038,cohort_curvature,0.19260584162195957,Male,Cohort curvature
+M,55,2038,cohort_curvature,0.2791602962595039,Male,Cohort curvature
+M,75,2038,cohort_curvature,0.1809858645683278,Male,Cohort curvature
+M,35,2039,cohort_curvature,0.18791251162428027,Male,Cohort curvature
+M,55,2039,cohort_curvature,0.28037242620702346,Male,Cohort curvature
+M,75,2039,cohort_curvature,0.18099124345710335,Male,Cohort curvature
+M,35,2040,cohort_curvature,0.18422151370401507,Male,Cohort curvature
+M,55,2040,cohort_curvature,0.2811784573813068,Male,Cohort curvature
+M,75,2040,cohort_curvature,0.1786457077475773,Male,Cohort curvature
+M,35,2041,cohort_curvature,0.18130931741048933,Male,Cohort curvature
+M,55,2041,cohort_curvature,0.276864090804922,Male,Cohort curvature
+M,75,2041,cohort_curvature,0.1745671073087925,Male,Cohort curvature
+M,35,2042,cohort_curvature,0.1790054624540749,Male,Cohort curvature
+M,55,2042,cohort_curvature,0.2766572398667042,Male,Cohort curvature
+M,75,2042,cohort_curvature,0.1749924323337432,Male,Cohort curvature
+M,35,2043,cohort_curvature,0.17717890948896506,Male,Cohort curvature
+M,55,2043,cohort_curvature,0.2706853645018825,Male,Cohort curvature
+M,75,2043,cohort_curvature,0.17523925343903515,Male,Cohort curvature
+M,35,2044,cohort_curvature,0.17572822175365707,Male,Cohort curvature
+M,55,2044,cohort_curvature,0.26417068807634714,Male,Cohort curvature
+M,75,2044,cohort_curvature,0.17697452951050577,Male,Cohort curvature
+M,35,2045,cohort_curvature,0.17457441303498208,Male,Cohort curvature
+M,55,2045,cohort_curvature,0.25828150295320074,Male,Cohort curvature
+M,75,2045,cohort_curvature,0.18621014006106712,Male,Cohort curvature
+M,35,2046,cohort_curvature,0.17365567345066224,Male,Cohort curvature
+M,55,2046,cohort_curvature,0.25318619904494416,Male,Cohort curvature
+M,75,2046,cohort_curvature,0.18656330653057082,Male,Cohort curvature
+M,35,2047,cohort_curvature,0.1729234347559939,Male,Cohort curvature
+M,55,2047,cohort_curvature,0.24584994799824333,Male,Cohort curvature
+M,75,2047,cohort_curvature,0.18438556294102493,Male,Cohort curvature
+M,35,2048,cohort_curvature,0.17233940374010587,Male,Cohort curvature
+M,55,2048,cohort_curvature,0.23846133011714796,Male,Cohort curvature
+M,75,2048,cohort_curvature,0.18762910268095984,Male,Cohort curvature
+M,35,2022,apc_continuation,0.305018684865146,Male,APC continuation
+M,55,2022,apc_continuation,0.2353810354002667,Male,APC continuation
+M,75,2022,apc_continuation,0.1682577418694078,Male,APC continuation
+M,35,2023,apc_continuation,0.29129282051738187,Male,APC continuation
+M,55,2023,apc_continuation,0.2293437346113003,Male,APC continuation
+M,75,2023,apc_continuation,0.16644715798237394,Male,APC continuation
+M,35,2024,apc_continuation,0.2772937789346854,Male,APC continuation
+M,55,2024,apc_continuation,0.2251996623261822,Male,APC continuation
+M,75,2024,apc_continuation,0.16447843122493447,Male,APC continuation
+M,35,2025,apc_continuation,0.26424908111637546,Male,APC continuation
+M,55,2025,apc_continuation,0.22987445484381402,Male,APC continuation
+M,75,2025,apc_continuation,0.16334556061920952,Male,APC continuation
+M,35,2026,apc_continuation,0.25231042021601496,Male,APC continuation
+M,55,2026,apc_continuation,0.22404482735872486,Male,APC continuation
+M,75,2026,apc_continuation,0.16175356398527974,Male,APC continuation
+M,35,2027,apc_continuation,0.2384739611120686,Male,APC continuation
+M,55,2027,apc_continuation,0.21547710680594837,Male,APC continuation
+M,75,2027,apc_continuation,0.1600700350626395,Male,APC continuation
+M,35,2028,apc_continuation,0.2249786101617129,Male,APC continuation
+M,55,2028,apc_continuation,0.2130973486943069,Male,APC continuation
+M,75,2028,apc_continuation,0.15787625047195766,Male,APC continuation
+M,35,2029,apc_continuation,0.20879809130783997,Male,APC continuation
+M,55,2029,apc_continuation,0.21000704393270972,Male,APC continuation
+M,75,2029,apc_continuation,0.15653392692827742,Male,APC continuation
+M,35,2030,apc_continuation,0.19640188044841084,Male,APC continuation
+M,55,2030,apc_continuation,0.20464717919855208,Male,APC continuation
+M,75,2030,apc_continuation,0.1528775123375093,Male,APC continuation
+M,35,2031,apc_continuation,0.1861176724083716,Male,APC continuation
+M,55,2031,apc_continuation,0.20079072877045917,Male,APC continuation
+M,75,2031,apc_continuation,0.1469573747861616,Male,APC continuation
+M,35,2032,apc_continuation,0.17576617572446523,Male,APC continuation
+M,55,2032,apc_continuation,0.2012490194720932,Male,APC continuation
+M,75,2032,apc_continuation,0.1442638336973283,Male,APC continuation
+M,35,2033,apc_continuation,0.1629919721485033,Male,APC continuation
+M,55,2033,apc_continuation,0.20516840266909975,Male,APC continuation
+M,75,2033,apc_continuation,0.13980776585551322,Male,APC continuation
+M,35,2034,apc_continuation,0.1515823535931506,Male,APC continuation
+M,55,2034,apc_continuation,0.1960817115594217,Male,APC continuation
+M,75,2034,apc_continuation,0.13423573694740323,Male,APC continuation
+M,35,2035,apc_continuation,0.14299078707993046,Male,APC continuation
+M,55,2035,apc_continuation,0.18995020445110475,Male,APC continuation
+M,75,2035,apc_continuation,0.1276205858595544,Male,APC continuation
+M,35,2036,apc_continuation,0.1330779545392726,Male,APC continuation
+M,55,2036,apc_continuation,0.18867488997681525,Male,APC continuation
+M,75,2036,apc_continuation,0.12487440998769297,Male,APC continuation
+M,35,2037,apc_continuation,0.12692302568837627,Male,APC continuation
+M,55,2037,apc_continuation,0.1836453880971884,Male,APC continuation
+M,75,2037,apc_continuation,0.118207796140117,Male,APC continuation
+M,35,2038,apc_continuation,0.11898450264009425,Male,APC continuation
+M,55,2038,apc_continuation,0.17982310131471774,Male,APC continuation
+M,75,2038,apc_continuation,0.11119442858819185,Male,APC continuation
+M,35,2039,apc_continuation,0.11215511984249112,Male,APC continuation
+M,55,2039,apc_continuation,0.17550724034915,Male,APC continuation
+M,75,2039,apc_continuation,0.10773206669381531,Male,APC continuation
+M,35,2040,apc_continuation,0.10618643885237256,Male,APC continuation
+M,55,2040,apc_continuation,0.1709862110410751,Male,APC continuation
+M,75,2040,apc_continuation,0.10288425318709551,Male,APC continuation
+M,35,2041,apc_continuation,0.10089394565337709,Male,APC continuation
+M,55,2041,apc_continuation,0.1630567483865411,Male,APC continuation
+M,75,2041,apc_continuation,0.09715999847784215,Male,APC continuation
+M,35,2042,apc_continuation,0.09613937358349176,Male,APC continuation
+M,55,2042,apc_continuation,0.15812460917654964,Male,APC continuation
+M,75,2042,apc_continuation,0.09433693101567917,Male,APC continuation
+M,35,2043,apc_continuation,0.0918182632874482,Male,APC continuation
+M,55,2043,apc_continuation,0.14958621535429922,Male,APC continuation
+M,75,2043,apc_continuation,0.09148443697286013,Male,APC continuation
+M,35,2044,apc_continuation,0.08785110340478883,Male,APC continuation
+M,55,2044,apc_continuation,0.14104203881199992,Male,APC continuation
+M,75,2044,apc_continuation,0.08954195140961371,Male,APC continuation
+M,35,2045,apc_continuation,0.08417694787266626,Male,APC continuation
+M,55,2045,apc_continuation,0.13322544009609114,Male,APC continuation
+M,75,2045,apc_continuation,0.09173411335203005,Male,APC continuation
+M,35,2046,apc_continuation,0.08074876757125139,Male,APC continuation
+M,55,2046,apc_continuation,0.12619108255109648,Male,APC continuation
+M,75,2046,apc_continuation,0.08900286408019636,Male,APC continuation
+M,35,2047,apc_continuation,0.07753003177817717,Male,APC continuation
+M,55,2047,apc_continuation,0.11817772073546022,Male,APC continuation
+M,75,2047,apc_continuation,0.08503338075045302,Male,APC continuation
+M,35,2048,apc_continuation,0.07449217222935592,Male,APC continuation
+M,55,2048,apc_continuation,0.11050216136261885,Male,APC continuation
+M,75,2048,apc_continuation,0.08394011943518656,Male,APC continuation
+F,35,2022,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2022,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2022,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2023,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2023,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2023,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2024,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2024,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2024,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2025,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2025,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2025,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2026,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2026,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2026,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2027,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2027,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2027,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2028,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2028,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2028,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2029,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2029,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2029,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2030,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2030,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2030,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2031,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2031,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2031,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2032,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2032,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2032,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2033,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2033,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2033,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2034,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2034,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2034,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2035,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2035,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2035,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2036,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2036,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2036,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2037,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2037,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2037,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2038,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2038,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2038,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2039,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2039,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2039,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2040,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2040,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2040,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2041,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2041,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2041,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2042,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2042,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2042,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2043,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2043,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2043,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2044,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2044,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2044,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2045,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2045,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2045,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2046,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2046,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2046,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2047,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2047,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2047,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2048,freeze,0.23808386047365124,Female,Frozen age profile
+F,55,2048,freeze,0.17587080838442185,Female,Frozen age profile
+F,75,2048,freeze,0.09321273290485821,Female,Frozen age profile
+F,35,2022,cohort_continuation,0.23808386047365124,Female,CC constant tail
+F,55,2022,cohort_continuation,0.17587080838442185,Female,CC constant tail
+F,75,2022,cohort_continuation,0.09321273290485821,Female,CC constant tail
+F,35,2023,cohort_continuation,0.2373497171283147,Female,CC constant tail
+F,55,2023,cohort_continuation,0.17474602787892868,Female,CC constant tail
+F,75,2023,cohort_continuation,0.09899447571890022,Female,CC constant tail
+F,35,2024,cohort_continuation,0.22890283445855558,Female,CC constant tail
+F,55,2024,cohort_continuation,0.1746032448620174,Female,CC constant tail
+F,75,2024,cohort_continuation,0.1046037705394722,Female,CC constant tail
+F,35,2025,cohort_continuation,0.21827245665462083,Female,CC constant tail
+F,55,2025,cohort_continuation,0.17837589584278762,Female,CC constant tail
+F,75,2025,cohort_continuation,0.11399217923676558,Female,CC constant tail
+F,35,2026,cohort_continuation,0.20108095862587694,Female,CC constant tail
+F,55,2026,cohort_continuation,0.17531401563277163,Female,CC constant tail
+F,75,2026,cohort_continuation,0.12589913314421255,Female,CC constant tail
+F,35,2027,cohort_continuation,0.18362000446895793,Female,CC constant tail
+F,55,2027,cohort_continuation,0.17194054607944678,Female,CC constant tail
+F,75,2027,cohort_continuation,0.13531914956371544,Female,CC constant tail
+F,35,2028,cohort_continuation,0.18071677401970176,Female,CC constant tail
+F,55,2028,cohort_continuation,0.17109809038247697,Female,CC constant tail
+F,75,2028,cohort_continuation,0.1444997171168898,Female,CC constant tail
+F,35,2029,cohort_continuation,0.16334022734739365,Female,CC constant tail
+F,55,2029,cohort_continuation,0.173606392962203,Female,CC constant tail
+F,75,2029,cohort_continuation,0.14515390771556,Female,CC constant tail
+F,35,2030,cohort_continuation,0.15491744023288356,Female,CC constant tail
+F,55,2030,cohort_continuation,0.1797497928469756,Female,CC constant tail
+F,75,2030,cohort_continuation,0.14986292538305815,Female,CC constant tail
+F,35,2031,cohort_continuation,0.14987860080311974,Female,CC constant tail
+F,55,2031,cohort_continuation,0.18749008097755612,Female,CC constant tail
+F,75,2031,cohort_continuation,0.16319662999869616,Female,CC constant tail
+F,35,2032,cohort_continuation,0.1396638958008775,Female,CC constant tail
+F,55,2032,cohort_continuation,0.19321136167505282,Female,CC constant tail
+F,75,2032,cohort_continuation,0.1672246105424784,Female,CC constant tail
+F,35,2033,cohort_continuation,0.1313353051018004,Female,CC constant tail
+F,55,2033,cohort_continuation,0.200433678581921,Female,CC constant tail
+F,75,2033,cohort_continuation,0.16888948237559204,Female,CC constant tail
+F,35,2034,cohort_continuation,0.12392079030367271,Female,CC constant tail
+F,55,2034,cohort_continuation,0.20362435176341692,Female,CC constant tail
+F,75,2034,cohort_continuation,0.17646744862627062,Female,CC constant tail
+F,35,2035,cohort_continuation,0.11602073760203019,Female,CC constant tail
+F,55,2035,cohort_continuation,0.2068158394025801,Female,CC constant tail
+F,75,2035,cohort_continuation,0.17765397000346608,Female,CC constant tail
+F,35,2036,cohort_continuation,0.11008186045280595,Female,CC constant tail
+F,55,2036,cohort_continuation,0.21087837073698854,Female,CC constant tail
+F,75,2036,cohort_continuation,0.17614425520909668,Female,CC constant tail
+F,35,2037,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2037,cohort_continuation,0.21055975412816924,Female,CC constant tail
+F,75,2037,cohort_continuation,0.16719195841659512,Female,CC constant tail
+F,35,2038,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2038,cohort_continuation,0.21806031543318802,Female,CC constant tail
+F,75,2038,cohort_continuation,0.16920471102736906,Female,CC constant tail
+F,35,2039,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2039,cohort_continuation,0.21576449696451397,Female,CC constant tail
+F,75,2039,cohort_continuation,0.16609277874554546,Female,CC constant tail
+F,35,2040,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2040,cohort_continuation,0.21686398486814193,Female,CC constant tail
+F,75,2040,cohort_continuation,0.15840573229056584,Female,CC constant tail
+F,35,2041,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2041,cohort_continuation,0.2187656928666228,Female,CC constant tail
+F,75,2041,cohort_continuation,0.14567589060696445,Female,CC constant tail
+F,35,2042,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2042,cohort_continuation,0.2213597127110051,Female,CC constant tail
+F,75,2042,cohort_continuation,0.14132127855044435,Female,CC constant tail
+F,35,2043,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2043,cohort_continuation,0.22066220374185394,Female,CC constant tail
+F,75,2043,cohort_continuation,0.14037982140311947,Female,CC constant tail
+F,35,2044,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2044,cohort_continuation,0.212643614972391,Female,CC constant tail
+F,75,2044,cohort_continuation,0.140260346103592,Female,CC constant tail
+F,35,2045,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2045,cohort_continuation,0.20256996042961167,Female,CC constant tail
+F,75,2045,cohort_continuation,0.14341988742981512,Female,CC constant tail
+F,35,2046,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2046,cohort_continuation,0.1863204432599199,Female,CC constant tail
+F,75,2046,cohort_continuation,0.14085517207411333,Female,CC constant tail
+F,35,2047,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2047,cohort_continuation,0.16986869824904005,Female,CC constant tail
+F,75,2047,cohort_continuation,0.13803379146884973,Female,CC constant tail
+F,35,2048,cohort_continuation,0.10363454636455927,Female,CC constant tail
+F,55,2048,cohort_continuation,0.16713837754340174,Female,CC constant tail
+F,75,2048,cohort_continuation,0.13732991607322456,Female,CC constant tail
+F,35,2022,cohort_continuation_damped,0.23808386047365124,Female,CC damped tail
+F,55,2022,cohort_continuation_damped,0.17587080838442185,Female,CC damped tail
+F,75,2022,cohort_continuation_damped,0.09321273290485821,Female,CC damped tail
+F,35,2023,cohort_continuation_damped,0.2373497171283147,Female,CC damped tail
+F,55,2023,cohort_continuation_damped,0.17474602787892868,Female,CC damped tail
+F,75,2023,cohort_continuation_damped,0.09899447571890022,Female,CC damped tail
+F,35,2024,cohort_continuation_damped,0.22890283445855558,Female,CC damped tail
+F,55,2024,cohort_continuation_damped,0.1746032448620174,Female,CC damped tail
+F,75,2024,cohort_continuation_damped,0.1046037705394722,Female,CC damped tail
+F,35,2025,cohort_continuation_damped,0.21827245665462083,Female,CC damped tail
+F,55,2025,cohort_continuation_damped,0.17837589584278762,Female,CC damped tail
+F,75,2025,cohort_continuation_damped,0.11399217923676558,Female,CC damped tail
+F,35,2026,cohort_continuation_damped,0.20108095862587694,Female,CC damped tail
+F,55,2026,cohort_continuation_damped,0.17531401563277163,Female,CC damped tail
+F,75,2026,cohort_continuation_damped,0.12589913314421255,Female,CC damped tail
+F,35,2027,cohort_continuation_damped,0.18362000446895793,Female,CC damped tail
+F,55,2027,cohort_continuation_damped,0.17194054607944678,Female,CC damped tail
+F,75,2027,cohort_continuation_damped,0.13531914956371544,Female,CC damped tail
+F,35,2028,cohort_continuation_damped,0.18071677401970176,Female,CC damped tail
+F,55,2028,cohort_continuation_damped,0.17109809038247697,Female,CC damped tail
+F,75,2028,cohort_continuation_damped,0.1444997171168898,Female,CC damped tail
+F,35,2029,cohort_continuation_damped,0.16334022734739365,Female,CC damped tail
+F,55,2029,cohort_continuation_damped,0.173606392962203,Female,CC damped tail
+F,75,2029,cohort_continuation_damped,0.14515390771556,Female,CC damped tail
+F,35,2030,cohort_continuation_damped,0.15491744023288356,Female,CC damped tail
+F,55,2030,cohort_continuation_damped,0.1797497928469756,Female,CC damped tail
+F,75,2030,cohort_continuation_damped,0.14986292538305815,Female,CC damped tail
+F,35,2031,cohort_continuation_damped,0.14987860080311974,Female,CC damped tail
+F,55,2031,cohort_continuation_damped,0.18749008097755612,Female,CC damped tail
+F,75,2031,cohort_continuation_damped,0.16319662999869616,Female,CC damped tail
+F,35,2032,cohort_continuation_damped,0.1396638958008775,Female,CC damped tail
+F,55,2032,cohort_continuation_damped,0.19321136167505282,Female,CC damped tail
+F,75,2032,cohort_continuation_damped,0.1672246105424784,Female,CC damped tail
+F,35,2033,cohort_continuation_damped,0.1313353051018004,Female,CC damped tail
+F,55,2033,cohort_continuation_damped,0.200433678581921,Female,CC damped tail
+F,75,2033,cohort_continuation_damped,0.16888948237559204,Female,CC damped tail
+F,35,2034,cohort_continuation_damped,0.12392079030367271,Female,CC damped tail
+F,55,2034,cohort_continuation_damped,0.20362435176341692,Female,CC damped tail
+F,75,2034,cohort_continuation_damped,0.17646744862627062,Female,CC damped tail
+F,35,2035,cohort_continuation_damped,0.11602073760203019,Female,CC damped tail
+F,55,2035,cohort_continuation_damped,0.2068158394025801,Female,CC damped tail
+F,75,2035,cohort_continuation_damped,0.17765397000346608,Female,CC damped tail
+F,35,2036,cohort_continuation_damped,0.11008186045280595,Female,CC damped tail
+F,55,2036,cohort_continuation_damped,0.21087837073698854,Female,CC damped tail
+F,75,2036,cohort_continuation_damped,0.17614425520909668,Female,CC damped tail
+F,35,2037,cohort_continuation_damped,0.10363454636455927,Female,CC damped tail
+F,55,2037,cohort_continuation_damped,0.21055975412816924,Female,CC damped tail
+F,75,2037,cohort_continuation_damped,0.16719195841659512,Female,CC damped tail
+F,35,2038,cohort_continuation_damped,0.09756821076388557,Female,CC damped tail
+F,55,2038,cohort_continuation_damped,0.21806031543318802,Female,CC damped tail
+F,75,2038,cohort_continuation_damped,0.16920471102736906,Female,CC damped tail
+F,35,2039,cohort_continuation_damped,0.09294522464283662,Female,CC damped tail
+F,55,2039,cohort_continuation_damped,0.21576449696451397,Female,CC damped tail
+F,75,2039,cohort_continuation_damped,0.16609277874554546,Female,CC damped tail
+F,35,2040,cohort_continuation_damped,0.08938938802145048,Female,CC damped tail
+F,55,2040,cohort_continuation_damped,0.21686398486814193,Female,CC damped tail
+F,75,2040,cohort_continuation_damped,0.15840573229056584,Female,CC damped tail
+F,35,2041,cohort_continuation_damped,0.08663354135283467,Female,CC damped tail
+F,55,2041,cohort_continuation_damped,0.2187656928666228,Female,CC damped tail
+F,75,2041,cohort_continuation_damped,0.14567589060696445,Female,CC damped tail
+F,35,2042,cohort_continuation_damped,0.08448447740579143,Female,CC damped tail
+F,55,2042,cohort_continuation_damped,0.2213597127110051,Female,CC damped tail
+F,75,2042,cohort_continuation_damped,0.14132127855044435,Female,CC damped tail
+F,35,2043,cohort_continuation_damped,0.08280018888528072,Female,CC damped tail
+F,55,2043,cohort_continuation_damped,0.22066220374185394,Female,CC damped tail
+F,75,2043,cohort_continuation_damped,0.14037982140311947,Female,CC damped tail
+F,35,2044,cohort_continuation_damped,0.0814748124876582,Female,CC damped tail
+F,55,2044,cohort_continuation_damped,0.212643614972391,Female,CC damped tail
+F,75,2044,cohort_continuation_damped,0.140260346103592,Female,CC damped tail
+F,35,2045,cohort_continuation_damped,0.08042846193957842,Female,CC damped tail
+F,55,2045,cohort_continuation_damped,0.20256996042961167,Female,CC damped tail
+F,75,2045,cohort_continuation_damped,0.14341988742981512,Female,CC damped tail
+F,35,2046,cohort_continuation_damped,0.07960022597158342,Female,CC damped tail
+F,55,2046,cohort_continuation_damped,0.1863204432599199,Female,CC damped tail
+F,75,2046,cohort_continuation_damped,0.14085517207411333,Female,CC damped tail
+F,35,2047,cohort_continuation_damped,0.07894325479718235,Female,CC damped tail
+F,55,2047,cohort_continuation_damped,0.16986869824904005,Female,CC damped tail
+F,75,2047,cohort_continuation_damped,0.13803379146884973,Female,CC damped tail
+F,35,2048,cohort_continuation_damped,0.07842125121749387,Female,CC damped tail
+F,55,2048,cohort_continuation_damped,0.16713837754340174,Female,CC damped tail
+F,75,2048,cohort_continuation_damped,0.13732991607322456,Female,CC damped tail
+F,35,2022,cohort_curvature,0.23808386047365124,Female,Cohort curvature
+F,55,2022,cohort_curvature,0.17587080838442185,Female,Cohort curvature
+F,75,2022,cohort_curvature,0.09321273290485821,Female,Cohort curvature
+F,35,2023,cohort_curvature,0.23644775343921778,Female,Cohort curvature
+F,55,2023,cohort_curvature,0.17402768071375033,Female,Cohort curvature
+F,75,2023,cohort_curvature,0.0985503417253997,Female,Cohort curvature
+F,35,2024,cohort_curvature,0.2271462947888326,Female,Cohort curvature
+F,55,2024,cohort_curvature,0.1731698094312887,Female,Cohort curvature
+F,75,2024,cohort_curvature,0.10367282687521773,Female,Cohort curvature
+F,35,2025,cohort_curvature,0.21572923303316044,Female,Cohort curvature
+F,55,2025,cohort_curvature,0.17619275699321513,Female,Cohort curvature
+F,75,2025,cohort_curvature,0.11248914693625663,Female,Cohort curvature
+F,35,2026,cohort_curvature,0.19789396805193885,Female,Cohort curvature
+F,55,2026,cohort_curvature,0.1724472620292519,Female,Cohort curvature
+F,75,2026,cohort_curvature,0.12371919541560018,Female,Cohort curvature
+F,35,2027,cohort_curvature,0.17990986467782902,Female,Cohort curvature
+F,55,2027,cohort_curvature,0.168417711713505,Female,Cohort curvature
+F,75,2027,cohort_curvature,0.13242664430408876,Female,Cohort curvature
+F,35,2028,cohort_curvature,0.17632677033870103,Female,Cohort curvature
+F,55,2028,cohort_curvature,0.16689414741354325,Female,Cohort curvature
+F,75,2028,cohort_curvature,0.14083826472776115,Female,Cohort curvature
+F,35,2029,cohort_curvature,0.15862324387885227,Female,Cohort curvature
+F,55,2029,cohort_curvature,0.16865270220245634,Female,Cohort curvature
+F,75,2029,cohort_curvature,0.14087368426090885,Female,Cohort curvature
+F,35,2030,cohort_curvature,0.14976354003964648,Female,Cohort curvature
+F,55,2030,cohort_curvature,0.17393979371906382,Female,Cohort curvature
+F,75,2030,cohort_curvature,0.1448483599092925,Female,Cohort curvature
+F,35,2031,cohort_curvature,0.14424662248383907,Female,Cohort curvature
+F,55,2031,cohort_curvature,0.1807452669728738,Female,Cohort curvature
+F,75,2031,cohort_curvature,0.15715671621794572,Female,Cohort curvature
+F,35,2032,cohort_curvature,0.13377586902214608,Female,Cohort curvature
+F,55,2032,cohort_curvature,0.1855527336327955,Female,Cohort curvature
+F,75,2032,cohort_curvature,0.16039127919067842,Female,Cohort curvature
+F,35,2033,cohort_curvature,0.12519959931673036,Female,Cohort curvature
+F,55,2033,cohort_curvature,0.19178254559020058,Female,Cohort curvature
+F,75,2033,cohort_curvature,0.16132515550552526,Female,Cohort curvature
+F,35,2034,cohort_curvature,0.11756578267357179,Female,Cohort curvature
+F,55,2034,cohort_curvature,0.19408745252629842,Female,Cohort curvature
+F,75,2034,cohort_curvature,0.16793425080473576,Female,Cohort curvature
+F,35,2035,cohort_curvature,0.10953240287086444,Female,Cohort curvature
+F,55,2035,cohort_curvature,0.19637789022731167,Female,Cohort curvature
+F,75,2035,cohort_curvature,0.16837538487757686,Female,Cohort curvature
+F,35,2036,cohort_curvature,0.10342305615329683,Female,Cohort curvature
+F,55,2036,cohort_curvature,0.19948919857688788,Female,Cohort curvature
+F,75,2036,cohort_curvature,0.1662358300008888,Female,Cohort curvature
+F,35,2037,cohort_curvature,0.09688564500090915,Female,Cohort curvature
+F,55,2037,cohort_curvature,0.1983887914510548,Female,Cohort curvature
+F,75,2037,cohort_curvature,0.15702915028321052,Female,Cohort curvature
+F,35,2038,cohort_curvature,0.09076159620893613,Female,Cohort curvature
+F,55,2038,cohort_curvature,0.20475507930950693,Female,Cohort curvature
+F,75,2038,cohort_curvature,0.1582770640042197,Female,Cohort curvature
+F,35,2039,cohort_curvature,0.08611558519727826,Female,Cohort curvature
+F,55,2039,cohort_curvature,0.20175831342717232,Female,Cohort curvature
+F,75,2039,cohort_curvature,0.154675046241063,Female,Cohort curvature
+F,35,2040,cohort_curvature,0.08255500838276879,Female,Cohort curvature
+F,55,2040,cohort_curvature,0.2019994274347527,Female,Cohort curvature
+F,75,2040,cohort_curvature,0.1467970049299912,Female,Cohort curvature
+F,35,2041,cohort_curvature,0.07980355989336606,Female,Cohort curvature
+F,55,2041,cohort_curvature,0.20299629024396892,Female,Cohort curvature
+F,75,2041,cohort_curvature,0.13426955741521324,Female,Cohort curvature
+F,35,2042,cohort_curvature,0.07766297424785301,Female,Cohort curvature
+F,55,2042,cohort_curvature,0.20463922389897898,Female,Cohort curvature
+F,75,2042,cohort_curvature,0.12963993678394253,Female,Cohort curvature
+F,35,2043,cohort_curvature,0.07598850127472452,Female,Cohort curvature
+F,55,2043,cohort_curvature,0.20317166125706423,Female,Cohort curvature
+F,75,2043,cohort_curvature,0.128205937667879,Female,Cohort curvature
+F,35,2044,cohort_curvature,0.07467284731917526,Female,Cohort curvature
+F,55,2044,cohort_curvature,0.1948451878573463,Female,Cohort curvature
+F,75,2044,cohort_curvature,0.1275390670234225,Female,Cohort curvature
+F,35,2045,cohort_curvature,0.07363543569810714,Female,Cohort curvature
+F,55,2045,cohort_curvature,0.18466375031080207,Female,Cohort curvature
+F,75,2045,cohort_curvature,0.12989059379756346,Female,Cohort curvature
+F,35,2046,cohort_curvature,0.0728150757801802,Female,Cohort curvature
+F,55,2046,cohort_curvature,0.16884387540180415,Female,Cohort curvature
+F,75,2046,cohort_curvature,0.126977673922964,Female,Cohort curvature
+F,35,2047,cohort_curvature,0.07216486020818182,Female,Cohort curvature
+F,55,2047,cohort_curvature,0.15299620933945826,Female,Cohort curvature
+F,75,2047,cohort_curvature,0.12385159389991313,Female,Cohort curvature
+F,35,2048,cohort_curvature,0.07164854749816707,Female,Cohort curvature
+F,55,2048,cohort_curvature,0.1498511855190607,Female,Cohort curvature
+F,75,2048,cohort_curvature,0.12267171734847215,Female,Cohort curvature
+F,35,2022,apc_continuation,0.23808386047365124,Female,APC continuation
+F,55,2022,apc_continuation,0.17587080838442185,Female,APC continuation
+F,75,2022,apc_continuation,0.09321273290485821,Female,APC continuation
+F,35,2023,apc_continuation,0.2314262818681311,Female,APC continuation
+F,55,2023,apc_continuation,0.1700366272453853,Female,APC continuation
+F,75,2023,apc_continuation,0.09608887395593801,Female,APC continuation
+F,35,2024,apc_continuation,0.21745880789824987,Female,APC continuation
+F,55,2024,apc_continuation,0.16529200828898802,Female,APC continuation
+F,75,2024,apc_continuation,0.09857962872773425,Female,APC continuation
+F,35,2025,apc_continuation,0.20184661828310904,Female,APC continuation
+F,55,2025,apc_continuation,0.16432132010194797,Female,APC continuation
+F,75,2025,apc_continuation,0.10436613589223914,Female,APC continuation
+F,35,2026,apc_continuation,0.1807028771981352,Female,APC continuation
+F,55,2026,apc_continuation,0.15703395484382546,Female,APC continuation
+F,75,2026,apc_continuation,0.11207137698762562,Female,APC continuation
+F,35,2027,apc_continuation,0.16015673667828076,Female,APC continuation
+F,55,2027,apc_continuation,0.14969604015330826,Female,APC continuation
+F,75,2027,apc_continuation,0.11714223091116918,Female,APC continuation
+F,35,2028,apc_continuation,0.1532208157893291,Female,APC continuation
+F,55,2028,apc_continuation,0.14480694240565045,Female,APC continuation
+F,75,2028,apc_continuation,0.12169565320607237,Female,APC continuation
+F,35,2029,apc_continuation,0.13416158443377452,Female,APC continuation
+F,55,2029,apc_continuation,0.1429070764874611,Female,APC continuation
+F,75,2029,apc_continuation,0.11876286155270607,Female,APC continuation
+F,35,2030,apc_continuation,0.12339960296952858,Female,APC continuation
+F,55,2030,apc_continuation,0.14404094630766887,Female,APC continuation
+F,75,2030,apc_continuation,0.11922834257859949,Female,APC continuation
+F,35,2031,apc_continuation,0.11581778353281119,Female,APC continuation
+F,55,2031,apc_continuation,0.1463533182462973,Female,APC continuation
+F,75,2031,apc_continuation,0.12655978836864423,Female,APC continuation
+F,35,2032,apc_continuation,0.10450085350384965,Female,APC continuation
+F,55,2032,apc_continuation,0.14686817214295442,Female,APC continuation
+F,75,2032,apc_continuation,0.1261400006137517,Female,APC continuation
+F,35,2033,apc_continuation,0.09514992824093647,Female,APC continuation
+F,55,2033,apc_continuation,0.14846416987143068,Female,APC continuation
+F,75,2033,apc_continuation,0.12383221237717085,Female,APC continuation
+F,35,2034,apc_continuation,0.08691201476724855,Female,APC continuation
+F,55,2034,apc_continuation,0.14680084315521363,Female,APC continuation
+F,75,2034,apc_continuation,0.12602310543706916,Female,APC continuation
+F,35,2035,apc_continuation,0.07872506966880329,Female,APC continuation
+F,55,2035,apc_continuation,0.14512511511543588,Female,APC continuation
+F,75,2035,apc_continuation,0.12330958353987888,Female,APC continuation
+F,35,2036,apc_continuation,0.0722890480861329,Female,APC continuation
+F,55,2036,apc_continuation,0.14408331828251805,Female,APC continuation
+F,75,2036,apc_continuation,0.1186962619586559,Female,APC continuation
+F,35,2037,apc_continuation,0.06582709556214011,Female,APC continuation
+F,55,2037,apc_continuation,0.13982945227466537,Female,APC continuation
+F,75,2037,apc_continuation,0.10901781690735295,Female,APC continuation
+F,35,2038,apc_continuation,0.05993411542589548,Female,APC continuation
+F,55,2038,apc_continuation,0.14122305726748322,Female,APC continuation
+F,75,2038,apc_continuation,0.10722196773709665,Female,APC continuation
+F,35,2039,apc_continuation,0.055233644987628096,Female,APC continuation
+F,55,2039,apc_continuation,0.1356740410265812,Female,APC continuation
+F,75,2039,apc_continuation,0.10204111307771009,Female,APC continuation
+F,35,2040,apc_continuation,0.05140256452605323,Female,APC continuation
+F,55,2040,apc_continuation,0.13259356838883182,Female,APC continuation
+F,75,2040,apc_continuation,0.09412126854814473,Female,APC continuation
+F,35,2041,apc_continuation,0.04821617746770566,Female,APC continuation
+F,55,2041,apc_continuation,0.1301008843490167,Female,APC continuation
+F,75,2041,apc_continuation,0.08346907350518602,Female,APC continuation
+F,35,2042,apc_continuation,0.04551530868723816,Female,APC continuation
+F,55,2042,apc_continuation,0.1280888325674797,Female,APC continuation
+F,75,2042,apc_continuation,0.07838013371974448,Female,APC continuation
+F,35,2043,apc_continuation,0.04318534282410867,Female,APC continuation
+F,55,2043,apc_continuation,0.12400645668122746,Female,APC continuation
+F,75,2043,apc_continuation,0.07548380570377179,Female,APC continuation
+F,35,2044,apc_continuation,0.041142567073832965,Female,APC continuation
+F,55,2044,apc_continuation,0.11554750007211763,Female,APC continuation
+F,75,2044,apc_continuation,0.07314502306921238,Female,APC continuation
+F,35,2045,apc_continuation,0.03932507944084828,Female,APC continuation
+F,55,2045,apc_continuation,0.1062584142326135,Female,APC continuation
+F,75,2045,apc_continuation,0.07266836338254817,Female,APC continuation
+F,35,2046,apc_continuation,0.03768661259739537,Female,APC continuation
+F,55,2046,apc_continuation,0.09394907148037797,Female,APC continuation
+F,75,2046,apc_continuation,0.06910950656524388,Female,APC continuation
+F,35,2047,apc_continuation,0.03619225931960805,Female,APC continuation
+F,55,2047,apc_continuation,0.08227637078709504,Female,APC continuation
+F,75,2047,apc_continuation,0.06556060609469179,Female,APC continuation
+F,35,2048,apc_continuation,0.03481546347470108,Female,APC continuation
+F,55,2048,apc_continuation,0.07839837704542202,Female,APC continuation
+F,75,2048,apc_continuation,0.06321509720017393,Female,APC continuation

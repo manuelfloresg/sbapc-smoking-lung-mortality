@@ -1,7 +1,4 @@
-# runs/replication_diagnostics.R
-# =============================================================
-# REPLICATION HUB: Section 4 (Simulations) & Appendix C
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
 source("runs/_runtime_setup.R")
 source("runs/_source_all.R")
@@ -16,10 +13,6 @@ library(patchwork)
 library(future)
 library(future.apply)
 
-# --- Canonical Configuration for Paper ---
-# ------------------------------------------------------------
-# PROJECT PARAMETERS
-# ------------------------------------------------------------
 .n_seeds_env <- suppressWarnings(as.integer(Sys.getenv("BAPC_N_SEEDS", "50")))
 if (!is.finite(.n_seeds_env) || .n_seeds_env < 1L) .n_seeds_env <- 50L
 CANONICAL_SEEDS <- seq_len(.n_seeds_env)
@@ -27,10 +20,9 @@ CANONICAL_DGPS  <- c("spec_linear")
 CANONICAL_SCENS <- c("freeze", "up1pc", "down1pc", "quit")
 CAUSE_ID        <- "lung"
 
-# Scenario Palette
 SCEN_COLORS <- c(
-  "up1pc"   = "#D73027", # Red
-  "freeze"  = "#FDAE61", # Orange
+  "up1pc"   = "#D73027",
+  "freeze"  = "#FDAE61",
   "down1pc" = "#00796B",
   "quit"    = "#512DA8"
 )
@@ -90,9 +82,8 @@ MODEL_LINETYPES <- stats::setNames(
   unname(MODEL_LABELS[c("truth", "sbapc", "sbapc_no_prev", "bapc")])
 )
 
-# Output Directories
 .out_base_env <- Sys.getenv("BAPC_OUT_BASE", unset = "")
-OUT_BASE    <- if (nzchar(.out_base_env)) .out_base_env else file.path(BAPC_PATHS$results, "20260515_FINAL_PROD")
+OUT_BASE    <- if (nzchar(.out_base_env)) .out_base_env else file.path(BAPC_PATHS$results, "simulation_results")
 OUT_BASE    <- normalizePath(OUT_BASE, winslash = "/", mustWork = FALSE)
 OUT_SEC4    <- file.path(OUT_BASE, "section4")
 OUT_APPENDIX <- file.path(OUT_BASE, "appendixC")
@@ -148,7 +139,7 @@ save_paper_plot <- function(plot, path_no_ext, width, height, bg = "white", form
 PAPER_EXPORT_PROFILE <- {
   val <- Sys.getenv("BAPC_PAPER_EXPORT_PROFILE", unset = "")
   if (!nzchar(val)) val <- getOption("BAPC_PAPER_EXPORT_PROFILE", "manuscript")
-  match.arg(as.character(val)[1], c("manuscript", "legacy"))
+  match.arg(as.character(val)[1], c("manuscript", "compact"))
 }
 
 PAPER_FIG_SPECS <- list(
@@ -166,7 +157,7 @@ PAPER_FIG_SPECS <- list(
     bias_distribution = list(width = 6.8, height = 4.8, base_size = 9.8),
     case_study = list(width = 6.8, height = 4.2, base_size = 9.8)
   ),
-  legacy = list(
+  compact = list(
     scenario_atlas = list(width = 14, height = 5, base_size = 12),
     waterfall = list(width = 8, height = 10, base_size = 9),
     sensitivity = list(width = 10, height = 6, base_size = 10.5),
@@ -313,10 +304,6 @@ write_figure_titles_notes <- function(section = c("section4", "appendixC"), case
   invisible(file.path(out_dir, "figure_titles_notes.md"))
 }
 
-# =============================================================
-# 1. SIMULATION RUNNER
-# =============================================================
-
 .simulation_information_args <- function(information_set = c("realistic", "oracle")) {
   information_set <- match.arg(as.character(information_set)[1], c("realistic", "oracle"))
   if (identical(information_set, "oracle")) {
@@ -345,22 +332,20 @@ run_single_seed_replication <- function(seed, dgp, scens = CANONICAL_SCENS, forc
     ))
   }
 
-  # Check if all scenarios for this seed/dgp exist
   all_exist <- all(vapply(scens, function(sc) {
     file.exists(file.path(raw_dir, sprintf("res_%s_s%d_%s.rds", dgp, seed, sc)))
   }, logical(1)))
-  
+
   if (all_exist && !force_rerun) {
     return(NULL)
   }
-  
+
   message("\n>>> Processing SEED: ", seed, " | DGP: ", dgp, " | information_set: ", information_set)
   sim_base <- sim_call("freeze")
   inputs <- build_inputs_sim(sim_base, cause_id = CAUSE_ID)
-  
-  # Use level trend and freeze for model alignment.
+
   extra_args <- list(trend_type = "level", gammaP_method = "freeze", sd_theta_IP = 2.0)
-  
+
   cfg_row <- tibble::tibble(
     cause_id = CAUSE_ID,
     AGE_M_MIN = sim_base$meta$age_min, AGE_M_MAX = sim_base$meta$age_max,
@@ -377,58 +362,50 @@ run_single_seed_replication <- function(seed, dgp, scens = CANONICAL_SCENS, forc
     MORT_SHOCK_YEARS = list(integer(0)),
     DOWNWEIGHT_F = list(integer(0))
   )
-  
-  # 1) Always run FREEZE first as the benchmark
+
   message("  Simulating base: freeze")
   sim_freeze <- sim_call("freeze")
   prev_cfg_freeze <- get_prev_config(scenario = "freeze")
   res_freeze <- do.call(run_pipeline_both_from_inputs, c(list(inputs = inputs, cfg_row = cfg_row, prev_cfg = prev_cfg_freeze), extra_args))
-  # SANITIZE IMMEDIATELY to avoid serialization memory limits/buffer overflows
+
   if (!is.null(res_freeze$resM)) res_freeze$resM <- sanitize_pipeline_output(res_freeze$resM, keep_rebuilder = TRUE)
   if (!is.null(res_freeze$resF)) res_freeze$resF <- sanitize_pipeline_output(res_freeze$resF, keep_rebuilder = TRUE)
   res_freeze$meta  <- list(seed = seed, dgp = dgp, scenario = "freeze", information_set = information_set,
                            args = c(sim_info_args, list(...)))
-  # Do not attach truth yet to keep res_freeze lightweight for the scenario rebuilder
-  
-  # 2) Rebuild other scenarios from the freeze benchmark
+
   other_scens <- setdiff(scens, "freeze")
-  gc() # Free memory before launching parallel loops
+  gc()
   for (scen in other_scens) {
     message("  Rebuilding: ", scen)
     prev_cfg_scen <- get_prev_config(scenario = scen)
-    
+
     out_rebuild <- do.call(.rebuild_scenario_freeze_benchmark, c(list(
-      res_base = res_freeze, 
+      res_base = res_freeze,
       inputs = inputs,
       cfg_row = cfg_row,
       prev_cfg_scen = prev_cfg_scen
     ), extra_args))
-    
-    # Capture truth for this specific scenario
+
     sim_scen <- sim_call(scen)
-    
+
     res_scen <- out_rebuild$res_scen
     res_scen$meta  <- list(seed = seed, dgp = dgp, scenario = scen, information_set = information_set,
                            args = c(sim_info_args, list(...)))
     res_scen$truth <- sim_scen$truth
     res_scen$inc_truth_grid <- sim_scen$inc_truth_grid
     res_scen$mort_truth_grid <- sim_scen$mort_truth_grid
-    # res_scen$pop_all <- sim_scen$pop_all # Too heavy
-    
-    # Now sanitize and save the scenario result
+
     if (exists("sanitize_pipeline_output", inherits = TRUE)) {
       if (!is.null(res_scen$resM)) res_scen$resM <- sanitize_pipeline_output(res_scen$resM, keep_rebuilder = FALSE)
       if (!is.null(res_scen$resF)) res_scen$resF <- sanitize_pipeline_output(res_scen$resF, keep_rebuilder = FALSE)
     }
     saveRDS(res_scen, file.path(raw_dir, sprintf("res_%s_s%d_%s.rds", dgp, seed, scen)))
   }
-  
-  # 3) Finally attach truth to freeze and save
+
   res_freeze$truth <- sim_freeze$truth
   res_freeze$inc_truth_grid <- sim_freeze$inc_truth_grid
   res_freeze$mort_truth_grid <- sim_freeze$mort_truth_grid
-  # res_freeze$pop_all <- sim_freeze$pop_all 
-  
+
   if (exists("sanitize_pipeline_output", inherits = TRUE)) {
     if (!is.null(res_freeze$resM)) res_freeze$resM <- sanitize_pipeline_output(res_freeze$resM, keep_rebuilder = FALSE)
     if (!is.null(res_freeze$resF)) res_freeze$resF <- sanitize_pipeline_output(res_freeze$resF, keep_rebuilder = FALSE)
@@ -436,40 +413,34 @@ run_single_seed_replication <- function(seed, dgp, scens = CANONICAL_SCENS, forc
   saveRDS(res_freeze, file.path(raw_dir, sprintf("res_%s_s%d_freeze.rds", dgp, seed)))
 }
 
-run_simulation_replication <- function(seeds = CANONICAL_SEEDS, 
-                                       dgps = CANONICAL_DGPS, 
+run_simulation_replication <- function(seeds = CANONICAL_SEEDS,
+                                       dgps = CANONICAL_DGPS,
                                        scens = CANONICAL_SCENS,
                                        force_rerun = FALSE,
                                        n_cores = NULL, ...) {
-  
+
   if (!is.null(n_cores) && n_cores > 1) {
     plan(multisession, workers = n_cores)
     message("Using parallel execution with ", n_cores, " cores.")
   } else {
     plan(sequential)
   }
-  
+
   tasks <- expand.grid(seed = seeds, dgp = dgps, stringsAsFactors = FALSE)
-  
+
   future_lapply(seq_len(nrow(tasks)), function(i) {
     seed <- tasks$seed[i]
     dgp <- tasks$dgp[i]
     run_single_seed_replication(seed = seed, dgp = dgp, scens = scens, force_rerun = force_rerun, ...)
   }, future.seed = TRUE)
-  
-  plan(sequential) # Reset
+
+  plan(sequential)
 }
 
-# =============================================================
-# 2. DATA EXTRACTION
-# =============================================================
-
-# --- Helpers ---
 read_rds_safe <- function(file) {
   rb <- try(readRDS(file), silent = TRUE)
   if (inherits(rb, "try-error")) return(rb)
-  
-  # Fix-up if the RDS was saved with the buggy JSON roundtrip (lists instead of data frames)
+
   for (sx in c("resM", "resF")) {
     if (!is.null(rb[[sx]]$diag)) {
       for (df_name in c("z_prev_hist", "z_prev_future")) {
@@ -572,16 +543,16 @@ extract_all_metrics <- function(seeds = CANONICAL_SEEDS,
     }
     message("Cached metrics use a different seed/scenario/DGP set; rebuilding extraction cache.")
   }
-  
+
   metrics_list <- list()
   deltas_list  <- list()
   support_list <- list()
   inc_list     <- list()
   mort_list    <- list()
-  
+
   for (seed in seeds) {
     for (dgp in dgps) {
-      # First, get freeze mort for deltas
+
       freeze_rds <- file.path(raw_dir, sprintf("res_%s_s%d_freeze.rds", dgp, seed))
       if (!file.exists(freeze_rds)) next
       rb_freeze <- readRDS(freeze_rds)
@@ -589,38 +560,33 @@ extract_all_metrics <- function(seeds = CANONICAL_SEEDS,
         message("  WARNING: Skipping freeze file without embedded truth: ", freeze_rds)
         next
       }
-      
-      # We need truth for freeze to get diag_res$mort
+
       diag_freeze <- compare_pipeline_to_truth(rb_freeze, rb_freeze, out_dir = NULL)
-      
+
       freeze_mort <- diag_freeze$mort %>% dplyr::select(period, sex, deaths_freeze = deaths_hat)
-      
+
       for (scen in scens) {
         rds_file <- file.path(raw_dir, sprintf("res_%s_s%d_%s.rds", dgp, seed, scen))
         if (!file.exists(rds_file)) next
-        # Read and process with robustness
+
         rb <- read_rds_safe(rds_file)
         if (inherits(rb, "try-error") || is.null(rb$inc_truth_grid)) {
           message("  WARNING: Skipping corrupt or incomplete file: ", rds_file)
           next
         }
-        
+
         diag_res <- compare_pipeline_to_truth(rb, rb, out_dir = NULL)
-        
-        # Metrics
+
         m <- diag_res$metrics %>% mutate(seed = seed, dgp = dgp, scenario = scen)
         metrics_list[[paste(seed, dgp, scen, sep="_")]] <- m
-        
-        # Detailed data for plotting
+
         inc_list[[paste(seed, dgp, scen, sep="_")]] <- diag_res$inc %>% mutate(seed = seed, dgp = dgp, scenario = scen)
         mort_list[[paste(seed, dgp, scen, sep="_")]] <- diag_res$mort %>% mutate(seed = seed, dgp = dgp, scenario = scen)
-        
-        # Support
+
         if (!is.null(diag_res$support)) {
           support_list[[paste(seed, dgp, scen, sep="_")]] <- diag_res$support %>% mutate(seed = seed, dgp = dgp, scenario = scen)
         }
-        
-        # Deltas
+
         if (scen != "freeze") {
           current_mort <- diag_res$mort %>% dplyr::select(period, sex, deaths_hat)
           delta_df <- current_mort %>%
@@ -635,7 +601,7 @@ extract_all_metrics <- function(seeds = CANONICAL_SEEDS,
       }
     }
   }
-  
+
   res <- list(
     metrics = bind_rows(metrics_list),
     deltas  = bind_rows(deltas_list),
@@ -647,41 +613,36 @@ extract_all_metrics <- function(seeds = CANONICAL_SEEDS,
   return(res)
 }
 
-# =============================================================
-# 3. PLOTTING FUNCTIONS
-# =============================================================
-
 plot_deconstruction_figure <- function(seed = 4, dgp = "spec_linear", scen = "quit",
                                        base_size = paper_fig_base_size("case_study")) {
   rds_file <- file.path(OUT_RAW, sprintf("res_%s_s%d_%s.rds", dgp, seed, scen))
   if (!file.exists(rds_file)) stop("RDS not found for deconstruction.")
   rb <- read_rds_safe(rds_file)
   if (inherits(rb, "try-error")) stop("Corrupt RDS for deconstruction: ", rds_file)
-  
+
   diag_res <- compare_pipeline_to_truth(rb, rb, out_dir = NULL)
-  
+
   df_mort <- diag_res$mort
-  
-  # Prepare comparative plotting data using user-friendly series names
+
   plot_df <- df_mort %>%
     dplyr::select(
-      period, sex, 
-      `Truth` = deaths_true, 
-      `SBAPC` = deaths_hat, 
-      `Incidence-anchored SBAPC` = deaths_noP, 
+      period, sex,
+      `Truth` = deaths_true,
+      `SBAPC` = deaths_hat,
+      `Incidence-anchored SBAPC` = deaths_noP,
       `BAPC benchmark` = deaths_bapc
     ) %>%
     tidyr::pivot_longer(
-      cols = c(`Truth`, `SBAPC`, `Incidence-anchored SBAPC`, `BAPC benchmark`), 
+      cols = c(`Truth`, `SBAPC`, `Incidence-anchored SBAPC`, `BAPC benchmark`),
       names_to = "Series", values_to = "Deaths"
     ) %>%
     dplyr::mutate(sex = factor(sex_public_label(sex), levels = c("Male", "Female")))
-  
+
   decomp_levels <- unname(MODEL_LABELS[c("truth", "sbapc", "sbapc_no_prev", "bapc")])
   plot_df$Series <- factor(plot_df$Series, levels = decomp_levels)
-  
+
   last_hist <- rb$meta$last_hist %||% 2022
-  
+
   g <- ggplot(plot_df, aes(x = period, y = Deaths, color = Series, linetype = Series)) +
     geom_line(linewidth = 1) +
     geom_vline(xintercept = last_hist, linetype = "dotted", color = "gray50") +
@@ -691,53 +652,48 @@ plot_deconstruction_figure <- function(seed = 4, dgp = "spec_linear", scen = "qu
     labs(y = "Annual deaths", x = "Year", color = "Series", linetype = "Series") +
     theme_paper_main(base_size = base_size) +
     theme(legend.position = "bottom")
-  
+
   return(g)
 }
 
 plot_scenario_atlas_by_sex <- function(seed = 4, sex_lab = "M",
                                        base_size = paper_fig_base_size("scenario_atlas")) {
-  # Scenarios to include in the requested order
+
   scens <- c("up1pc", "freeze", "down1pc", "quit")
   all_data <- list()
-  
+
   for (scen in scens) {
     f_path <- file.path(OUT_RAW, sprintf("res_%s_s%d_%s.rds", "spec_linear", seed, scen))
     if (!file.exists(f_path)) next
-    
+
     rb <- readRDS(f_path)
     sex_res <- if (sex_lab == "M") rb$resM else rb$resF
-    
-    # 1. Truth
+
     df_truth <- rb$mort_truth_grid[rb$mort_truth_grid$sex == sex_lab, ]
     df_truth <- aggregate(mort_deaths_scen_true ~ period, data = df_truth, FUN = sum, na.rm = TRUE)
     colnames(df_truth)[2] <- "deaths"
     df_truth$model <- "Truth"
-    
-    # 2. SBAPC
+
     df_inf <- data.frame(period = sex_res$annual_anchor$period, deaths = sex_res$annual_anchor$deaths_hat, model = MODEL_LABELS[["sbapc"]])
-    
-    # 3. Incidence-anchored SBAPC
+
     df_uninf <- data.frame(period = sex_res$annual_anchor_noP$period, deaths = sex_res$annual_anchor_noP$deaths_hat, model = MODEL_LABELS[["sbapc_no_prev"]])
-    
-    # 4. BAPC benchmark
+
     df_bapc <- data.frame(period = sex_res$annual_bapc$period, deaths = sex_res$annual_bapc$deaths_hat, model = MODEL_LABELS[["bapc"]])
-    
+
     combined <- bind_rows(df_truth, df_inf, df_uninf, df_bapc) %>%
       mutate(scenario = SCEN_LABELS[[scen]])
-    
+
     all_data[[scen]] <- combined
   }
-  
+
   df_final <- bind_rows(all_data) %>% filter(period > 1995)
   df_final$scenario <- factor(df_final$scenario, levels = SCEN_LABELS[scens])
   model_levels <- unname(MODEL_LABELS[c("truth", "sbapc", "sbapc_no_prev", "bapc")])
   df_final$model <- factor(df_final$model, levels = model_levels)
-  
-  # Colors and Types
+
   pal <- MODEL_COLORS[model_levels]
   types <- MODEL_LINETYPES[model_levels]
-  
+
   g <- ggplot(df_final, aes(x = period, y = deaths, color = model, linetype = model)) +
     facet_wrap(~scenario, nrow = 1, scales = "fixed") +
     geom_vline(xintercept = 2022, linetype = "dotted", color = "gray60") +
@@ -747,16 +703,14 @@ plot_scenario_atlas_by_sex <- function(seed = 4, sex_lab = "M",
     labs(y = "Annual deaths", x = "Year", color = "Model", linetype = "Model") +
     theme_paper_main(base_size = base_size) +
     theme(legend.position = "bottom", strip.background = element_rect(fill = "gray95"))
-  
+
   return(g)
 }
-
-# =============================================================
 
 plot_scenario_sensitivity_informed <- function(seed = 4, dgp = "spec_linear",
                                                base_size = paper_fig_base_size("sensitivity")) {
   scens_to_plot <- c("up1pc", "freeze", "down1pc", "quit")
-  
+
   data_list <- list()
   for (scen in scens_to_plot) {
     f_path <- file.path(OUT_RAW, sprintf("res_%s_s%d_%s.rds", dgp, seed, scen))
@@ -765,21 +719,20 @@ plot_scenario_sensitivity_informed <- function(seed = 4, dgp = "spec_linear",
       next
     }
     res_both <- readRDS(f_path)
-    
-    # Extract aggregated total mortality (both sexes combined)
+
     m_m <- res_both$resM$annual_anchor %>% select(period, deaths_hat) %>% mutate(sex = "M")
     m_f <- res_both$resF$annual_anchor %>% select(period, deaths_hat) %>% mutate(sex = "F")
-    
+
     data_list[[scen]] <- bind_rows(m_m, m_f) %>%
       group_by(period) %>%
       summarise(deaths = sum(deaths_hat, na.rm = TRUE), .groups = "drop") %>%
       mutate(scenario = scen)
   }
-  
+
   df_all <- bind_rows(data_list)
   df_all$scenario <- factor(df_all$scenario, levels = scens_to_plot)
   last_hist <- 2022
-  
+
   ggplot(df_all, aes(x = period, y = deaths, color = scenario)) +
     geom_vline(xintercept = last_hist, linetype = "dotted") +
     geom_line(linewidth = 1.2) +
@@ -790,40 +743,35 @@ plot_scenario_sensitivity_informed <- function(seed = 4, dgp = "spec_linear",
 
 plot_transmission_waterfall <- function(seed = 4, dgp = "spec_linear", scen = "quit",
                                         base_size = paper_fig_base_size("waterfall")) {
-  # Panel A: Current Prevalence Level
-  # Panel B: Effective Exposure (The 'Slide')
-  # Panel C: Incidence Rate % change
-  # Panel D: Mortality % change
-  
+
   rds_file <- file.path(OUT_RAW, sprintf("res_%s_s%d_%s.rds", dgp, seed, scen))
   rds_freeze <- file.path(OUT_RAW, sprintf("res_%s_s%d_freeze.rds", dgp, seed))
   if (!file.exists(rds_file) || !file.exists(rds_freeze)) stop("RDS not found for waterfall.")
-  
+
   rb_scen <- read_rds_safe(rds_file)
   rb_frz  <- read_rds_safe(rds_freeze)
   if (inherits(rb_scen, "try-error") || inherits(rb_frz, "try-error")) {
     stop("Corrupt RDS for waterfall: ", rds_file, " or ", rds_freeze)
   }
-  
+
   get_stock <- function(rb) {
     data_list <- list()
     for (sx in c("M", "F")) {
       sex_res <- if (sx == "M") rb$resM else rb$resF
       r_all <- sex_res$inc_fit$rates_all %>% mutate(sex = sex_public_label(sx))
-      
-      # Prevalence stock (from diag)
+
       z_h <- sex_res$diag$z_prev_hist
       z_f <- sex_res$diag$z_prev_future
-      z_all <- bind_rows(z_h, z_f) %>% 
-        group_by(period) %>% 
+      z_all <- bind_rows(z_h, z_f) %>%
+        group_by(period) %>%
         summarise(
           current_prev  = mean(as.numeric(p_cur), na.rm = TRUE),
-          current_q_eff = mean(as.numeric(q_eff), na.rm = TRUE), 
+          current_q_eff = mean(as.numeric(q_eff), na.rm = TRUE),
           .groups = "drop"
         ) %>%
         mutate(sex = sex_public_label(sx))
-      
-      res_sx <- sex_res$annual_anchor %>% 
+
+      res_sx <- sex_res$annual_anchor %>%
         select(period, deaths_hat) %>%
         mutate(sex = sex_public_label(sx)) %>%
         left_join(
@@ -831,49 +779,45 @@ plot_transmission_waterfall <- function(seed = 4, dgp = "spec_linear", scen = "q
           by = c("period", "sex")
         ) %>%
         left_join(z_all, by = c("period", "sex"))
-      
+
       data_list[[sx]] <- res_sx
     }
     bind_rows(data_list)
   }
-  
+
   stock_scen <- get_stock(rb_scen)
   stock_frz  <- get_stock(rb_frz)
   stock_scen$sex <- factor(stock_scen$sex, levels = c("Male", "Female"))
   stock_frz$sex <- factor(stock_frz$sex, levels = c("Male", "Female"))
-  
-  # Panel A: Current Prevalence Level
+
   pA <- ggplot(stock_scen, aes(x = period, y = current_prev * 100, color = sex)) +
     geom_line(linewidth = 1) +
     geom_line(data = stock_frz, aes(y = current_prev * 100), linetype = "dotted", alpha = 0.7) +
     scale_color_manual(values = SEX_COLORS, drop = FALSE) +
     labs(title = "Smoking prevalence", y = "Percent", x = NULL, color = "Sex") +
     theme_paper_main(base_size = base_size)
-    
-  # Panel B: Effective Exposure
+
   pB <- ggplot(stock_scen, aes(x = period, y = current_q_eff * 100, color = sex)) +
     geom_line(linewidth = 1) +
     geom_line(data = stock_frz, aes(y = current_q_eff * 100), linetype = "dotted", alpha = 0.7) +
     scale_color_manual(values = SEX_COLORS, drop = FALSE) +
     labs(title = "Effective smoking exposure", y = "Percent", x = NULL, color = "Sex") +
     theme_paper_main(base_size = base_size)
-  
-  # Panel C: Incidence Rate Levels
+
   pC <- ggplot(stock_scen, aes(x = period, y = inc_rate * 100000, color = sex)) +
     geom_line(linewidth = 1) +
     geom_line(data = stock_frz, aes(y = inc_rate * 100000), linetype = "dotted", alpha = 0.7) +
     scale_color_manual(values = SEX_COLORS, drop = FALSE) +
     labs(title = "Incidence rate", y = "Rate per 100,000", x = NULL, color = "Sex") +
     theme_paper_main(base_size = base_size)
-  
-  # Panel D: Total Deaths Levels
+
   pD <- ggplot(stock_scen, aes(x = period, y = deaths_hat, color = sex)) +
     geom_line(linewidth = 1) +
     geom_line(data = stock_frz, aes(y = deaths_hat), linetype = "dotted", alpha = 0.7) +
     scale_color_manual(values = SEX_COLORS, drop = FALSE) +
     labs(title = "Annual deaths", y = "Annual deaths", x = "Year", color = "Sex") +
     theme_paper_main(base_size = base_size)
-  
+
   ((pA | pB) / (pC | pD)) +
     patchwork::plot_layout(guides = "collect") &
     theme_paper_main(base_size = base_size) &
@@ -2559,33 +2503,30 @@ generate_scenario_effect_products <- function(data = NULL) {
 }
 
 plot_reliability_calibration <- function(data, base_size = paper_fig_base_size("reliability")) {
-  # data$inc contains the errors per period/sex/seed/dgp
-  
+
   df <- data$inc %>%
     dplyr::filter(period > 2022) %>%
     dplyr::mutate(
       horizon = period - 2022,
       abs_rel_error_pct = abs(rel_error) * 100
     )
-  
-  # Calculate endogenous horizons from support_frac thresholds (0.5 and 0.33)
+
   horizons_info <- df %>%
     group_by(horizon) %>%
     summarise(avg_support = mean(support_frac, na.rm = TRUE), .groups = "drop") %>%
     arrange(horizon)
-  
+
   h_caution <- horizons_info$horizon[which(horizons_info$avg_support < 0.50)[1]]
   h_risky   <- horizons_info$horizon[which(horizons_info$avg_support < 0.33)[1]]
-  
+
   vlines <- c()
   if (!is.na(h_caution)) vlines <- c(vlines, h_caution)
   if (!is.na(h_risky))   vlines <- c(vlines, h_risky)
 
-  # Background sectors
   rects <- tibble::tibble(
     xmin = c(0, h_caution, h_risky),
     xmax = c(h_caution, h_risky, max(df$horizon, na.rm=TRUE)),
-    fill = c("#D1E5D1", "#FFF9C4", "#FFCDD2"), # Green, Yellow, Red light
+    fill = c("#D1E5D1", "#FFF9C4", "#FFCDD2"),
     label = c("Credible", "Caution", "Risky")
   ) %>% filter(is.finite(xmin), is.finite(xmax))
   max_y <- suppressWarnings(max(df$abs_rel_error_pct, na.rm = TRUE))
@@ -2598,10 +2539,10 @@ plot_reliability_calibration <- function(data, base_size = paper_fig_base_size("
     stat_summary(data = df, aes(x = horizon, y = abs_rel_error_pct), fun = "mean", geom = "line", linewidth = 1, color = "blue") +
     expand_limits(y = 0) +
     scale_fill_identity()
-    
+
   if (length(vlines) > 0) {
     g <- g + geom_vline(xintercept = vlines, linetype = "dashed", color = "gray40")
-    # Add labels for categories
+
     for(i in seq_along(rects$label)) {
       g <- g + annotate("text", x = (rects$xmin[i] + rects$xmax[i])/2, y = Inf, label = rects$label[i], vjust = 2, size = 3.5, fontface = "italic", color = "gray30")
     }
@@ -2625,57 +2566,42 @@ plot_reliability_calibration <- function(data, base_size = paper_fig_base_size("
          x = "Projection horizon (years)"
        ) +
     theme_paper_main(base_size = base_size)
-  
+
   return(g)
 }
 
-
-# =============================================================
-# 4. MAIN OUTPUT GENERATOR
-# =============================================================
-
 replicate_main_paper <- function() {
-  # 1. Scenario Atlas (By Sex)
+
   for (sx in c("M", "F")) {
     g_atlas <- plot_scenario_atlas_by_sex(seed = 4, sex_lab = sx)
     save_profiled_plot(g_atlas, file.path(OUT_SEC4, sprintf("fig_scenario_atlas_seed4_%s", sx)), key = "scenario_atlas", bg = "white")
   }
-  
-  # 2. Waterfall
+
   g2 <- plot_transmission_waterfall(seed = 4, dgp = "spec_linear", scen = "quit")
   save_profiled_plot(g2, file.path(OUT_SEC4, "fig_waterfall_seed4"), key = "waterfall", bg = "white")
-  
-  # 3. Scenario Sensitivity (New)
+
   g_sens <- plot_scenario_sensitivity_informed(seed = 4, dgp = "spec_linear")
   save_profiled_plot(g_sens, file.path(OUT_SEC4, "fig_sensitivity_seed4"), key = "sensitivity", bg = "white")
-  
-  # 4. Transmission map
+
   g_map <- plot_transmission_map(seed = 4, dgp = "spec_linear", sex_lab = "M")
   save_profiled_plot(g_map, file.path(OUT_SEC4, "fig_transmission_map_seed4_M"), key = "transmission_map", bg = "white")
   generate_support_transmission_maps(seed = 4, dgp = "spec_linear", force_oracle = FALSE)
 
-  # 5. Bias Table
   data <- extract_all_metrics()
   generate_scenario_effect_products(data)
   export_bias_summary_table(data$metrics)
   write_csv(data$metrics, file.path(OUT_RAW, "all_metrics.csv"))
-  
-  # 6. Support Summary
+
   write_csv(data$support, file.path(OUT_SEC4, "support_summary.csv"))
   write_figure_titles_notes("section4")
   write_float_inventories()
-  
+
   message("\nMain paper replication files generated in: ", OUT_SEC4)
 }
 
-# =============================================================
-# 5. APPENDIX C GENERATOR
-# =============================================================
-
 generate_appendix_c <- function() {
   data <- extract_all_metrics()
-  
-  # 1. Distribution of Bias (Boxplots)
+
   plot_df <- data$metrics %>%
     dplyr::mutate(
       scenario_f = factor(scenario, levels = c("up1pc", "freeze", "down1pc", "quit"), labels = SCEN_LABELS),
@@ -2688,7 +2614,7 @@ generate_appendix_c <- function() {
   } else {
     ggplot2::vars(sex_label)
   }
-  
+
   g_bias <- ggplot(plot_df, aes(x = scenario_f, y = proj_bias, fill = scenario_f)) +
     geom_boxplot(alpha = 0.7) +
     facet_wrap(facet_vars) +
@@ -2696,60 +2622,47 @@ generate_appendix_c <- function() {
     labs(y = "Projection bias (%)", x = "Scenario") +
     theme_paper_main(base_size = paper_fig_base_size("bias_distribution")) + theme(legend.position = "none")
   save_profiled_plot(g_bias, file.path(OUT_APPENDIX, "fig_bias_distributions"), key = "bias_distribution", bg = "white")
-  
-  # 2. Case Studies Selection (Based on Projection Bias in 'quit' scenario)
-  # We'll pick Best (min abs bias), Median, and Worst (max abs bias)
+
   case_seeds <- data$metrics %>%
     dplyr::filter(scenario == "quit", dgp == "spec_linear", sex == "M") %>%
     dplyr::arrange(abs(proj_bias)) %>%
     dplyr::slice(c(1, n() %/% 2, n())) %>%
     dplyr::mutate(label = c("Best", "Median", "Worst"))
-  
+
   for (i in 1:nrow(case_seeds)) {
     s <- case_seeds$seed[i]
     lbl <- case_seeds$label[i]
     g_case <- plot_deconstruction_figure(seed = s, dgp = "spec_linear", scen = "quit")
     save_profiled_plot(g_case, file.path(OUT_APPENDIX, sprintf("fig_case_study_%s_s%d", tolower(lbl), s)), key = "case_study", bg = "white")
   }
-  
-  # 3. Reliability calibration is an appendix diagnostic, not a main-text result.
+
   g_reliability <- plot_reliability_calibration(data)
   save_profiled_plot(g_reliability, file.path(OUT_APPENDIX, "fig_reliability_calibration"),
                      key = "reliability", bg = "white")
 
-  # 4. Support-window and misspecification diagnostics.
   generate_support_window_products(realistic_data = data)
   generate_misspecification_products()
 
-  # 5. Recommendations and full detailed table (CSV)
   write_seed_level_figure_recommendation()
   write_csv(data$metrics, file.path(OUT_APPENDIX, "full_simulation_matrix.csv"))
   write_figure_titles_notes("appendixC", case_seeds = case_seeds)
   write_float_inventories()
-  
+
   message("\nAppendix C replication files generated in: ", OUT_APPENDIX)
 }
-
-# =============================================================
-# 6. ORCHESTRATOR
-# =============================================================
 
 replicate_all_simulations <- function(seeds = CANONICAL_SEEDS, n_cores = 6, force_rerun = TRUE) {
   message("STARTING FULL REPLICATION WORKFLOW...")
   old_seeds <- CANONICAL_SEEDS
   CANONICAL_SEEDS <<- sort(unique(as.integer(seeds)))
   on.exit({ CANONICAL_SEEDS <<- old_seeds }, add = TRUE)
-  
-  # 1. Run Simulations (FORCE RERUN to overwrite old files)
-  # Using 6 cores to avoid memory allocation errors (INLA is memory intensive)
+
   run_simulation_replication(seeds = CANONICAL_SEEDS, n_cores = n_cores, force_rerun = force_rerun)
-  
-  # 2. Section 4
+
   replicate_main_paper()
-  
-  # 3. Appendix C
+
   generate_appendix_c()
-  
+
   message("\nALL REPLICATION TASKS COMPLETED SUCCESSFULLY.")
 }
 

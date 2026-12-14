@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "package": "sbapc-smoking-lung-mortality",
+  "included_source_aggregates": {
+    "incidence": {
+      "file": "data/source_aggregates/registry_incidence_2002_2021_counts.csv",
+      "origin": "Uruguay National Cancer Registry grouped table",
+      "source_workbook_name": "Incidencia_cancer_2002_2021.xlsx",
+      "source_workbook_included": false,
+      "content": "Grouped case counts only; nine sites, seventeen applicable cause-sex pairs, four closed quinquennial periods, eighteen age groups",
+      "cause_mapping": "data/metadata/cause_mapping.csv"
+    },
+    "mortality": {
+      "file": "data/source_aggregates/mortality_grouped_1952_2022.csv",
+      "origin": "Processed Ministry of Public Health aggregate counts",
+      "individual_records_included": false,
+      "imputations": {
+        "1973": "Mean of1972 and1974 within sex-age-group-cause",
+        "2011": "Mean of2010 and2012 within sex-age-group-cause"
+      },
+      "source_construction": "Cause-code crosswalks and neighboring-year imputations are retained in the supplied processed aggregates.",
+      "independent_validation_target": "Grouped lung deaths2017-2021; not reaggregated from PCLM output"
+    }
+  },
+  "temporal_validation": {
+    "origin": 2016,
+    "training_incidence": "Registry blocks split before interpolation and raking; open-group annual weights use training-only age84 profile",
+    "training_scope": "All nine sites prepared, cervical female only",
+    "validated_outcome_scope": "Lung cancer unless an analysis runner explicitly reports otherwise",
+    "holdout": "2017-2021; primary registry incidence ages35-84, open85plus separate; grouped mortality retained separately",
+    "population_vintage": "Current included population revision; not a historical2016-vintage reconstruction"
+  },
+  "limitations": [
+    "A common annual incidence rate over85-100 is an explicit imputation assumption, not an identified empirical old-age slope.",
+    "Age100 is treated as the terminal represented population age; exact100plus coverage has not been independently established.",
+    "Preserving grouped85plus totals does not validate the imputed single-age profile.",
+    "Original institutional workbooks, survey microdata and individual records are excluded; original source access remains subject to institutional data-use conditions.",
+    "Preparing nine sites does not establish out-of-sample predictive validation for every site."
+  ],
+  "package_file_hashes": "data/metadata/file_hashes.csv",
+  "preprocessing": "preprocessing/prepare_uruguay_data.R",
+  "preprocessing_versions": "data/metadata/preprocessing_versions.csv",
+  "statistical_estimation_in_preprocessing": false,
+  "incidence": {
+    "file": "data/analysis_ready/uruguay_incidence_smooth_1998_2022.csv",
+    "years": [
+      1998,
+      2022
+    ],
+    "ages": [
+      0,
+      89
+    ],
+    "rows": 38250,
+    "age0_84": "Akima interpolation and registry-block raking from supplied aggregate counts",
+    "age85_89": "Imputed from registry85plus totals with age84-derived annual weights and population-proportional allocation over85-100",
+    "age90_100": "Positive allocation retained in audit but excluded from model input",
+    "endpoint_years": "1998-2001 hold assigned annual rate2002;2022 holds assigned annual rate2021",
+    "conservation": "Exact to floating-point precision before unchanged likelihood rounding",
+    "not_new_observations": true,
+    "imputation_not_predictive_validation": true
+  },
+  "fixed_inputs": {
+    "population": "Annual age-sex population denominators, 1950-2070; 2025 INE revision from 1996, spliced to earlier estimates using 1996 age-sex ratios.",
+    "prevalence": "Aggregated smoking survey binomial cells; no individual records.",
+    "mortality": "PCLM-disaggregated single-age mortality input, distinguished from grouped assessment counts."
+  },
+  "simulation_results": {
+    "seeds_each_design": 200,
+    "designs": [
+      "limited prevalence support, linear transmission",
+      "expanded prevalence support, linear transmission",
+      "limited prevalence support, saturating transmission"
+    ],
+    "supplied": "Fixed seed-level numerical results for paper products; the default workflow regenerates products without reestimating the simulation experiment.",
+    "illustrative_seed9": "An illustrative replicate; not the median-selected replicate of the 200-seed experiment."
+  }
+}

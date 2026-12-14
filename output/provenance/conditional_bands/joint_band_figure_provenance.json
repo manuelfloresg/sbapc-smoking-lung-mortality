@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "scope": "joint conditional mortality intervals; unchanged plug-in points",
+  "generator": "scripts/render_conditional_bands.R",
+  "generator_md5": "e40704a76e44e7b412bc9e80e0d54e54",
+  "source_data_md5": "53bb637506a5d3d9d2befc3eac77e87e",
+  "joint_summary_md5": "56091e5bfae0e8931b4e0e0520c899df",
+  "plotted_projection_rows": 216,
+  "scenarios": ["down1pc", "freeze", "quit", "up1pc"],
+  "years": [2022, 2048],
+  "max_relative_point_difference": 0,
+  "styles": "Original plotting functions, colors, horizon factors and figure dimensions",
+  "model_fits": 0,
+  "posterior_samples_generated": 0,
+  "style_sources": [
+    {
+      "file": "code/R/09_figures_maintext.R",
+      "md5": "96740774aff811b667881e281ea71eaa"
+    },
+    {
+      "file": "code/runs/uruguay_products.R",
+      "md5": "3fb4e47f8c39a63a1f42a9fda810dad8"
+    }
+  ],
+  "products": [
+    {
+      "file": "fig_uruguay_lung_mortality_by_sex.pdf",
+      "md5": "85eeaf8e25884042d377620f962d3f47"
+    },
+    {
+      "file": "fig_uruguay_lung_mortality_by_sex.png",
+      "md5": "4474205a6b52cf131844107570c74ec6"
+    },
+    {
+      "file": "fig_uruguay_lung_mortality_by_sex.svg",
+      "md5": "22135cc2414eb4c3cc47bf642aed3e72"
+    },
+    {
+      "file": "fig_uruguay_lung_mortality_by_sex_data.csv",
+      "md5": "53bb637506a5d3d9d2befc3eac77e87e"
+    }
+  ]
+}

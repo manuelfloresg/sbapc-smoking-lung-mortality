@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "mortality_window_1998",
+  "seed": 20261208,
+  "history_start": 1998,
+  "history_end": 2016,
+  "projection_ceiling": 2021,
+  "comparison_validation_run_id": "validation_2016",
+  "data": {
+    "mortality": "data/analysis_ready/uruguay_mortality_smooth_cancer.csv",
+    "population": "data/analysis_ready/uruguay_population_1950_2070.dta",
+    "mortality_holdout": "data/validation_2016/lung_mortality_holdout_grouped_2017_2021.csv"
+  },
+  "model_settings": {
+    "MORT_AGE_MODEL": "rw2",
+    "MORT_PER_MODEL": "rw1",
+    "MORT_COH_MODEL": "rw1",
+    "MORT_AGE_PC_U": 0.35,
+    "MORT_AGE_PC_A": 0.01,
+    "MORT_PER_PC_U": 1,
+    "MORT_PER_PC_A": 0.01,
+    "MORT_COH_PC_U": 1,
+    "MORT_COH_PC_A": 0.01,
+    "MORT_TREND_DEGREE": 1,
+    "MORT_BAPC_TREND_SCENARIO": "continue",
+    "MORT_TREND_PRIOR_MEAN_M": -0.01,
+    "MORT_TREND_PRIOR_SD_M": 0.08,
+    "MORT_TREND_PRIOR_MEAN_F": -0.01,
+    "MORT_TREND_PRIOR_SD_F": 0.005,
+    "COHORT_FC_METHOD": "freeze",
+    "USE_WEIGHTED_COHORT": false,
+    "EDGE_WEIGHTING_ON": false,
+    "MORT_PERIOD_SHOCK_YEARS": [],
+    "MORT_DOWNWEIGHT_YEARS_F": [],
+    "BT_ENABLE": false
+  },
+  "assessment": "Autonomous mortality only: train1998-2016, forecast2017-2021, score source grouped deaths at closed ages35-84. Its numerical output can be compared with the BAPC branch from reproduce_validation.R; no P/I fitting is needed here. Continue kappa is primary; freeze kappa is a deterministic sensitivity. Population is the same current supplied source, not historical vintages."
+}

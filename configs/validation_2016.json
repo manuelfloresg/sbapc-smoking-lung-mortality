@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "validation_2016",
+  "seed": 20261208,
+  "history_start": 1998,
+  "history_end": 2016,
+  "projection_ceiling": 2021,
+  "cc_window": 5,
+  "cc_damping": 0.8,
+  "reference_scenarios": [
+    "freeze",
+    "cohort_continuation",
+    "cohort_continuation_damped",
+    "cohort_curvature",
+    "apc_continuation"
+  ],
+  "data": {
+    "mortality": "data/validation_2016/uruguay_mortality_training_1998_2016.csv",
+    "incidence": "data/validation_2016/uruguay_incidence_training_1998_2016.csv",
+    "prevalence": "data/validation_2016/uruguay_smoking_prevalence_training_through_2016.csv",
+    "population": "data/analysis_ready/uruguay_population_1950_2070.dta",
+    "mortality_holdout": "data/validation_2016/lung_mortality_holdout_grouped_2017_2021.csv",
+    "incidence_holdout": "data/source_aggregates/registry_incidence_2002_2021_counts.csv"
+  },
+  "model_settings": {
+    "PREV_TREND_DEGREE": 1,
+    "PREV_BACKBONE": "freeze",
+    "PREV_EDGE_COMPLETION_MODE": "constant_boundary",
+    "PREV_POST65_MODE": "constant_boundary",
+    "COHORT_FC_METHOD": "freeze",
+    "GAMMAP_METHOD": "freeze",
+    "INC_COEF_FC_METHOD": "freeze",
+    "INC_COEF_FC_TARGET": "cohort",
+    "INC_TREND_DEGREE": 0,
+    "INC_TREND_ON": "none",
+    "MORT_TREND_DEGREE": 1,
+    "MORT_TREND_SCENARIO": "freeze",
+    "MORT_BAPC_TREND_SCENARIO": "continue",
+    "USE_WEIGHTED_COHORT": false,
+    "EDGE_WEIGHTING_ON": false,
+    "BT_ENABLE": false
+  },
+  "assessment": "Retrospective temporal split, not a source-vintage reconstruction. Score directly observed closed age groups 35-84; incidence held out as 2017-2021 source totals. Current RR, survival kernel and population."
+}

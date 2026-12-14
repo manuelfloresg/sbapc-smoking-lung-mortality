@@ -1,7 +1,5 @@
-# 4) Modelos APC por etapa
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
-# --- Anclaje de nivel histórico para incidencia (ajuste de intercepto en LP) ---
 apply_incidence_level_anchor <- function(grid_all, last_hist_year, period_col = "period", y_col = "cases", E_col = "E") {
   if (!is.data.frame(grid_all) || nrow(grid_all) == 0) return(grid_all)
   if (!(period_col %in% names(grid_all)) || !(y_col %in% names(grid_all)) || !(E_col %in% names(grid_all))) {
@@ -99,9 +97,6 @@ apply_incidence_level_anchor <- function(grid_all, last_hist_year, period_col = 
   grid_all
 }
 
-# ---------------------------
-# 4A) Incidencia APC simple (Poisson) con anti-esquinas
-# ---------------------------
 fit_apc_incidence <- function(inc_hist, pop_all,
                               age_min_i = AGE_I_MIN, age_max_i = AGE_I_MAX,
                               period_min_i = PERIOD_M_MIN, period_max_i = PERIOD_M_MAX,
@@ -111,7 +106,7 @@ fit_apc_incidence <- function(inc_hist, pop_all,
                               inc_degree   = INC_TREND_DEGREE) {
   if (identical(INC_TREND_ON, "none")) inc_degree <- 0L
   pop_all <- ensure_exposure(pop_all)
-  
+
   incH <- inc_hist %>%
     dplyr::filter(age >= age_min_i, age <= age_max_i,
                   period >= period_min_i, period <= period_max_i) %>%
@@ -122,66 +117,66 @@ fit_apc_incidence <- function(inc_hist, pop_all,
                   y = as.integer(round(cases)),
                   E = pmax(as.numeric(exposure), 1e-12),
                   logE = log(E))
-  
+
   if (!exists("incH", inherits = FALSE) || is.null(incH) || nrow(incH) == 0 || !any(is.finite(incH$period))) {
     stop("[fit_apc_incidence] empty historical incidence for this sex (n=0). Check filters/windows or whether the cause belongs only to the other sex.")
   }
-  
+
   last_year_inc <- max(incH$period)
   lev_age <- sort(unique(incH$age)); lev_per <- sort(unique(incH$period)); lev_coh <- sort(unique(incH$cohort))
+  assert_future_incidence_age_support(pop_all, lev_age, age_min_i, age_max_i,
+                                      period_max_i, "Autonomous incidence APC")
   mu_perI <- mean(incH$period)
   Xconstr_per_I <- make_slope_constr(lev_per, mu_perI)
-  
+
   inc_inla <- incH %>%
     dplyr::mutate(age_id = match(age, lev_age),
                   period_id = match(period, lev_per),
                   cohort_id = match(cohort, lev_coh)) %>%
     dplyr::bind_cols(make_trend_vars(.$period, mu_perI, inc_degree, prefix = "inc_")) %>%
     dplyr::mutate(inc_tech_offset = 0, coef_fc_signal_I = 0, coef_fc_recenter_I = 0, coef_fc_offset_I = 0)
-  
+
   inc_inla <- inc_inla %>%
     dplyr::mutate(period_iid = if (isTRUE(INC_PER_EXTRA_IID)) period_id else NA_integer_)
-  
+
   inc_inla <- attach_edge_weights_hist(inc_inla, stage = "inc")
-  
+
   hyper_age <- pc_hyper(INC_AGE_PC_U, INC_AGE_PC_A)
   hyper_per <- pc_hyper(INC_PER_PC_U, INC_PER_PC_A)
   hyper_coh <- pc_hyper(INC_COH_PC_U, INC_COH_PC_A)
-  
-  # --- Fórmula condicional según la perilla INC_TREND_ON ---
+
   if (INC_TREND_ON == "period") {
     .bapc_verbose("[fit_apc_incidence] Assigning linear trend to PERIOD.")
     base_formula <- y ~ 1 + inc_trend_t +
       f(age_id,    model = INC_AGE_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_age) +
       f(period_id, model = INC_PER_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_per)
-    
+
     ctrl_fix <- list(
       mean = list(inc_trend_t = 0),
       prec = list(inc_trend_t = 1 / sd_beta_I^2)
     )
-    
+
   } else if (INC_TREND_ON == "cohort") {
     .bapc_verbose("[fit_apc_incidence] Assigning trend to COHORT (rw2).")
     base_formula <- y ~ 1 +
       f(age_id,    model = INC_AGE_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_age) +
       f(period_id, model = INC_PER_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_per)
-    
+
     ctrl_fix <- list()
-    use_weighted_cohort <- FALSE  # rw2 de cohorte no es compatible con la matriz de pesos
-    
+    use_weighted_cohort <- FALSE
+
   } else if (INC_TREND_ON == "none") {
     .bapc_verbose("[fit_apc_incidence] No explicit trend (absorbed by APC components).")
     base_formula <- y ~ 1 +
       f(age_id,    model = INC_AGE_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_age) +
       f(period_id, model = INC_PER_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_per)
-    
+
     ctrl_fix <- list()
-    
+
   } else {
     stop("INC_TREND_ON must be 'period', 'cohort' or 'none'.")
   }
-  
-  # --- Añadir el efecto de cohorte a la fórmula base ---
+
   if (INC_TREND_ON == "cohort") {
     form_inc <- update(base_formula, . ~ . + f(cohort_id, model=INC_COH_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_coh))
   } else {
@@ -195,25 +190,23 @@ fit_apc_incidence <- function(inc_hist, pop_all,
       form_inc <- update(base_formula, . ~ . + f(cohort_id, model=INC_COH_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_coh))
     }
   }
-  
-  # --- Añadir el offset final ---
+
   form_inc <- update(form_inc, . ~ . + offset(logE + inc_tech_offset + coef_fc_offset_I))
-  
+
   if (isTRUE(INC_PER_EXTRA_IID)) {
     form_inc <- update(form_inc, . ~ . +
                          f(period_iid, model = "iid",
                            hyper = list(prec = list(prior = "pc.prec",
                                                     param = c(INC_PER_IID_PC_U, INC_PER_IID_PC_A)))))
   }
-  
+
   .check_no_mode_in_f(form_inc)
   fit_inc <- inla_tag("INC-HIST", formula = form_inc, family = "poisson", data = inc_inla,
                       weights = inc_inla$edge_weight,
                       control.fixed = ctrl_fix,
                       control.predictor = list(compute = TRUE),
                       control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE))
-  
-  # ---- Backtest temporal (Poisson) ----
+
   bt <- NULL
   if (isTRUE(BT_ENABLE) && isTRUE(BT_HOLDOUT_YEARS > 0)) {
     train_end <- period_max_i - as.integer(BT_HOLDOUT_YEARS)
@@ -226,8 +219,7 @@ fit_apc_incidence <- function(inc_hist, pop_all,
       control.fixed = ctrl_fix
     )
   }
-  
-  # Futuro: escenarios + (opcional) pronóstico de APC→offset
+
   fut_grid <- pop_all %>%
     dplyr::filter(age >= age_min_i, age <= age_max_i, period > period_max_i) %>%
     ensure_exposure() %>%
@@ -253,17 +245,16 @@ fit_apc_incidence <- function(inc_hist, pop_all,
     fut_grid <- fut_grid %>%
       dplyr::left_join(border_diag_join, by = c("sex", "age", "period", "cohort"))
   }
-  
-  # --- Aplica escenario de tendencia SÓLO si inc_degree > 0 ---
+
   if (inc_degree > 0) {
     fut_trend <- apply_trend_scenario_future(fut_grid$period, last_year_inc, mu_perI,
                                              degree = inc_degree, scenario = inc_scenario,
                                              delta = delta_inc, prefix = "inc_")
   } else {
-    # Si no hay tendencia, crea las columnas con ceros para mantener la estructura del data.frame
+
     fut_trend <- tibble::tibble(inc_trend_t = 0, inc_trend_t2 = 0, inc_tech_offset = 0)
   }
-  
+
   fut_grid <- dplyr::bind_cols(fut_grid, fut_trend) %>%
     dplyr::mutate(
       coef_fc_signal_I = 0,
@@ -271,7 +262,7 @@ fit_apc_incidence <- function(inc_hist, pop_all,
       coef_fc_offset_I = 0,
       y = NA_integer_
     )
-  
+
   if (!identical(INC_COEF_FC_TARGET, "none")) {
     if (INC_COEF_FC_TARGET == "cohort") {
       fc_parts <- build_coef_fc_components(
@@ -297,28 +288,28 @@ fit_apc_incidence <- function(inc_hist, pop_all,
     fut_grid$coef_fc_recenter_I <- as.numeric(rec_locked)
     fut_grid$coef_fc_offset_I <- as.numeric(off)
   }
-  
+
   data_all <- dplyr::bind_rows(
     inc_inla %>% dplyr::select(sex, age, period, cohort, E, logE, age_id, period_id, period_iid, cohort_id,
                                dplyr::any_of(c("period_raw", "mapped_period", "period_is_clamped", "period_shift",
                                                "cohort_raw", "mapped_cohort", "cohort_is_edge", "cohort_clamp_low", "cohort_clamp_high", "cohort_shift",
                                                "support_n", "support_frac", "horizon", "horizon_block")),
                                dplyr::any_of(c("edge_stage", "edge_geometry", "d_age_edge", "d_period_edge", "e_age", "e_period", "edge_score", "edge_weight")),
-                               inc_trend_t, inc_trend_t2, inc_tech_offset, coef_fc_signal_I, coef_fc_recenter_I, coef_fc_offset_I, y),    
+                               inc_trend_t, inc_trend_t2, inc_tech_offset, coef_fc_signal_I, coef_fc_recenter_I, coef_fc_offset_I, y),
     fut_grid %>% dplyr::select(sex, age, period, cohort, E, logE, age_id, period_id, period_iid, cohort_id,
                                dplyr::any_of(c("period_raw", "mapped_period", "period_is_clamped", "period_shift",
                                                "cohort_raw", "mapped_cohort", "cohort_is_edge", "cohort_clamp_low", "cohort_clamp_high", "cohort_shift",
                                                "support_n", "support_frac", "horizon", "horizon_block")),
                                inc_trend_t, inc_trend_t2, inc_tech_offset, coef_fc_signal_I, coef_fc_recenter_I, coef_fc_offset_I, y)
   )
-  
+
   .check_no_mode_in_f(form_inc)
   fit_pred <- inla_tag("INC-PRED", formula = form_inc, family = "poisson",
                        data = data_all, weights = data_all$edge_weight, control.fixed = ctrl_fix,
                        control.predictor = list(compute = TRUE),
                        control.compute = list(dic = FALSE, waic = FALSE, cpo = FALSE, config = TRUE))
   .chk("post INC-PRED #1")
-  
+
   fv <- fit_pred$summary.fitted.values
   lp <- fit_pred$summary.linear.predictor
   grid_all <- data_all %>%
@@ -341,9 +332,9 @@ fit_apc_incidence <- function(inc_hist, pop_all,
 
   grid_all <- apply_incidence_level_anchor(grid_all, last_hist_year = last_year_inc)
   grid_all <- apply_inc_coef_fc_posthoc_lock(grid_all, last_hist_year = last_year_inc)
-  
+
   list(
-    fit_inc   = fit_inc, 
+    fit_inc   = fit_inc,
     rates_all = grid_all %>% dplyr::select(sex, age, period, rate_hat, rate_lwr, rate_upr),
     rates_all_full = grid_all %>% dplyr::select(dplyr::any_of(c("sex", "age", "period", "cohort", "E", "logE", "p_cur", "delta_p_cur", "quit_flow", "p_never", "p_former_total", "noncurrent_rescale", "q_eff", "offset_prev_rr", "prev_source", "within_prev_age_support", "within_prev_period_support", "within_prev_observed_support", "within_prev_support", "prev_scenario_name", "prev_scenario_applied", "prev_inc_channel_requested", "prev_inc_channel_used", "used_A_I_in_main_channel", "prev_inc_channel_requested", "prev_inc_channel_used", "used_A_I_in_main_channel",
                                                                 "period_raw", "mapped_period", "period_is_clamped", "period_shift",
@@ -357,22 +348,6 @@ fit_apc_incidence <- function(inc_hist, pop_all,
     trend_meta = list(center = mu_perI, degree = inc_degree)
   )
 }
-
-
-
-
-# --------- APC de INCIDENCIA | PREVALENCIA (corregida) ----------
-
-# =========================================================
-# Hard-coded excess-risk reversal schedules after smoking cessation
-# Target quantity:
-#   w(s) = (RR(s) - 1) / (RR(0) - 1)
-# Curated for model use:
-# - non-negative
-# - non-increasing in years since quit
-# - linear interpolation between anchors, clamped at endpoints
-# =========================================================
-
 
 fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
                                         age_min_i = 35, age_max_i = 89,
@@ -408,7 +383,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
                                         cause_id = NA_character_,
                                         BETA_P_POSTFIT_RULE = "floor0",
                                         prev_inc_channel_mode = PREV_INC_CHANNEL_MODE) {
-  
+
   if (identical(INC_TREND_ON, "none")) inc_degree <- 0L
   beta_mode <- "fixed_rr_offset"
   rr_use <- suppressWarnings(as.numeric(rr_inc))[1]
@@ -437,7 +412,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
   prev_inc_channel_used <- "stock_former"
   used_A_I_in_main_channel <- FALSE
   scenario_embedded_in_prev <- TRUE
-  
+
   incH <- inc_hist %>%
     dplyr::filter(age >= age_min_i, age <= age_max_i,
                   period >= period_min_i, period <= period_max_i) %>%
@@ -448,8 +423,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
                   y = as.integer(round(cases)),
                   E = pmax(as.numeric(exposure), 1e-12),
                   logE = log(E))
-  
-  # γ^P (histórico + forecast)
+
   scP <- fit_prev$summary.random$cohort_id
   lev_coh_prev <- sort(unique(as.integer(fit_prev$.args$data$cohort)))
   gammaP_hist <- tibble::tibble(cohort = lev_coh_prev[scP$ID],
@@ -467,15 +441,16 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
                                      annual_rate_down3 = prev_annual_rate_down3,
                                      base_year = prev_base_year)
   gammaP_all <- dplyr::bind_rows(gammaP_hist, gammaP_fut)
-  
+
   lev_age <- sort(unique(incH$age))
   lev_per <- sort(unique(incH$period))
   lev_coh <- sort(unique(incH$cohort))
+  assert_future_incidence_age_support(pop_all, lev_age, age_min_i, age_max_i,
+                                      period_max_i, "Incidence conditional on prevalence")
   mu_perI <- mean(incH$period)
   last_hist_I <- max(incH$period)
   Xconstr_per_IP <- make_slope_constr(lev_per, mu_perI)
-  
-  # ---------- HISTÓRICO y FUTURO (canal PREV -> INC) ----------
+
   inc_base_raw <- incH %>%
     dplyr::mutate(age_id = match(age, lev_age),
                   period_id = match(period, lev_per),
@@ -510,27 +485,23 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
       post65_mode = PREV_POST65_MODE,
       quit_horizon_years = PREV_INC_MAX_QUIT_YEARS,
     )
-  
+
   inc_base_z <- combined_prev %>% dplyr::filter(!.data$.is_future_previnc) %>% dplyr::select(-.data$.is_future_previnc)
   fut_base_z <- combined_prev %>% dplyr::filter(.data$.is_future_previnc) %>% dplyr::select(-.data$.is_future_previnc)
   s_histP_val <- NA_real_
   base_year_val <- prev_base_year
-  
-  # Centrado del offset para estabilizar INLA (centrado en el último año para evitar saltos)
+
   offset_raw  <- dplyr::coalesce(as.numeric(inc_base_z$offset_prev_rr), 0)
   offset_mean <- mean(inc_base_z$offset_prev_rr[inc_base_z$period == max(inc_base_z$period, na.rm=TRUE)], na.rm = TRUE)
   offset_epi_hist <- offset_raw - offset_mean
-  
-  # Limpiar columnas técnicas previas usando R base para evitar errores de duplicados
-  tech_cols <- c("inc_tech_offset", "coef_fc_signal_I", "coef_fc_recenter_I", 
+
+  tech_cols <- c("inc_tech_offset", "coef_fc_signal_I", "coef_fc_recenter_I",
                  "coef_fc_offset_I_epi", "coef_fc_offset_I_apc", "coef_fc_offset_I")
-  
-  
+
   inc_inla <- inc_base_z[, !(colnames(inc_base_z) %in% tech_cols), drop = FALSE]
-  
-  # Asegurar que inc_inla es un data frame limpio
+
   inc_inla <- as.data.frame(inc_inla)
-  
+
   inc_inla <- inc_inla %>%
     dplyr::bind_cols(make_trend_vars(.$period, mu_perI, inc_degree, prefix = "inc_")) %>%
     dplyr::mutate(
@@ -549,15 +520,15 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
 
   fut_grid <- fut_base_z %>%
     dplyr::mutate(
-      # No añadimos columnas técnicas aquí todavía para evitar duplicados con fut_trend
+
       period_iid = period_id
     )
-  
+
   if (!identical(beta_mode, "fixed_rr_offset")) {
-     # En modos antiguos z_prev es la señal cruda
+
      fut_grid$z_prev <- prev_sign * fut_grid$z_prev
   }
-  
+
   attr(fut_grid, "s_histP") <- s_histP_val
   attr(fut_grid, "base_year") <- base_year_val
 
@@ -574,13 +545,11 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
     fut_grid <- fut_grid %>%
       dplyr::left_join(border_diag_join, by = c("sex", "age", "period", "cohort"))
   }
-  
-  # ---------- PRIMER AJUSTE ----------
+
   hyper_age <- pc_hyper(INC_AGE_PC_U, INC_AGE_PC_A)
   hyper_per <- pc_hyper(INC_PER_PC_U, INC_PER_PC_A)
   hyper_coh <- pc_hyper(INC_COH_PC_U, INC_COH_PC_A)
-  
-  # --- Fórmula condicional según la perilla INC_TREND_ON ---
+
   if (INC_TREND_ON == "period") {
     .bapc_verbose("[fit_apc_incidence_cond_prev] Linear trend on PERIOD.")
     if (identical(beta_mode, "fixed_rr_offset")) {
@@ -618,7 +587,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
         prec = list(z_prev = 1 / sd_theta_IP^2)
       )
     }
-    use_weighted_cohort <- FALSE  # rw2 cohorte
+    use_weighted_cohort <- FALSE
 
   } else if (INC_TREND_ON == "none") {
     message("[fit_apc_incidence_cond_prev] Sin tendencia explícita (APC libre).")
@@ -642,8 +611,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
   } else {
     stop("INC_TREND_ON must be 'period', 'cohort' or 'none'.")
   }
-  
-  # --- Añadir el efecto de cohorte a la fórmula base ---
+
   if (INC_TREND_ON == "cohort") {
     form_inc <- update(base_formula, . ~ . + f(cohort_id, model=INC_COH_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_coh))
   } else {
@@ -657,29 +625,27 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
       form_inc <- update(base_formula, . ~ . + f(cohort_id, model=INC_COH_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_coh))
     }
   }
-  
-  # --- Añadir el offset final (z_prev es ahora el log-riesgo epidemiológico completo) ---
+
   if (identical(beta_mode, "fixed_rr_offset")) {
     form_inc <- update(form_inc, . ~ . + offset(logE + inc_tech_offset + coef_fc_offset_I))
   } else {
     form_inc <- update(form_inc, . ~ . + offset(logE + inc_tech_offset + coef_fc_offset_I + z_prev))
   }
-  
+
   if (isTRUE(INC_PER_EXTRA_IID)) {
     form_inc <- update(form_inc, . ~ . +
                          f(period_iid, model = "iid",
                            hyper = list(prec = list(prior = "pc.prec",
                                                     param = c(INC_PER_IID_PC_U, INC_PER_IID_PC_A)))))
   }
-  
+
   .chk("pre INC-2")
   .check_no_mode_in_f(form_inc)
   fit_inc <- inla_tag("INC-2",formula = form_inc, family = "poisson", data = inc_inla,
                         control.fixed = ctrl_fix,
                         control.predictor = list(compute = TRUE),
                         control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE))
-  
-  # ---- Backtest temporal (Poisson) ----
+
   bt <- NULL
   if (isTRUE(BT_ENABLE) && isTRUE(BT_HOLDOUT_YEARS > 0)) {
     train_end <- period_max_i - as.integer(BT_HOLDOUT_YEARS)
@@ -692,27 +658,24 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
       control.fixed = ctrl_fix
     )
   }
-  
-  # ---------- Auto-arreglo de dirección del efecto de P (1 refit si hace falta) ----------
+
   betaP <- if (identical(beta_mode, "fixed_rr_offset")) 1 else tryCatch(fit_inc$summary.fixed["z_prev","mean"], error = function(e) NA_real_)
   if (is.finite(betaP) && betaP < 0) {
   }
-  
-  # === APLICAR SHOCKS DE ESCENARIO EN z_prev YA ORIENTADO ===
+
   if (!isTRUE(scenario_embedded_in_prev)) {
-    # Recuperar s_histP (normaliza magnitud del paso) y base_year
+
   }
-  # ---------- Completar futuro: términos de tendencia y offsets ----------
-  # --- Aplica escenario de tendencia SÓLO si inc_degree > 0 ---
+
   if (inc_degree > 0) {
     fut_trend <- apply_trend_scenario_future(fut_grid$period, last_hist_I, mu_perI,
                                              degree = inc_degree, scenario = inc_trend_scenario,
                                              delta = delta_inc, prefix = "inc_")
   } else {
-    # Si no hay tendencia, crea las columnas con ceros para mantener la estructura del data.frame
+
     fut_trend <- tibble::tibble(inc_trend_t = 0, inc_trend_t2 = 0, inc_tech_offset = 0)
   }
-  
+
   offset_epi_fut <- .safe_num(fut_grid$offset_prev_rr) - offset_mean
   fut_grid <- dplyr::bind_cols(fut_grid, fut_trend) %>%
     dplyr::mutate(
@@ -731,7 +694,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
       edge_score = 0,
       edge_weight = 1
     )
-  
+
   if (!identical(INC_COEF_FC_TARGET, "none")) {
     if (INC_COEF_FC_TARGET == "cohort") {
       fc_parts <- build_coef_fc_components(
@@ -760,12 +723,11 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
     fut_grid$coef_fc_offset_I_apc <- as.numeric(off)
     fut_grid$coef_fc_offset_I <- fut_grid$coef_fc_offset_I_epi + fut_grid$coef_fc_offset_I_apc
   }
-  
-  # ---------- Predicción en historia + futuro ----------
+
   req_cols <- c("sex", "age", "period", "cohort", "E", "logE", "age_id", "period_id", "period_iid", "cohort_id",
                 "inc_trend_t", "inc_trend_t2", "inc_tech_offset", "z_prev",
                 "coef_fc_signal_I", "coef_fc_recenter_I", "coef_fc_offset_I_epi", "coef_fc_offset_I_apc", "coef_fc_offset_I", "y")
-  
+
   data_all <- dplyr::bind_rows(
     inc_inla %>% dplyr::select(dplyr::any_of(c(req_cols, "period_raw", "mapped_period", "period_is_clamped", "period_shift",
                                                "cohort_raw", "mapped_cohort", "cohort_is_edge", "cohort_clamp_low", "cohort_clamp_high", "cohort_shift",
@@ -778,8 +740,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
                                                "z_prev", "p_cur", "delta_p_cur", "quit_flow", "p_never", "p_former_total",
                                                "noncurrent_rescale", "q_eff", "offset_prev_rr", "prev_source", "within_prev_support")))
   )
-  
-  # Validar integridad de data_all
+
   check_cols <- c("logE", "inc_trend_t", "inc_trend_t2", "inc_tech_offset", "z_prev", "coef_fc_offset_I")
   for (col in check_cols) {
     if (col %in% names(data_all)) {
@@ -788,11 +749,10 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
     }
   }
 
-  # Offset continuity diagnostic
   if (isTRUE(BAPC_VERBOSE)) {
     hist_2022 <- data_all %>% dplyr::filter(period == 2022) %>% dplyr::pull(coef_fc_offset_I)
     fut_2023  <- data_all %>% dplyr::filter(period == 2023) %>% dplyr::pull(coef_fc_offset_I)
-    message(sprintf("OFFSET: Mean=%f | 2022(avg)=%f | 2023(avg)=%f", 
+    message(sprintf("OFFSET: Mean=%f | 2022(avg)=%f | 2023(avg)=%f",
                     offset_mean, mean(hist_2022), mean(fut_2023)))
   }
 
@@ -853,13 +813,13 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
                                    bt_mean * dplyr::coalesce(inc_trend_t, 0) +
                                    bt2_mean * dplyr::coalesce(inc_trend_t2, 0) +
                                    bz_mean * dplyr::coalesce(z_prev, 0),
-                  eta_offset_manual = dplyr::coalesce(inc_tech_offset, 0) + 
+                  eta_offset_manual = dplyr::coalesce(inc_tech_offset, 0) +
                                       dplyr::coalesce(coef_fc_offset_I, 0),
                   eta_total_manual = eta_apc_manual + eta_offset_manual,
                   rate_manual = exp(eta_total_manual),
                   mu_manual = rate_manual * .E_safe,
                   lp_gap_manual = lp_mean - (log(.E_safe) + eta_total_manual),
-                  .adj_center_manual = 1, 
+                  .adj_center_manual = 1,
                   rate_hat = rate_from_lp_over_E,
                   rate_lwr = exp(lp_lwr) / .E_safe,
                   rate_upr = exp(lp_upr) / .E_safe,
@@ -869,8 +829,8 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
     dplyr::select(-.E_safe, -.offset_mult, -.adj_center_manual)
 
   if (isTRUE(BAPC_VERBOSE)) {
-    message(sprintf("LP GAP: Mean Gap=%f | Max Gap=%f", 
-                    mean(grid_all$lp_gap_manual, na.rm=TRUE), 
+    message(sprintf("LP GAP: Mean Gap=%f | Max Gap=%f",
+                    mean(grid_all$lp_gap_manual, na.rm=TRUE),
                     max(abs(grid_all$lp_gap_manual), na.rm=TRUE)))
   }
 
@@ -883,8 +843,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
 
   grid_all <- apply_incidence_level_anchor(grid_all, last_hist_year = last_hist_I, y_col = "cases")
   grid_all <- apply_inc_coef_fc_posthoc_lock(grid_all, last_hist_year = last_hist_I)
-  
-  # Forzar que los resultados finales usen el predictor de INLA anclado
+
   E_safe <- pmax(grid_all$E, 1e-12)
   grid_all$rate_hat <- exp(grid_all$lp_mean) / E_safe
   grid_all$rate_lwr <- exp(grid_all$lp_lwr) / E_safe
@@ -894,8 +853,7 @@ fit_apc_incidence_cond_prev <- function(inc_hist, pop_all, fit_prev,
   grid_all$mu_upr   <- grid_all$rate_upr * E_safe
 
   beta_P_hat <- if (identical(beta_mode, "fixed_rr_offset")) 1 else tryCatch(as.numeric(fit_inc$summary.fixed["z_prev","mean"]), error = function(e) NA_real_)
-  
-  # -- Asegurar β_P no-negativo según la regla post-fit (sin re-ajustar) --
+
   beta_post <- .beta_postfit_transform(beta_P_hat, rule = BETA_P_POSTFIT_RULE)
   beta_P_eff <- beta_post$eff
   beta_P_zeroed <- beta_post$zeroed

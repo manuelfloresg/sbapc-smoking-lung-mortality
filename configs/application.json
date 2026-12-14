@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "run_id": "application",
+  "seed": 20261208,
+  "history_start": 1998,
+  "history_end": 2022,
+  "projection_ceiling": 2070,
+  "policy_scenarios": [
+    "freeze",
+    "up1pc",
+    "down1pc",
+    "quit"
+  ],
+  "lung_reference_scenarios": [
+    "cohort_continuation",
+    "cohort_continuation_damped",
+    "cohort_curvature",
+    "apc_continuation"
+  ],
+  "cc_window": 5,
+  "cc_damping": 0.8,
+  "data": {
+    "mortality": "data/analysis_ready/uruguay_mortality_smooth_cancer.csv",
+    "population": "data/analysis_ready/uruguay_population_1950_2070.dta",
+    "prevalence": "data/analysis_ready/uruguay_smoking_prevalence_aggregated.csv",
+    "incidence": "data/analysis_ready/uruguay_incidence_smooth_1998_2022.csv"
+  },
+  "model_settings": {
+    "PREV_TREND_DEGREE": 1,
+    "PREV_BACKBONE": "freeze",
+    "PREV_EDGE_COMPLETION_MODE": "constant_boundary",
+    "PREV_POST65_MODE": "constant_boundary",
+    "COHORT_FC_METHOD": "freeze",
+    "GAMMAP_METHOD": "freeze",
+    "INC_COEF_FC_METHOD": "freeze",
+    "INC_COEF_FC_TARGET": "cohort",
+    "INC_TREND_DEGREE": 0,
+    "INC_TREND_ON": "none",
+    "MORT_TREND_DEGREE": 1,
+    "MORT_TREND_SCENARIO": "freeze",
+    "MORT_BAPC_TREND_SCENARIO": "continue",
+    "USE_WEIGHTED_COHORT": false,
+    "EDGE_WEIGHTING_ON": false,
+    "BT_ENABLE": false
+  },
+  "conditional_uncertainty": "Mortality-layer joint posterior samples are postprocessed by conditional_bands; annual-total quantiles condition on fixed upstream estimates, external inputs, population and extrapolation rules. Original plug-in point summaries are retained. See analysis_scope.json."
+}

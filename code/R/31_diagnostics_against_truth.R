@@ -1,5 +1,4 @@
-# 31_diagnostics_against_truth.R
-# Diagnostic tools to compare pipeline results against simulated ground truth (DGP)
+# Replication implementation. Effective settings are supplied by configs/.
 
 compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = "") {
   if (nzchar(prefix) && !grepl("_$", prefix)) prefix <- paste0(prefix, "_")
@@ -7,11 +6,9 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
     out_dir <- file.path(BAPC_PATHS$results, "truth_diagnostics")
   }
   if (!dir.exists(out_dir)) dir.create(out_dir, recursive = TRUE)
-  
+
   last_hist <- res_both$meta$last_hist %||% 2022
-  
-  # 1) Incidencia: Comparar tasas proyectadas
-  # ------------------------------------------
+
   diag_inc <- list()
   for (sx in c("M", "F")) {
     res_sex <- if (sx == "M") res_both$resM else res_both$resF
@@ -19,21 +16,19 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
       message("compare_pipeline_to_truth: res_sex is NULL for ", sx)
       next
     }
-    
-    # Intentar obtener rates de inc_fit o inc_fit_bapc
+
     rates_df <- res_sex$inc_fit$rates_all %||% res_sex$inc_fit_bapc$rates_all
     if (is.null(rates_df)) {
       message("compare_pipeline_to_truth: rates_all is NULL for ", sx)
       next
     }
-    
-    # Estimación (Ponderada por exposición)
+
     hat_raw <- res_sex$inc_fit$rates_all_full
     if (is.null(hat_raw)) {
       message("compare_pipeline_to_truth: rates_all_full is NULL for Informed ", sx)
       next
     }
-    
+
     hat <- hat_raw %>%
       dplyr::filter(age >= 35, age <= 89) %>%
       dplyr::group_by(period) %>%
@@ -44,18 +39,16 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
         .groups = "drop"
       ) %>%
       dplyr::mutate(rate_hat = cases_hat / exposure_hat)
-    
-    # Verdad (DGP, filtrada por las mismas edades)
+
     true <- sim$inc_truth_grid %>%
       dplyr::filter(as.character(sex) == sx, age >= 35, age <= 89)
-    
+
     if (!("exposure" %in% names(true))) {
       if (!is.null(sim$pop_all)) {
         true <- true %>% dplyr::left_join(sim$pop_all, by = c("sex", "age", "period"))
       } else {
-        # Fallback: Usar exposición del fit (hat_raw) si pop_all no está
-        # pero tenemos que alinear por edad/periodo/sexo
-        pop_fallback <- hat_raw %>% 
+
+        pop_fallback <- hat_raw %>%
           dplyr::select(age, period, exposure = E) %>%
           dplyr::mutate(sex = sx)
         true <- true %>% dplyr::left_join(pop_fallback, by = c("sex", "age", "period"))
@@ -71,13 +64,12 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
       ) %>%
       dplyr::mutate(rate_true = cases_true / exposure_true)
 
-    # Benchmark (BAPC puro, sin prevalencia)
     bapc_raw <- res_sex$inc_fit_bapc$rates_all_full
     if (is.null(bapc_raw)) {
       message("compare_pipeline_to_truth: rates_all_full is NULL for BAPC ", sx)
       next
     }
-    
+
     bapc_df <- bapc_raw %>%
       dplyr::filter(age >= 35, age <= 89) %>%
       dplyr::group_by(period) %>%
@@ -87,7 +79,7 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
         .groups = "drop"
       ) %>%
       dplyr::mutate(rate_bapc = cases_bapc / exposure_bapc)
-    
+
     if (nrow(hat) > 0 && nrow(true) > 0) {
       comp <- dplyr::inner_join(hat, true, by = "period") %>%
         dplyr::left_join(bapc_df %>% dplyr::select(period, rate_bapc), by = "period") %>%
@@ -97,14 +89,14 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
       message("compare_pipeline_to_truth: empty hat or true for incidence ", sx)
     }
   }
-  
+
   df_inc <- dplyr::bind_rows(diag_inc)
   if (nrow(df_inc) > 0) {
     df_inc$sex <- factor(df_inc$sex, levels = c("M", "F"))
-    # Escalar para el gráfico (100k)
+
     df_plot_inc <- df_inc %>%
       dplyr::mutate(dplyr::across(c(rate_true, rate_hat, rate_bapc), ~ .x * 100000))
-      
+
     p_inc <- ggplot(df_plot_inc, aes(x = period)) +
       geom_line(aes(y = rate_true, color = "Truth"), linetype = "dashed", linewidth = 1.1) +
       geom_line(aes(y = rate_hat, color = "SBAPC"), linewidth = 1.3) +
@@ -121,34 +113,29 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
             panel.background = element_rect(fill = "white", color = NA),
             plot.background = element_rect(fill = "white", color = NA),
             strip.text = element_text(face = "bold", size = 11))
-            
-    ggsave(file.path(out_dir, paste0(prefix, "comparison_incidence_truth.png")), p_inc, 
+
+    ggsave(file.path(out_dir, paste0(prefix, "comparison_incidence_truth.png")), p_inc,
            width = 10, height = 6, bg = "white", dpi = 300)
   }
-  
-  # 2) Mortalidad: Comparar muertes proyectadas
-  # ------------------------------------------
+
   diag_mort <- list()
   for (sx in c("M", "F")) {
     res_sex <- if (sx == "M") res_both$resM else res_both$resF
     if (is.null(res_sex)) next
-    
-    # Estimación (Unir historia y futuro)
+
     obs_m <- res_sex$obs_annual %>% dplyr::mutate(deaths_hat = obs) %>% dplyr::select(period, deaths_hat)
     proj_m <- res_sex$annual_anchor %>% dplyr::filter(period > last_hist) %>% dplyr::select(period, deaths_hat)
     hat_m <- dplyr::bind_rows(obs_m, proj_m)
-    
+
     true_m <- sim$mort_truth_grid %>%
       dplyr::filter(as.character(sex) == sx, age >= 35, age <= 89) %>%
       dplyr::group_by(period) %>%
       dplyr::summarise(deaths_true = sum(mort_deaths_scen_true, na.rm = TRUE), .groups = "drop")
 
-    # Benchmark (BAPC puro)
     bapc_m <- res_sex$annual_bapc %>% dplyr::select(period, deaths_bapc = deaths_hat)
-    
-    # Informed-noP (Inc -> Mort, no Prev)
+
     nop_m <- res_sex$annual_anchor_noP %>% dplyr::select(period, deaths_noP = deaths_hat)
-    
+
     if (nrow(hat_m) > 0 && nrow(true_m) > 0) {
       comp_m <- dplyr::inner_join(hat_m, true_m, by = "period") %>%
         dplyr::left_join(bapc_m, by = "period") %>%
@@ -157,7 +144,7 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
       diag_mort[[sx]] <- comp_m
     }
   }
-  
+
   df_mort <- dplyr::bind_rows(diag_mort)
   if (nrow(df_mort) > 0) {
     df_mort$sex <- factor(df_mort$sex, levels = c("M", "F"))
@@ -178,10 +165,10 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
             panel.background = element_rect(fill = "white", color = NA),
             plot.background = element_rect(fill = "white", color = NA),
             strip.text = element_text(face = "bold", size = 11))
-            
-    ggsave(file.path(out_dir, paste0(prefix, "comparison_mortality_truth.png")), p_mort, 
+
+    ggsave(file.path(out_dir, paste0(prefix, "comparison_mortality_truth.png")), p_mort,
            width = 10, height = 6, bg = "white", dpi = 300)
-    
+
     metrics <- df_mort %>%
       dplyr::group_by(sex) %>%
       dplyr::summarise(
@@ -189,10 +176,7 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
         proj_bias = 100 * mean(error[period > last_hist], na.rm = TRUE) / pmax(mean(deaths_true[period > last_hist], na.rm = TRUE), 1e-12),
         .groups = "drop"
       )
-    
-    # Nuevo: Métricas desglosadas por confiabilidad (Reliability)
-    # Necesitamos el support_frac que está en la incidencia
-    # Mapeamos cada año de proyección a su categoría de confiabilidad predominante
+
     rel_map <- df_inc %>%
       dplyr::group_by(sex, period) %>%
       dplyr::summarise(
@@ -207,7 +191,7 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
           TRUE                 ~ "Risky"
         )
       )
-    
+
     metrics_rel <- df_mort %>%
       dplyr::left_join(rel_map, by = c("sex", "period")) %>%
       dplyr::group_by(sex, reliability) %>%
@@ -215,24 +199,21 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
         bias = 100 * mean(deaths_hat - deaths_true, na.rm = TRUE) / pmax(mean(deaths_true, na.rm = TRUE), 1e-12),
         .groups = "drop"
       )
-    
+
     write.csv(metrics, file.path(out_dir, paste0(prefix, "truth_comparison_metrics.csv")), row.names = FALSE)
     write.csv(metrics_rel, file.path(out_dir, paste0(prefix, "truth_comparison_reliability.csv")), row.names = FALSE)
     write.csv(df_inc, file.path(out_dir, paste0(prefix, "truth_comparison_incidence.csv")), row.names = FALSE)
     write.csv(df_mort, file.path(out_dir, paste0(prefix, "truth_comparison_mortality.csv")), row.names = FALSE)
   }
-  
-  # 3) Horizonte y Soporte: Extraer para el manuscrito
-  # --------------------------------------------------
+
   diag_support <- list()
   for (sx in c("M", "F")) {
     res_sex <- if (sx == "M") res_both$resM else res_both$resF
     if (is.null(res_sex)) next
-    
-    # El soporte está en rates_all_full
+
     supp <- tryCatch(res_sex$inc_fit$rates_all_full, error = function(e) NULL)
     if (is.null(supp)) next
-    
+
     supp_sum <- supp %>%
       dplyr::mutate(
         reliability = dplyr::case_when(
@@ -252,31 +233,30 @@ compare_pipeline_to_truth <- function(res_both, sim, out_dir = NULL, prefix = ""
         .groups = "drop"
       ) %>%
       dplyr::mutate(sex = sx)
-    
+
     diag_support[[sx]] <- supp_sum
   }
-  
+
   df_supp <- dplyr::bind_rows(diag_support)
   if (nrow(df_supp) > 0) {
     write.csv(df_supp, file.path(out_dir, paste0(prefix, "truth_comparison_support.csv")), row.names = FALSE)
   }
-  
+
   message("Diagnostics saved to: ", out_dir)
   return(list(inc = df_inc, mort = df_mort, metrics = if (exists("metrics")) metrics else NULL, support = df_supp))
 }
 
 export_latex_bias_summary <- function(metrics_df, file_out) {
-  # Simple LaTeX tabular generator for paper bias summary
+
   if (!requireNamespace("tidyr", quietly = TRUE)) stop("tidyr required")
-  
+
   LATEX_SCEN_LABELS <- c(
     "up1pc"   = "$\\uparrow$ 1\\% p.a.",
     "freeze"  = "Freeze (2022)",
     "down1pc" = "$\\downarrow$ 1\\% p.a.",
     "quit"    = "Quit"
   )
-  
-  # Agregamos por DGP y Escenario para el main text
+
   summary_tab <- metrics_df %>%
     dplyr::mutate(
       scenario_f = factor(scenario, levels = c("up1pc", "freeze", "down1pc", "quit"), labels = LATEX_SCEN_LABELS),
@@ -291,8 +271,7 @@ export_latex_bias_summary <- function(metrics_df, file_out) {
     ) %>%
     dplyr::arrange(dgp_label, sex_label, scenario_f)
   include_dgp <- dplyr::n_distinct(metrics_df$dgp) > 1
-  
-  # Formatear como tabla LaTeX elegante
+
   if (include_dgp) {
     lines <- c(
       "\\begin{tabular}{lllcc}",
@@ -308,7 +287,7 @@ export_latex_bias_summary <- function(metrics_df, file_out) {
       "\\hline"
     )
   }
-  
+
   for (i in 1:nrow(summary_tab)) {
     row <- summary_tab[i, ]
     if (include_dgp) {
@@ -319,9 +298,9 @@ export_latex_bias_summary <- function(metrics_df, file_out) {
                                 as.character(row$scenario_f), row$sex_label, row$Mean_Hist_Bias, row$Mean_Proj_Bias))
     }
   }
-  
+
   lines <- c(lines, "\\hline", "\\end{tabular}")
-  
+
   writeLines(lines, file_out)
   message("LaTeX table saved to: ", file_out)
 }

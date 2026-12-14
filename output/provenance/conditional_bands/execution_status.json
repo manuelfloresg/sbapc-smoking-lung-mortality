@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "draws_per_fit": 64000,
+  "mortality_fits": 17,
+  "model_refits": 0,
+  "max_relative_mean_MCSE": 0.0124,
+  "max_endpoint_MC_halfwidth_fraction": 0.031,
+  "publication_last_year": 2048,
+  "publication_max_relative_mean_MCSE": 0.0055,
+  "publication_max_endpoint_MC_halfwidth_fraction": 0.0226,
+  "upstream_uncertainty_propagated": false,
+  "future_latent_innovations": false,
+  "Poisson_observation_draws": false,
+  "point_estimates_preserved": true,
+  "interval_type": "pointwise approximate joint mortality-stage posterior, conditional on fixed upstream inputs",
+  "precision_pass": true
+}

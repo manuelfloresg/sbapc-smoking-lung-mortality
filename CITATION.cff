@@ -1,13 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this replication repository, please cite the article and the archived repository."
-title: "From smoking scenarios to lung cancer mortality: Sequential Bayesian APC projections"
-authors:
-  - family-names: "Flores"
-    given-names: "Manuel"
+message: "Please cite the accompanying article and this software release."
+title: "A sequential Bayesian age-period-cohort framework for cancer projections under smoking scenarios"
 type: software
-version: "1.0.3-submission"
-date-released: 2026-07-04
+authors:
+  - family-names: Flores
+    given-names: Manuel
+version: "1.1.0"
 license: MIT
-abstract: "Replication code and lightweight outputs for the SBAPC simulation study and Uruguay empirical application."
 repository-code: "https://github.com/manuelfloresg/sbapc-smoking-lung-mortality"
-doi: "10.5281/zenodo.21199445"
+abstract: "Replication code, aggregate inputs and manuscript products for sequential smoking-scenario cancer projections. Includes cohort-reference comparisons, retrospective point-forecast assessment, and joint mortality-stage posterior intervals conditional on fixed upstream inputs and extrapolation rules."
+keywords:
+  - Bayesian age-period-cohort models
+  - smoking
+  - cancer projections
+  - conditional uncertainty
+  - reproducible research
+  - Uruguay

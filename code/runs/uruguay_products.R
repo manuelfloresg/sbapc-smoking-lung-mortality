@@ -1,6 +1,4 @@
-# =============================================================
-# Uruguay empirical products for Section 5 and Appendix D
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
 options(error = function() {
   traceback(2)
@@ -23,7 +21,7 @@ source(file.path(project_root, "R", "10_diagnostics_methodpaper.R"))
 
 URUGUAY_OUT_BASE <- {
   val <- Sys.getenv("BAPC_URUGUAY_OUT_BASE", unset = "")
-  if (!nzchar(val)) val <- getOption("BAPC_URUGUAY_OUT_BASE", file.path(BAPC_PATHS$results, "20260520_URUGUAY_CANDIDATE"))
+  if (!nzchar(val)) val <- getOption("BAPC_URUGUAY_OUT_BASE", file.path(BAPC_PATHS$results, "application"))
   normalizePath(val, winslash = "/", mustWork = FALSE)
 }
 OUT_SECTION5 <- file.path(URUGUAY_OUT_BASE, "section5")
@@ -600,25 +598,53 @@ plot_uruguay_smoking_exposure <- function(run_list) {
 
 build_uruguay_data_overview <- function(inputs = NULL) {
   if (is.null(inputs)) inputs <- build_inputs_real_cause(run_cfg$causes_tbl[1, ])
-  prev_raw <- haven::read_dta(inputs$prev_path)
+  prev_ext <- tolower(tools::file_ext(inputs$prev_path))
+  prev_raw <- switch(prev_ext,
+    csv = readr::read_csv(inputs$prev_path, show_col_types = FALSE),
+    rds = readRDS(inputs$prev_path),
+    dta = haven::read_dta(inputs$prev_path),
+    stop("Unsupported prevalence input format for data overview: ", prev_ext)
+  )
   prev_names <- names(prev_raw)
-  year_col <- intersect(c("period", "year", "anio", "ano", intToUtf8(c(0x61, 0xf1, 0x6f))), prev_names)[1]
-  if (is.na(year_col)) stop("Could not identify year column in prevalence microdata.")
-  micro <- prev_raw |>
-    dplyr::transmute(
-      period = as.integer(.data[[year_col]]),
-      age = as.integer(edad),
-      sex = ifelse(as.numeric(mujer) == 1, "F", "M"),
-      fuma = as.numeric(fuma),
-      w = as.numeric(expansor),
-      inst_ok = as.integer(d_act) + as.integer(d_12m) + as.integer(d_30d)
-    ) |>
-    dplyr::filter(inst_ok == 1, period >= 1998, period <= 2022, age >= AGE_P_MIN, age <= AGE_P_MAX,
-                  sex %in% c("M", "F"), is.finite(w), w > 0) |>
-    dplyr::group_by(period, sex) |>
-    dplyr::summarise(value = stats::weighted.mean(fuma, w, na.rm = TRUE) * 100,
-                     .groups = "drop") |>
-    dplyr::mutate(measure = "Current smoking prevalence")
+  aggregate_columns <- c("age", "period", "cohort", "sex", "inst", "y_eff", "neff")
+  if (all(aggregate_columns %in% prev_names)) {
+
+    micro <- prev_raw |>
+      dplyr::transmute(period = as.integer(period), age = as.integer(age),
+        sex = as.character(sex), y_eff = as.integer(round(as.numeric(y_eff))),
+        neff = as.integer(round(as.numeric(neff)))) |>
+      dplyr::filter(period >= 1998, period <= 2022, age >= AGE_P_MIN, age <= AGE_P_MAX,
+        sex %in% c("M", "F"), is.finite(y_eff), is.finite(neff),
+        neff >= 5L, y_eff >= 0L, y_eff <= neff) |>
+      dplyr::group_by(period, sex) |>
+      dplyr::summarise(value = 100 * sum(y_eff) / sum(neff), .groups = "drop") |>
+      dplyr::mutate(measure = "Current smoking prevalence",
+        prevalence_data_kind = "aggregated_binomial_cells",
+        prevalence_summary = "100*sum(y_eff)/sum(neff); model age/year and minimum-cell-size filters")
+  } else {
+    year_col <- intersect(c("period", "year", "anio", "ano", intToUtf8(c(0x61, 0xf1, 0x6f))), prev_names)[1]
+    micro_columns <- c("edad", "mujer", "fuma", "expansor", "d_act", "d_12m", "d_30d")
+    if (is.na(year_col) || !all(micro_columns %in% prev_names)) {
+      stop("Prevalence overview requires aggregated binomial cells or the documented microdata columns.")
+    }
+    micro <- prev_raw |>
+      dplyr::transmute(
+        period = as.integer(.data[[year_col]]),
+        age = as.integer(edad),
+        sex = ifelse(as.numeric(mujer) == 1, "F", "M"),
+        fuma = as.numeric(fuma),
+        w = as.numeric(expansor),
+        inst_ok = as.integer(d_act) + as.integer(d_12m) + as.integer(d_30d)
+      ) |>
+      dplyr::filter(inst_ok == 1, period >= 1998, period <= 2022, age >= AGE_P_MIN, age <= AGE_P_MAX,
+                    sex %in% c("M", "F"), is.finite(w), w > 0) |>
+      dplyr::group_by(period, sex) |>
+      dplyr::summarise(value = stats::weighted.mean(fuma, w, na.rm = TRUE) * 100,
+                       .groups = "drop") |>
+      dplyr::mutate(measure = "Current smoking prevalence",
+        prevalence_data_kind = "survey_microdata",
+        prevalence_summary = "Expansion-weighted mean of current smoking")
+  }
 
   inc <- inputs$inc_hist_tbl |>
     dplyr::filter(period >= 1998, period <= 2022, age >= AGE_I_MIN, age <= AGE_I_MAX) |>
@@ -1628,7 +1654,7 @@ write_uruguay_notes_and_inventories <- function() {
     "## fig_uruguay_data_overview",
     "Files: fig_uruguay_data_overview.svg, fig_uruguay_data_overview.pdf",
     "Title: Historical empirical inputs for Uruguay",
-    "Note: Smoking prevalence comes from weighted harmonized survey microdata over ages 20-65. Incidence and mortality are preprocessed historical inputs over ages 35-89 and are shown as crude annual rates per 100,000 population. Source: Own elaboration.",
+    "Note: Smoking prevalence is summarized over ages 20-65 from the supplied input. Aggregated binomial cells use 100 times total effective smokers divided by total effective sample size; microdata inputs use expansion-weighted means. Incidence and mortality are preprocessed historical inputs over ages 35-89 and are shown as crude annual rates per 100,000 population. Source: Own elaboration.",
     "",
     "## fig_uruguay_benchmark_comparison",
     "Files: fig_uruguay_benchmark_comparison.svg, fig_uruguay_benchmark_comparison.pdf",

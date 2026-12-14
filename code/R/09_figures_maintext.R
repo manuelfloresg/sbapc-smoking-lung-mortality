@@ -1,15 +1,11 @@
-
-# =============================================================
-# Main-text paper figure helpers
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
 paper_base_family <- function(preferred = c("CMU Serif", "Computer Modern Serif", "Latin Modern Roman", "serif")) {
   opt_family <- getOption("BAPC_PAPER_BASE_FAMILY", NULL)
   if (is.character(opt_family) && length(opt_family) && nzchar(opt_family[[1]])) {
     return(opt_family[[1]])
   }
-  # Use a robust default for PDF export; users can opt in to a specific CM family
-  # via options(BAPC_PAPER_BASE_FAMILY = "CMU Serif") once their device supports it.
+
   "serif"
 }
 
@@ -107,7 +103,6 @@ register_figure_output <- function(file,
   readr::write_csv(out, registry_file)
   invisible(row)
 }
-
 
 .paper_save_plot <- function(plot, file, width, height, dpi = 300) {
   ext <- tolower(tools::file_ext(file))
@@ -352,7 +347,6 @@ assemble_empirical_lung_main_figure <- function(run_list,
   }
   g
 }
-
 
 export_empirical_lung_panel_set <- function(run_list,
                                             out_dir,

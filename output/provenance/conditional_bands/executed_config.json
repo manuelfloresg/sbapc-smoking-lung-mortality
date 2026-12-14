@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "conditional_bands",
+  "source_run_id": "application",
+  "seed": 20261213,
+  "history_end": 2022,
+  "first_year": 2022,
+  "last_year": 2070,
+  "publication_last_year": 2048,
+  "draws": 64000,
+  "batch_size": 2000,
+  "workers": 8,
+  "scenarios": ["freeze", "up1pc", "down1pc", "quit"],
+  "max_relative_mean_MCSE": 0.01,
+  "max_endpoint_MC_halfwidth_fraction": 0.05,
+  "point_summary": "Preserved plug-in estimates",
+  "uncertainty": "Joint conditional mortality-stage posterior; fixed upstream offsets, external inputs, population and continuation rules; no future innovations or Poisson count noise"
+}

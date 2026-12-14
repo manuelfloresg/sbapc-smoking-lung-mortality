@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "publication_last_year": 2048,
+  "publication_rows": 3132,
+  "publication_max_relative_mean_MCSE": 0.0055,
+  "publication_max_endpoint_MC_halfwidth_fraction": 0.0226,
+  "site_total_rows_added": 1764,
+  "all_publication_rows_pass": true,
+  "point_estimates_preserved": true,
+  "model_refits": 0,
+  "posterior_samples_generated": 0,
+  "projection_interval_rows_updated": 1888,
+  "max_relative_existing_point_difference": 0,
+  "publisher": "scripts/publish_conditional_bands.R",
+  "source_run_id": "application",
+  "run_id": "conditional_bands"
+}

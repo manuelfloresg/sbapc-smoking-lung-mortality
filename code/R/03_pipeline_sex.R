@@ -1,5 +1,4 @@
-# 5) Sex-specific Pipeline (Prev → Inc → Mort)
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
 run_pipeline_sex <- function(
     sex_sel = c("M","F"),
@@ -43,9 +42,8 @@ run_pipeline_sex <- function(
   gammaP_method       <- match.arg(gammaP_method, c("freeze","arima","trend","damped_trend"))
   mort_trend_scenario <- match.arg(tech_scenario, c("freeze","continue","delta"))
   mort_bapc_trend_scenario <- match.arg(mort_bapc_trend_scenario, c("freeze","continue","delta"))
-  params <- list(rr_inc = rr_inc, rr_mort = rr_mort) 
-  
-  # ---------- 1) Historia mortalidad & población (ventana)
+  params <- list(rr_inc = rr_inc, rr_mort = rr_mort)
+
   .bapc_verbose("run_pipeline_sex: mort_hist_tbl is NULL? ", is.null(mort_hist_tbl))
   .bapc_verbose("run_pipeline_sex: pop_all_tbl is NULL? ", is.null(pop_all_tbl))
   .bapc_verbose("run_pipeline_sex: inc_hist_tbl is NULL? ", is.null(inc_hist_tbl))
@@ -59,13 +57,12 @@ run_pipeline_sex <- function(
     sex == sex_sel, period >= last_hist_year + 1,
     age >= age_min_m, age <= age_max_m
   )
-  
+
   mortH <- mortH %>%
     dplyr::left_join(pop_all_tbl, by = c("period","age","sex"), suffix = c("",".pop")) %>%
     dplyr::mutate(exposure = dplyr::coalesce(exposure, exposure.pop)) %>%
     dplyr::select(-exposure.pop)
-  
-  # ---------- 2) PREVALENCIA APC 
+
   prev_agg <- if (!is.null(prev_micro_df)) {
     build_prev_from_micro_df(
       micro_df = prev_micro_df, sex_sel = sex_sel,
@@ -79,10 +76,10 @@ run_pipeline_sex <- function(
       age_min = age_min_p, age_max = age_max_p, min_neff = 3
     )
   }
-  # light diagnostic of PREV inputs is omitted here to avoid cluttering the console in simulations
+
   tab_inst <- table(prev_agg$inst); keep_levels <- names(tab_inst)[tab_inst > 2]
   prev_agg <- prev_agg %>% dplyr::filter(inst %in% keep_levels) %>% droplevels()
-  
+
   prev_inla <- prev_agg %>%
     dplyr::rename(y = y_eff, N = neff) %>%
     dplyr::mutate(y = as.integer(y), N = as.integer(N)) %>%
@@ -96,13 +93,13 @@ run_pipeline_sex <- function(
     one_level_factors <- names(Filter(function(x) is.factor(x) && nlevels(x) < 2, prev_inla))
     if (length(one_level_factors)) prev_inla[one_level_factors] <- NULL
   }
-  
+
   prev_inla <- attach_edge_weights_hist(prev_inla, stage = "prev")
-  
+
   mu_perP <- mean(sort(unique(prev_inla$period)))
   prev_inla <- prev_inla %>%
     dplyr::bind_cols(make_trend_vars(.$period, mu_perP, PREV_TREND_DEGREE, prefix = "prev_"))
-  
+
   ctrl_fix_prev <- if (PREV_TREND_DEGREE > 0) {
     list(
       mean = list(prev_trend_t = 0),
@@ -111,14 +108,14 @@ run_pipeline_sex <- function(
   } else {
     list()
   }
-  
+
   hyper_age_prev <- pc_hyper(PREV_AGE_PC_U, PREV_AGE_PC_A)
   hyper_per_prev <- pc_hyper(PREV_PER_PC_U, PREV_PER_PC_A)
   hyper_coh_prev <- pc_hyper(PREV_COH_PC_U, PREV_COH_PC_A)
-  
+
   use_inst <- "inst" %in% names(prev_inla)
-  if (use_inst) prev_inla$inst <- factor(prev_inla$inst) 
-  
+  if (use_inst) prev_inla$inst <- factor(prev_inla$inst)
+
   if (use_inst) {
     form_prev <- if (PREV_TREND_DEGREE > 0) {
       y ~ -1 + inst + prev_trend_t +
@@ -144,7 +141,7 @@ run_pipeline_sex <- function(
         f(cohort_id, model = PREV_COH_MODEL, constr=TRUE, scale.model=TRUE, hyper=hyper_coh_prev)
     }
   }
-  
+
   .chk("pre PREV try")
   .check_no_mode_in_f(form_prev)
   fit_prev <- try(
@@ -169,7 +166,7 @@ run_pipeline_sex <- function(
       control.inla=list(diagonal=1e-5)
     )
   }
-  
+
   scP <- fit_prev$summary.random$cohort_id
   lev_coh_prev <- sort(unique(prev_inla$cohort))
   gammaP_hist <- tibble::tibble(cohort = lev_coh_prev[scP$ID],
@@ -187,20 +184,18 @@ run_pipeline_sex <- function(
                                      annual_rate_down3 = prev_cfg$annual_rate_down3,
                                      base_year = prev_cfg$base_year)
   gammaP_all <- dplyr::bind_rows(gammaP_hist, gammaP_fut)
-  
-  # ---------- 3) BAPC benchmark incidence (first), to extract historical period effect per(.)
+
   if (is.null(inc_hist_tbl)) inc_hist_tbl <- load_incidence_lung(PATH_INC_CSV, pop_all_tbl)
   inc_fit_bapc <- fit_apc_incidence(
     inc_hist = inc_hist_tbl %>% dplyr::filter(sex == sex_sel),
     pop_all  = pop_all_tbl %>% dplyr::filter(sex == sex_sel),
-    age_min_i = age_min_i, age_max_i = age_max_i,       # <- FIX: usar edades de INCIDENCIA
-    period_min_i = 1998, period_max_i = 2022,
+    age_min_i = age_min_i, age_max_i = age_max_i,
+    period_min_i = period_min_m, period_max_i = period_max_m,
     use_weighted_cohort = use_weighted_cohort,
     inc_scenario = inc_trend_scenario,
     delta_inc   = delta_inc
   )
-  
-  # ---------- 3.b) Unique operational policy PREV->INC
+
   engine_require_stock_former_policy(
     beta_mode = beta_mode,
     prev_cfg = prev_cfg,
@@ -268,17 +263,16 @@ run_pipeline_sex <- function(
     prev_base_prob <- if (identical(sex_sel, "M")) prev_cfg$prev_base_M %||% prev_cfg$prev_base_default else prev_cfg$prev_base_F %||% prev_cfg$prev_base_default
   }
   .bapc_verbose(sprintf("[%s] PREV->INC channel=stock_former | beta_mode=%s | RR_I=%.3f | prev_base_prob=%.4f", sex_sel, beta_mode, rr_inc_cur, prev_base_prob))
-  
-  # ---------- 3.c) INCIDENCE conditional on PREV
+
   inc_fit <- tryCatch({
     fit_apc_incidence_cond_prev(
       inc_hist = inc_hist_tbl %>% dplyr::filter(sex == sex_sel),
       pop_all  = pop_all_tbl %>% dplyr::filter(sex == sex_sel),
       fit_prev = fit_prev,
-      age_min_i = age_min_i, age_max_i = age_max_i,       
+      age_min_i = age_min_i, age_max_i = age_max_i,
       age_min_p = age_min_p, age_max_p = age_max_p,
-      period_min_i = 1998, period_max_i = 2022,
-      A_I = NA_integer_, w_I = PREV_W_I,                 
+      period_min_i = period_min_m, period_max_i = period_max_m,
+      A_I = NA_integer_, w_I = PREV_W_I,
       use_weighted_cohort = use_weighted_cohort,
       sd_theta_IP = sd_theta_IP,
       gammaP_method = gammaP_method, trend_type = trend_type,
@@ -310,7 +304,7 @@ run_pipeline_sex <- function(
     message(sprintf("[run_pipeline_sex] CRITICAL ERROR in incidence for %s: %s", sex_sel, conditionMessage(e)))
     NULL
   })
-  
+
   if (is.null(inc_fit) || is.null(inc_fit$rates_all)) {
     warning(sprintf("[run_pipeline_sex] fit_apc_incidence_cond_prev returned NULL for %s. Aborting this sex safely.", sex_sel))
     return(NULL)
@@ -320,22 +314,20 @@ run_pipeline_sex <- function(
   beta_post <- .beta_postfit_transform(betaP_raw, rule = BETA_P_POSTFIT_RULE)
   betaP_eff <- dplyr::coalesce(tryCatch(inc_fit$beta_P_eff, error = function(e) NA_real_), beta_post$eff, 0)
   betaP_zeroed <- dplyr::coalesce(tryCatch(inc_fit$beta_P_zeroed, error = function(e) NA), beta_post$zeroed, FALSE)
-  # VERY IMPORTANT: DO NOT modify prev_sign_ here. Retain the sign from the calibration stage (cal$sign).
+
   if (identical(beta_mode, "fixed_rr_offset")) {
     .bapc_verbose(sprintf("[run_pipeline_sex] beta_mode=fixed_rr_offset | RR_I=%.4f | prev_sign_=%+d", rr_inc_cur, prev_sign_))
   } else {
     .bapc_verbose(sprintf("[run_pipeline_sex] beta_P (raw)=%.4f -> beta_P_eff=%.4f | rule=%s | zeroed=%s | prev_sign_=%+d",
                     betaP_raw, betaP_eff, BETA_P_POSTFIT_RULE, as.character(betaP_zeroed), prev_sign_))
   }
-  
+
   inc_rates_hist <- inc_fit$rates_all %>% dplyr::filter(period <= last_hist_year)
-  
-  # --- Save actually used A (P -> I) ---
-  A_I_used <- NA_integer_                            # stock_former: A_I is not used
+
+  A_I_used <- NA_integer_
   params$A_I <- A_I_used
   .expose_selected(sex_sel, A_I_used = A_I_used)
-  
-  # ---- Join rates with exposure for expected counts (conditional on PREV)
+
   inc_withE <- inc_fit$rates_all %>%
     dplyr::left_join(
       pop_all_tbl %>% dplyr::filter(sex == sex_sel) %>%
@@ -348,8 +340,7 @@ run_pipeline_sex <- function(
       cases_lwr = dplyr::coalesce(rate_lwr, rate_hat) * exposure,
       cases_upr = dplyr::coalesce(rate_upr, rate_hat) * exposure
     )
-  
-  # ---- Annual totals (conditional on PREV)
+
   inc_annual <- inc_withE %>%
     dplyr::group_by(period) %>%
     dplyr::summarise(
@@ -358,13 +349,11 @@ run_pipeline_sex <- function(
       cases_upr = sum(cases_upr, na.rm = TRUE),
       .groups = "drop"
     )
-  
-  # ---- Observed historical totals
+
   inc_obs_annual <- inc_hist_tbl %>% dplyr::filter(sex == sex_sel) %>%
     dplyr::group_by(period) %>%
     dplyr::summarise(obs = sum(cases, na.rm = TRUE), .groups = "drop")
-  
-  # ---- Helper for BAPC/Conditional annual totals (used below for both)
+
   .as_annual_inc <- function(rates_all, pop_tbl) {
     rates_all %>%
       dplyr::left_join(pop_tbl %>% dplyr::select(age, period, sex, exposure),
@@ -379,16 +368,11 @@ run_pipeline_sex <- function(
                        cases_lwr = sum(cases_lwr),
                        cases_upr = sum(cases_upr), .groups="drop")
   }
-  
-  # === Pure I (BAPC without prevalence channel) ===
+
   inc_annual_bapc <- .as_annual_inc(inc_fit_bapc$rates_all, pop_all_tbl %>% dplyr::filter(sex == sex_sel))
 
-  # === I|P (main conditional) ===
   inc_annual_cond <- .as_annual_inc(inc_fit$rates_all, pop_all_tbl %>% dplyr::filter(sex == sex_sel))
-  
-  # === Counterfactual I without P ===
-  # In fixed_rr_offset, remove the epidemiological offset exp(log1p(q_eff*(RR_I-1))).
-  # In older modes, remove exp(beta_P * z_prev).
+
   z_grid <- tryCatch({
     dplyr::bind_rows(
       tibble::as_tibble(inc_fit$z_hist %||% tibble::tibble()),
@@ -415,11 +399,11 @@ run_pipeline_sex <- function(
       ) %>%
         dplyr::select(sex, age, period, q_eff, z_prev)
     } else {
-      # Fallback legacy (without build_prev_index_for_inc, which has been removed)
+
       z_grid <- z_grid %>% dplyr::mutate(z_prev = 0, q_eff = 0)
     }
   }
-  
+
   betaP <- betaP_eff
   inc_rates_noP <- inc_fit$rates_all %>%
     dplyr::left_join(z_grid, by = c("sex","age","period")) %>%
@@ -434,10 +418,9 @@ run_pipeline_sex <- function(
       rate_upr = ifelse(is.finite(rate_upr), pmax(rate_upr / pmax(adj, 1e-12), 1e-12), NA_real_)
     ) %>%
     dplyr::select(sex, age, period, rate_hat, rate_lwr, rate_upr)
-  
+
   inc_annual_noP <- .as_annual_inc(inc_rates_noP, pop_all_tbl %>% dplyr::filter(sex == sex_sel))
-  
-  # ---------- 4) Mortality grid historical + future (including exposure)
+
   future_grid <- pop_future %>%
     dplyr::mutate(
       cohort = period - age,
@@ -446,13 +429,13 @@ run_pipeline_sex <- function(
       deaths = NA_real_
     ) %>%
     dplyr::select(age, period, sex, cause, deaths, exposure, cohort)
-  
+
   mort_all <- dplyr::bind_rows(
     mortH %>% dplyr::select(age, period, sex, cause, deaths, exposure, cohort),
     future_grid
   )
   check_apc_grid(mort_all)
-  
+
   if (!"exposure" %in% names(mort_all)) {
     exposure_cols <- intersect(c("exposure","exposure.x","exposure.y","poblacion","E"), names(mort_all))
     mort_all <- mort_all %>%
@@ -460,22 +443,21 @@ run_pipeline_sex <- function(
       dplyr::select(-dplyr::any_of(setdiff(exposure_cols, "exposure")))
   }
   stopifnot("exposure" %in% names(mort_all))
-  
+
   mort_all <- mort_all %>%
     dplyr::mutate(
       y    = as.integer(round(deaths)),
       E    = pmax(as.numeric(exposure), 1e-12),
       logE = log(E)
     )
-  
-  # levels/indices and trend terms
+
   lev_age <- sort(unique(mortH$age))
   lev_per <- sort(unique(mortH$period))
   lev_coh <- sort(unique(mortH$cohort))
   mu_perM <- mean(mortH$period)
-  
+
   Xconstr_per_M <- make_slope_constr(lev_per, mu_perM)
-  
+
   mort_all <- mort_all %>%
     dplyr::mutate(
       age_id    = match(age, lev_age),
@@ -493,8 +475,7 @@ run_pipeline_sex <- function(
     dplyr::mutate(mort_anchor_tech_offset = 0) %>%
     dplyr::bind_cols(make_trend_vars(.$period, mu_perM, MORT_TREND_DEGREE, prefix = "mort_bapc_")) %>%
     dplyr::mutate(mort_bapc_tech_offset = 0)
-  
-  # apply trend scenarios in future
+
   idxF <- which(mort_all$is_future)
   if (length(idxF)) {
     fut_terms_anchor <- apply_trend_scenario_future(
@@ -519,19 +500,15 @@ run_pipeline_sex <- function(
     mort_all$mort_bapc_trend_t2[idxF]    <- fut_terms_bapc$mort_bapc_trend_t2
     mort_all$mort_bapc_tech_offset[idxF] <- fut_terms_bapc$mort_bapc_tech_offset
   }
-  
-  # shocks de período (solo historia)
-  # 1) años shock definidos a nivel global/por causa
+
   shock_vals <- sort(unique(as.integer(mort_period_shock_years)))
-  
-  # 2) quedarnos sólo con los que realmente existen en los datos históricos
+
   if (length(shock_vals) > 0) {
     shock_vals_in_data <- intersect(shock_vals, unique(mort_all$period[!mort_all$is_future]))
   } else {
     shock_vals_in_data <- integer(0)
   }
-  
-  # 3) construir shock_id solo si hay shocks válidos en datos
+
   if (length(shock_vals_in_data) > 0) {
     mort_all <- mort_all %>%
       dplyr::mutate(
@@ -539,15 +516,11 @@ run_pipeline_sex <- function(
                           match(period, shock_vals_in_data), NA_integer_)
       )
   } else {
-    # sin shocks: aseguramos la columna (o la retiramos más abajo)
+
     mort_all <- mort_all %>%
       dplyr::mutate(shock_id = NA_integer_)
   }
-  
-  
-  # --- Nuevo canal externo INC -> MORT ---
-  # Ya no se calibra un único L_I: la alineación temporal la trae el kernel
-  # distribuido por años post-diagnóstico.
+
   L_I_eff <- NA_integer_
 
   params$L_I <- NA_integer_
@@ -557,7 +530,6 @@ run_pipeline_sex <- function(
   params$mort_bapc_future_mode <- "autonomous_apc"
   .expose_selected(sex_sel, A_I_used = NA_integer_, bridge_years = params$bridge_years)
 
-  # Grid base de mortalidad para el BAPC puro (sin enlace impuesto)
   df_all <- mort_all %>%
     dplyr::mutate(
       y    = ifelse(is.na(deaths), NA_integer_, as.integer(round(deaths))),
@@ -569,18 +541,16 @@ run_pipeline_sex <- function(
       cohort_id_bapc   = match(cohort_clamped, lev_coh),
       cohort_id_anchor = match(cohort_ref_anchor, lev_coh)
     )
-  
-  # ---- Priors BAPC mortalidad
+
   hyper_age      <- pc_hyper(MORT_AGE_PC_U, MORT_AGE_PC_A)
   hyper_per      <- pc_hyper(MORT_PER_PC_U, MORT_PER_PC_A)
   hyper_coh_bapc <- pc_hyper(MORT_COH_PC_U, MORT_COH_PC_A)
-  
-  # ---------- BAPC mortalidad ----------
+
   if (use_weighted_cohort) {
     cov_coh_m <- cohort_coverage_weights(mortH) %>% dplyr::right_join(tibble::tibble(cohort = lev_coh), by="cohort") %>%
       dplyr::mutate(w = dplyr::coalesce(w, min(w, na.rm = TRUE)))
     Qw_m <- make_Q_rw1_weighted(length(lev_coh), cov_coh_m$w)
-    form_bapc <- y ~ 1 + mort_bapc_trend_t + 
+    form_bapc <- y ~ 1 + mort_bapc_trend_t +
       f(age_id,    model = MORT_AGE_MODEL, constr = TRUE, scale.model = TRUE, hyper = hyper_age) +
       f(period_id, model = MORT_PER_MODEL, constr = TRUE, extraconstr = Xconstr_per_M, scale.model = TRUE, hyper = hyper_per) +
       f(cohort_id_bapc, model = "generic0", Cmatrix = Qw_m, constr = TRUE, hyper = hyper_coh_bapc) +
@@ -593,7 +563,7 @@ run_pipeline_sex <- function(
       )
     }
   } else {
-    form_bapc <- y ~ 1 + mort_bapc_trend_t + 
+    form_bapc <- y ~ 1 + mort_bapc_trend_t +
       f(age_id,    model = MORT_AGE_MODEL, constr = TRUE, scale.model = TRUE, hyper = hyper_age) +
       f(period_id, model = MORT_PER_MODEL, constr = TRUE, extraconstr = Xconstr_per_M, scale.model = TRUE, hyper = hyper_per) +
       f(cohort_id_bapc, model = MORT_COH_MODEL, constr = TRUE, scale.model = TRUE, hyper = hyper_coh_bapc) +
@@ -616,16 +586,14 @@ run_pipeline_sex <- function(
   )
   df_bapc <- df_all %>% dplyr::mutate(cohort_id = cohort_id_bapc)
   df_bapc <- attach_edge_weights_hist(df_bapc, stage = "mort")
-  
-  
-  # Pesos por observación (default = 1)
+
   w_obs_bapc <- rep(1, nrow(df_bapc))
   if (length(mort_downweight_years) > 0) {
     idx_dw <- df_bapc$period %in% mort_downweight_years
     w_obs_bapc[idx_dw] <- mort_downweight_weight
   }
   w_fit_bapc <- as.numeric(w_obs_bapc) * dplyr::coalesce(df_bapc$edge_weight, 1)
-  
+
   .check_no_mode_in_f(form_bapc)
   fit_bapc <- inla_tag("MORT-BAPC", formula = form_bapc, family = "poisson",
                        data = df_bapc,
@@ -635,7 +603,7 @@ run_pipeline_sex <- function(
                        control.compute   = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE),
                        control.inla      = list(diagonal = 1e-5)
   )
-  
+
   if (sex_sel == "F") {
     yrs_dw <- sort(unique(df_bapc$period[w_obs_bapc != 1]))
     if (length(yrs_dw)) {
@@ -644,10 +612,7 @@ run_pipeline_sex <- function(
       .bapc_verbose("Female downweight applied in BAPC: none")
     }
   }
-  
-  # ===== Incidencia para el enlace a mortalidad =====
-  # El canal principal ahora transforma incidencia en muertes esperadas
-  # mediante un kernel externo distribuido por años post-diagnóstico.
+
   mort_Icond <- attach_external_mortality_offset(
     mort_all = df_all,
     inc_rates_all = inc_fit$rates_all,
@@ -656,7 +621,6 @@ run_pipeline_sex <- function(
     sex_sel = sex_sel
   )
 
-  # Contrafactual I sin P
   inc_noP_rates_all <- inc_rates_noP %>%
     dplyr::select(sex, age, period, rate_hat)
 
@@ -675,13 +639,12 @@ run_pipeline_sex <- function(
   params$mort_kernel_max_lag <- if (nrow(kernel_tbl)) max(kernel_tbl$lag, na.rm = TRUE) else NA_integer_
   params$mort_kernel_total_mass <- if (nrow(kernel_tbl)) sum(kernel_tbl$weight, na.rm = TRUE) else NA_real_
 
-  # ===== Formulación común del modelo anclado =====
   hyper_coh_anchor <- pc_hyper(MORT_COH_PC_U, MORT_COH_PC_A)
-  
+
   trend_mean <- if (sex_sel == "F") MORT_TREND_PRIOR_MEAN_F else MORT_TREND_PRIOR_MEAN_M
   trend_sd   <- if (sex_sel == "F") MORT_TREND_PRIOR_SD_F   else MORT_TREND_PRIOR_SD_M
 
-  form_anchor_core <- y ~ 1 + mort_anchor_trend_t + 
+  form_anchor_core <- y ~ 1 + mort_anchor_trend_t +
     f(age_id,    model = MORT_AGE_MODEL, constr = TRUE, scale.model = TRUE, hyper = hyper_age) +
     f(period_id, model = MORT_PER_MODEL, constr = TRUE, extraconstr = Xconstr_per_M, scale.model = TRUE, hyper = hyper_per) +
     offset(log_mort_ext + mort_anchor_tech_offset)
@@ -690,7 +653,7 @@ run_pipeline_sex <- function(
     mean = list(mort_anchor_trend_t = trend_mean),
     prec = list(mort_anchor_trend_t = 1 / (trend_sd^2))
   )
-  
+
   if (use_weighted_cohort) {
     form_anchor <- update(form_anchor_core, . ~ . +
                             f(cohort_id_anchor, model = "generic0", Cmatrix = Qw_m, constr = TRUE, hyper = hyper_coh_anchor))
@@ -698,52 +661,24 @@ run_pipeline_sex <- function(
     form_anchor <- update(form_anchor_core, . ~ . +
                             f(cohort_id_anchor, model = MORT_COH_MODEL, constr = TRUE, scale.model = TRUE, hyper = hyper_coh_anchor))
   }
-  
+
   if (any(is.finite(mort_all$shock_id))) {
     form_anchor <- update(form_anchor, . ~ . + f(shock_id, model = "iid",
                                                  hyper = pc_hyper(MORT_SHOCK_PC_U, MORT_SHOCK_PC_A)))
   }
-  
-  
-  # ===== Pseudo-observaciones de continuidad (último hist → primer futuro) =====
-#  if (bridge_inc_years > 0) { 
-#    w_pseudo <- anchor_pseudo_w
-#    
-#    pseudo_rows_cond <- mort_Icond %>%
-#      dplyr::filter(period == last_hist_year) %>%
-#      dplyr::mutate(period = last_hist_year + 1, y = y)
-#    mort_Icond_w_pseudo <- mort_Icond %>%
-#      dplyr::filter(period != last_hist_year + 1) %>%
-#      dplyr::bind_rows(pseudo_rows_cond)
-#    pesos_cond <- c(rep(1, nrow(mort_Icond_w_pseudo) - nrow(pseudo_rows_cond)),
-#                    rep(w_pseudo, nrow(pseudo_rows_cond)))
-#    
-#    pseudo_rows_noP <- mort_InoP %>%
-#      dplyr::filter(period == last_hist_year) %>%
-#      dplyr::mutate(period = last_hist_year + 1, y = y)
-#    mort_InoP_w_pseudo <- mort_InoP %>%
-#      dplyr::filter(period != last_hist_year + 1) %>%
-#      dplyr::bind_rows(pseudo_rows_noP)
-#    pesos_noP <- c(rep(1, nrow(mort_InoP_w_pseudo) - nrow(pseudo_rows_noP)),
-#                   rep(w_pseudo, nrow(pseudo_rows_noP)))
-#  }
-  
-  # ========= Elegir data robusta =========
+
   data_cond <- mort_Icond
   data_noP  <- mort_InoP
-  
+
   scale_cond <- if (exists("pesos_cond", inherits = FALSE)) pesos_cond else rep(1, nrow(data_cond))
   scale_noP  <- if (exists("pesos_noP",  inherits = FALSE)) pesos_noP  else rep(1, nrow(data_noP))
-  
-  # ========= Sanity: futuras como NA; offsets finitos =========
-  # (1) Las filas futuras deben tener y = NA (jamás 0)
+
   is_future_cond <- is.na(data_cond$y)
   is_future_noP  <- is.na(data_noP$y)
-  # Por las dudas, si en algún paso quedaron en 0, forzamos NA:
+
   data_cond$y[is_future_cond] <- NA_real_
   data_noP$y[is_future_noP]   <- NA_real_
-  
-  # (2) logE debe ser finito (si E==0 o faltante, lo arreglamos)
+
   fix_logE <- function(df) {
     if (!("logE" %in% names(df)) && "E" %in% names(df)) df$logE <- log(df$E)
     if ("logE" %in% names(df) && any(!is.finite(df$logE))) {
@@ -754,10 +689,9 @@ run_pipeline_sex <- function(
   }
   data_cond <- fix_logE(data_cond)
   data_noP  <- fix_logE(data_noP)
-  
-  # (3) el offset externo debe ser finito
+
   fix_log_ext <- function(df) {
-    if (!("log_mort_ext" %in% names(df))) stop("Falta 'log_mort_ext' en dataset de anclado")
+    if (!("log_mort_ext" %in% names(df))) stop("Missing 'log_mort_ext' in mortality-offset data")
     ok_hist <- is.finite(df$log_mort_ext) & !is.na(df$y)
     if (any(!is.finite(df$log_mort_ext))) {
       repl <- if (any(ok_hist)) mean(df$log_mort_ext[ok_hist]) else log(1e-12)
@@ -767,38 +701,36 @@ run_pipeline_sex <- function(
   }
   data_cond <- fix_log_ext(data_cond)
   data_noP  <- fix_log_ext(data_noP)
-  
+
   data_cond <- attach_edge_weights_hist(data_cond, stage = "mort_anchor")
   data_noP  <- attach_edge_weights_hist(data_noP,  stage = "mort_anchor")
-  
-  # --------- Downweight por años (solo F) ----------
+
   w_obs_cond <- rep(1, nrow(data_cond))
   w_obs_noP  <- rep(1, nrow(data_noP))
-  
+
   if (length(mort_downweight_years) > 0) {
     w_obs_cond[data_cond$period %in% mort_downweight_years] <- mort_downweight_weight
     w_obs_noP [data_noP$period  %in% mort_downweight_years] <- mort_downweight_weight
     scale_cond <- as.numeric(scale_cond) * w_obs_cond
     scale_noP  <- as.numeric(scale_noP)  * w_obs_noP
   }
-  
+
   w_fit_cond <- as.numeric(scale_cond) * dplyr::coalesce(data_cond$edge_weight, 1)
   w_fit_noP  <- as.numeric(scale_noP)  * dplyr::coalesce(data_noP$edge_weight, 1)
-  
-  # --------- FITS anclados ----------
+
   .chk("pre MORT-ANCHOR-cond")
   .check_no_mode_in_f(form_anchor)
-  
+
   fit_anchor_cond <- inla_tag("MORT-ANCHOR-cond", formula = form_anchor, family = "poisson",
                               data = data_cond,
                               weights = w_fit_cond,
-                              # OJO: sin 'E = ...' aquí, el offset va en la fórmula
+
                               control.fixed     = ctrl_fixed_anchor,
                               control.predictor = list(compute = TRUE),
                               control.compute   = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE),
                               control.inla      = list(diagonal = 1e-5)
   )
-  
+
   .chk("pre MORT-ANCHOR-noP")
   .check_no_mode_in_f(form_anchor)
   fit_anchor_noP <- inla_tag("MORT-ANCHOR-noP", formula = form_anchor, family = "poisson",
@@ -809,33 +741,24 @@ run_pipeline_sex <- function(
                               control.compute   = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE),
                               control.inla      = list(diagonal = 1e-5)
   )
-  
-  # ---- Guardar beta del enlace Incidencia -> Mortalidad ----
+
   beta_cond <- extract_beta_I(fit_anchor_cond, MORT_I_LINK_MODE)
   beta_noP  <- if (exists("fit_anchor_noP")) extract_beta_I(fit_anchor_noP, MORT_I_LINK_MODE) else c(NA,NA,NA)
-  
-  # En params (para que viaje con el resultado)
+
   params$beta_I_mean      <- beta_cond[1]
   params$beta_I_lwr       <- beta_cond[2]
   params$beta_I_upr       <- beta_cond[3]
   params$beta_I_noP_mean  <- beta_noP[1]
   params$beta_I_noP_lwr   <- beta_noP[2]
   params$beta_I_noP_upr   <- beta_noP[3]
-  
-  # (Opcional) exponer al GlobalEnv para mirar rápido tras cada corrida
+
   if (isTRUE(EXPOSE_SELECTED_LAGS_TO_ENV)) {
     sx <- ifelse(sex_sel == "F", "F", "M")
     assign(paste0("BETA_I_SELECTED_", sx), params$beta_I_mean, envir = .GlobalEnv)
   }
-  
-  # ---------- 8) Predicciones anuales
-  # Importante: en los modelos anclados de mortalidad el offset externo
-  # (log_mort_ext + mort_anchor_tech_offset) debe reincorporarse explícitamente
-  # al pasar del predictor lineal a medias en escala de conteos. En esta
-  # arquitectura, usar exp(summary.linear.predictor) sin sumar el offset aplana
-  # las diferencias entre escenarios aunque log_mort_ext sí cambie.
+
   .safe_off <- function(x) dplyr::coalesce(as.numeric(x), 0)
-  
+
   .fixed_mean_multi_local <- function(fit, names_try, default = 0) {
     sf <- fit$summary.fixed
     if (is.null(sf) || is.null(rownames(sf))) return(default)
@@ -843,7 +766,7 @@ run_pipeline_sex <- function(
     if (!length(hit)) return(default)
     as.numeric(sf[hit[1], "mean"])
   }
-  
+
   .random_mean_map_local <- function(fit, name, id_vec) {
     sr <- fit$summary.random
     if (is.null(sr) || !name %in% names(sr)) return(rep(0, length(id_vec)))
@@ -854,12 +777,12 @@ run_pipeline_sex <- function(
     out[ok] <- as.numeric(tbl$mean[idx[ok]])
     out
   }
-  
+
   .rebuild_anchor_future <- function(fit, data_df) {
     intercept <- .fixed_mean_multi_local(fit, c("(Intercept)"), 0)
     beta_t  <- .fixed_mean_multi_local(fit, c("mort_anchor_trend_t", "mort_trend_t"), 0)
     beta_t2 <- .fixed_mean_multi_local(fit, c("mort_anchor_trend_t2", "mort_trend_t2"), 0)
-    
+
     age_eff <- .random_mean_map_local(fit, "age_id", data_df$age_id)
     per_eff <- .random_mean_map_local(fit, "period_id", data_df$period_id)
     coh_eff <- .random_mean_map_local(fit, "cohort_id_anchor", data_df$cohort_id_anchor)
@@ -868,7 +791,7 @@ run_pipeline_sex <- function(
     } else {
       rep(0, nrow(data_df))
     }
-    
+
     mort_trend_t <- if ("mort_anchor_trend_t" %in% names(data_df)) {
       as.numeric(data_df$mort_anchor_trend_t)
     } else if ("mort_trend_t" %in% names(data_df)) {
@@ -876,7 +799,7 @@ run_pipeline_sex <- function(
     } else {
       rep(0, nrow(data_df))
     }
-    
+
     mort_trend_t2 <- if ("mort_anchor_trend_t2" %in% names(data_df)) {
       as.numeric(data_df$mort_anchor_trend_t2)
     } else if ("mort_trend_t2" %in% names(data_df)) {
@@ -884,22 +807,22 @@ run_pipeline_sex <- function(
     } else {
       rep(0, nrow(data_df))
     }
-    
+
     other_term <- intercept +
       beta_t * mort_trend_t +
       beta_t2 * mort_trend_t2 +
       age_eff + per_eff + coh_eff + shock_eff
-    
+
     input_term <- as.numeric(data_df$log_mort_ext) +
       .safe_off(data_df$mort_anchor_tech_offset)
-    
+
     list(
       other_term = other_term,
       input_term = input_term,
       mu_hat = pmax(exp(other_term + input_term), 1e-12)
     )
   }
-  
+
   lp_b <- fit_bapc$summary.linear.predictor
   pred_bapc <- df_all %>% dplyr::transmute(
     sex = sex_sel, period, hist_flag = !is.na(y),
@@ -916,7 +839,7 @@ run_pipeline_sex <- function(
     target_levels = df_all$cohort_true,
     ref_levels = df_all$cohort_clamped
   )
-  
+
   lp_ac <- fit_anchor_cond$summary.linear.predictor
   fv_ac <- tryCatch(fit_anchor_cond$summary.fitted.values, error = function(e) NULL)
   use_fv_ac <- !is.null(fv_ac) && is.data.frame(fv_ac) && nrow(fv_ac) == nrow(data_cond)
@@ -924,7 +847,7 @@ run_pipeline_sex <- function(
   fv_lwr_ac  <- if (use_fv_ac) as.numeric(fv_ac$`0.025quant`) else rep(NA_real_, nrow(data_cond))
   fv_upr_ac  <- if (use_fv_ac) as.numeric(fv_ac$`0.975quant`) else rep(NA_real_, nrow(data_cond))
   rebuild_ac <- .rebuild_anchor_future(fit_anchor_cond, data_cond)
-  
+
   pred_anchor_cond <- data_cond %>% dplyr::transmute(
     sex = sex_sel, period, hist_flag = !is.na(y),
     cohort_true = cohort_true,
@@ -935,7 +858,7 @@ run_pipeline_sex <- function(
     eta_lp_hat = as.numeric(lp_ac$mean),
     eta_lp_lwr = as.numeric(lp_ac$`0.025quant`),
     eta_lp_upr = as.numeric(lp_ac$`0.975quant`),
-    mu_hat_legacy = exp(eta_lp_hat),
+    mu_hat_lp = exp(eta_lp_hat),
     mu_hat = dplyr::if_else(
       hist_flag & !is.null(fv_ac) & is.data.frame(fv_ac) & nrow(fv_ac) == n(),
       as.numeric(fv_ac$mean),
@@ -955,7 +878,7 @@ run_pipeline_sex <- function(
     eta_resid_lwr = log(pmax(mu_lwr, 1e-12)) - offset_total,
     eta_resid_upr = log(pmax(mu_upr, 1e-12)) - offset_total,
     mort_ext_deaths = dplyr::coalesce(as.numeric(mort_ext_deaths), 0)  )
-  
+
   pred_anchor_cond <- apply_mort_cohort_fc_posthoc(
     pred_df = pred_anchor_cond,
     summary_df = tryCatch(fit_anchor_cond$summary.random$cohort_id_anchor, error = function(e) NULL),
@@ -963,7 +886,7 @@ run_pipeline_sex <- function(
     target_levels = data_cond$cohort_true,
     ref_levels = data_cond$cohort_ref_anchor
   )
-  
+
   lp_an <- fit_anchor_noP$summary.linear.predictor
   fv_an <- tryCatch(fit_anchor_noP$summary.fitted.values, error = function(e) NULL)
   use_fv_an <- !is.null(fv_an) && is.data.frame(fv_an) && nrow(fv_an) == nrow(data_noP)
@@ -971,7 +894,7 @@ run_pipeline_sex <- function(
   fv_lwr_an  <- if (use_fv_an) as.numeric(fv_an$`0.025quant`) else rep(NA_real_, nrow(data_noP))
   fv_upr_an  <- if (use_fv_an) as.numeric(fv_an$`0.975quant`) else rep(NA_real_, nrow(data_noP))
   rebuild_an <- .rebuild_anchor_future(fit_anchor_noP, data_noP)
-  
+
   pred_anchor_noP <- data_noP %>% dplyr::transmute(
     period, hist_flag = !is.na(y),
     cohort_true = cohort_true,
@@ -983,7 +906,7 @@ run_pipeline_sex <- function(
     eta_lp_lwr = as.numeric(lp_an$`0.025quant`),
     eta_lp_upr = as.numeric(lp_an$`0.975quant`),
     sex = sex_sel,
-    mu_hat_legacy = exp(eta_lp_hat),
+    mu_hat_lp = exp(eta_lp_hat),
     mu_hat = dplyr::if_else(
       hist_flag & !is.null(fv_an) & is.data.frame(fv_an) & nrow(fv_an) == n(),
       as.numeric(fv_an$mean),
@@ -1011,34 +934,33 @@ run_pipeline_sex <- function(
     target_levels = data_noP$cohort_true,
     ref_levels = data_noP$cohort_ref_anchor
   )
-  
+
   annual_external_cond <- summarise_annual_external(pred_anchor_cond)
-  
+
   annual_external_noP <- summarise_annual_external(pred_anchor_noP)
-  
+
   annual_anchor_components_cond <- summarise_annual_anchor_components(pred_anchor_cond)
-  
+
   annual_anchor_components_noP <- summarise_annual_anchor_components(pred_anchor_noP)
-  
+
   annual_bapc <- summarise_annual_prediction(pred_bapc)
-  
+
   annual_anchor <- summarise_annual_prediction(pred_anchor_cond)
-  
+
   annual_anchor_noP <- summarise_annual_prediction(pred_anchor_noP)
-  
+
   annual_bapc_raw       <- annual_bapc
   annual_anchor_raw     <- annual_anchor
   annual_anchor_noP_raw <- annual_anchor_noP
-  
+
   obs_annual <- mortH %>% dplyr::group_by(period) %>%
     dplyr::summarise(obs = sum(deaths, na.rm=TRUE), .groups="drop") %>%
     dplyr::mutate(sex = sex_sel, .before = 1)
-  
+
   obs_2022 <- obs_annual$obs[obs_annual$period == last_hist_year]
   hat_b_2022 <- annual_bapc$deaths_hat[annual_bapc$period == last_hist_year]
   k_b <- ifelse(is.finite(obs_2022) & obs_2022 > 0 & is.finite(hat_b_2022) & hat_b_2022 > 0, obs_2022 / hat_b_2022, 1)
 
-  # Empalme anual: recurso técnico, no epidemiológico. Debe poder apagarse.
   if (isTRUE(MORT_ANNUAL_BRIDGE)) {
     annual_bapc <- annual_bapc %>%
       dplyr::mutate(
@@ -1070,7 +992,6 @@ run_pipeline_sex <- function(
     k_noP <- 1
   }
 
-  # ==== DIAGNÓSTICO PREV→INC (por sexo/causa) ====
   diag_prev <- tryCatch({
     .scalar_num <- function(x) {
       x <- suppressWarnings(as.numeric(x))
@@ -1172,17 +1093,15 @@ run_pipeline_sex <- function(
     )
   })
 
-  # ==========================================================
-  # ΔLCPO (alt - benchmark) con SE + backtest temporal (mortalidad)
-  # ==========================================================
   d_inc_ip  <- delta_lcpo_se(inc_fit$fit_inc,      inc_fit_bapc$fit_inc)
   d_m_ip    <- delta_lcpo_se(fit_anchor_cond,      fit_bapc)
   d_m_i     <- delta_lcpo_se(fit_anchor_noP,       fit_bapc)
-  
+
   bt_m_bench <- bt_m_ip <- bt_m_i <- NULL
   if (isTRUE(BT_ENABLE) && isTRUE(BT_HOLDOUT_YEARS > 0)) {
+
     train_end_m <- period_max_m - as.integer(BT_HOLDOUT_YEARS)
-    
+
     bt_m_bench <- backtest_inla_poisson(
       formula = form_bapc, data = df_bapc,
       train_end = train_end_m,
@@ -1190,7 +1109,7 @@ run_pipeline_sex <- function(
             control.fixed  = ctrl_fixed_bapc,
       control.inla   = list(diagonal = 1e-5)
     )
-    
+
     bt_m_ip <- backtest_inla_poisson(
       formula = form_anchor, data = data_cond,
       train_end = train_end_m,
@@ -1198,7 +1117,7 @@ run_pipeline_sex <- function(
             control.fixed  = ctrl_fixed_anchor,
       control.inla   = list(diagonal = 1e-5)
     )
-    
+
     bt_m_i <- backtest_inla_poisson(
       formula = form_anchor, data = data_noP,
       train_end = train_end_m,
@@ -1207,8 +1126,7 @@ run_pipeline_sex <- function(
       control.inla   = list(diagonal = 1e-5)
     )
   }
-  
-  # ===== 8.5) Scores de ajuste (para tabla LaTeX) + extras =====
+
   fit_scores_base <- dplyr::bind_rows(
     score_row("Prevalence BAPC", fit_prev),
     score_row("Incidence benchmark (APC)", inc_fit_bapc$fit_inc),
@@ -1219,7 +1137,7 @@ run_pipeline_sex <- function(
   ) %>%
     dplyr::mutate(sex = sex_sel) %>%
     dplyr::select(sex, model, WAIC, DIC, LCPO)
-  
+
   extras <- dplyr::bind_rows(
     data.frame(model = "Incidence benchmark (APC)",
                dLCPO = NA_real_, se_dLCPO = NA_real_,
@@ -1247,39 +1165,35 @@ run_pipeline_sex <- function(
                BT_RMSE = bt_m_i$BT_RMSE %||% NA_real_,
                stringsAsFactors = FALSE)
   )
-  
+
   fit_scores <- fit_scores_base %>%
     dplyr::left_join(extras, by = "model") %>%
     dplyr::select(sex, model, WAIC, DIC, LCPO, dLCPO, se_dLCPO, BT_LPD, BT_RMSE)
-  
-  
-  
-  
+
   proj_horizon_info <- tryCatch(
     projection_horizon_from_border_diag(inc_fit$border_diag_future, exposure_col = "E"),
     error = function(e) list(year_diag = tibble::tibble(), frontier = tibble::tibble())
   )
 
-  ## ===== 9) Salida =====
   out <- list(
     sex = sex_sel,
-    params = params, 
+    params = params,
     annual_bapc   = annual_bapc,
     annual_bapc_raw = annual_bapc_raw,
     annual_external_cond = annual_external_cond,
     annual_external_noP = annual_external_noP,
     annual_anchor_components_cond = annual_anchor_components_cond,
     annual_anchor_components_noP = annual_anchor_components_noP,
-    annual_anchor = annual_anchor,           # I|P (principal)
+    annual_anchor = annual_anchor,
     annual_anchor_raw = annual_anchor_raw,
-    annual_anchor_noP = annual_anchor_noP,   # I sin P (contrafactual)
+    annual_anchor_noP = annual_anchor_noP,
     annual_anchor_noP_raw = annual_anchor_noP_raw,
     mort_anchor_pred_detail = pred_anchor_cond,
     mort_anchor_noP_pred_detail = pred_anchor_noP,
     mort_anchor_data_cond = data_cond,
     mort_anchor_data_noP = data_noP,
     obs_annual    = obs_annual,
-    
+
     inc_fit = list(
       fit           = inc_fit$fit_inc,
       rates_all     = inc_fit$rates_all,
@@ -1307,18 +1221,18 @@ run_pipeline_sex <- function(
     inc_annual_cond = inc_annual_cond,
     inc_annual_noP = inc_annual_noP,
     inc_obs_annual  = inc_obs_annual,
-    
+
     fit_prev   = fit_prev,
     fit_bapc   = fit_bapc,
     fit_anchor = fit_anchor_cond,
     fit_anchor_noP = fit_anchor_noP,
     fit_scores = fit_scores,
-    
+
     lev_prev = list(age = sort(unique(prev_inla$age)),
                     period = sort(unique(prev_inla$period)),
                     cohort = sort(unique(prev_inla$cohort))),
     lev_mort = list(age = lev_age, period = lev_per, cohort = lev_coh),
-    
+
     diag = list(
       last_hist_year = last_hist_year,
       L_I = as.integer(L_I_eff), Da_I = Da_I,
@@ -1349,9 +1263,7 @@ run_pipeline_sex <- function(
       method_policy_table = method_policy_tbl
     )
   )
-  # out <- sanitize_pipeline_output(out)
+
   return(out)
 }
 
-
-# =============================================================

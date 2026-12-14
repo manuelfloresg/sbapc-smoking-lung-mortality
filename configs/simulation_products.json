@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "simulation_products",
+  "seed": 20361211,
+  "history_start": 1998,
+  "history_end": 2022,
+  "projection_ceiling": 2070,
+  "data": {
+    "spec_metrics": "data/simulation_results/spec_linear_metrics.rds",
+    "misspec_metrics": "data/simulation_results/misspec_tanh_metrics.rds",
+    "oracle_metrics": "data/simulation_results/oracle_metrics.rds",
+    "transmission_example": "data/simulation_results/transmission_map_seed4_M.csv",
+    "illustrative_seed9": "data/simulation_results/illustrative_seed9.csv",
+    "chain_summary": "data/simulation_results/chain_recovery.csv"
+  },
+  "description": "Regenerate simulation figures and tables from supplied seed-level results; no model fitting or new replicates.",
+  "model_settings": {}
+}

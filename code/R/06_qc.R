@@ -1,10 +1,7 @@
-# =============================================================
-# QC helpers (function-only; no side effects on source)
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
 to_num <- function(x) suppressWarnings(as.numeric(x))
 
-# --- Parameter QC flags ---
 qc_params_flags <- function(params_tbl, LI_top = L_I_MAX_YEARS) {
   params_tbl %>%
     dplyr::mutate(
@@ -14,7 +11,6 @@ qc_params_flags <- function(params_tbl, LI_top = L_I_MAX_YEARS) {
     )
 }
 
-# --- Projection QC on main series ---
 qc_proj_flags <- function(proj_tbl, growth_ratio_thr = 2, end_width_rel_thr = 1.0) {
   if (is.null(proj_tbl) || !nrow(proj_tbl)) return(tibble::tibble())
 
@@ -84,7 +80,6 @@ qc_proj_flags <- function(proj_tbl, growth_ratio_thr = 2, end_width_rel_thr = 1.
     )
 }
 
-# --- Consolidar flags por causa/sexo (resumen amigable) ---
 make_qc_summary <- function(params_tbl, proj_tbl) {
   if (is.null(params_tbl) || nrow(params_tbl) == 0) return(tibble::tibble())
 

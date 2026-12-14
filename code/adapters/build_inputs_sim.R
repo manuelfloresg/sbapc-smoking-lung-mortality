@@ -1,8 +1,4 @@
-# =============================================================
-# Simulation input adapter
-# =============================================================
-# This module generates simulated data and standardizes it to
-# the same contract expected by the core pipeline.
+# Replication implementation. Effective settings are supplied by configs/.
 
 .make_rw1 <- function(n, sd) {
   x <- cumsum(stats::rnorm(n, 0, sd))
@@ -105,11 +101,11 @@ simulate_PIM_data <- function(cause_id = "lung",
                               inc_sex_shift  = c(M = 0.10, F = -0.10),
                               mort_sex_shift = c(M = 0.05, F = -0.05),
                                ...) {
-  # Preserve RNG state to avoid side effects
+
   old_rng <- RNGkind()
   on.exit(do.call(RNGkind, as.list(old_rng)))
   RNGkind("Mersenne-Twister", "Inversion", "Rejection")
-  
+
   set.seed(seed)
   set_stage_seed <- function(offset) {
     set.seed(as.integer(seed)[1] + as.integer(offset)[1])
@@ -128,11 +124,10 @@ simulate_PIM_data <- function(cause_id = "lung",
     }
   }
   if (isTRUE(BAPC_VERBOSE)) {
-    message(sprintf("simulate_PIM_data: rr_I=%.2f, theta_I=%.2f", 
+    message(sprintf("simulate_PIM_data: rr_I=%.2f, theta_I=%.2f",
                     if(is.numeric(rr_I)) mean(rr_I) else -1, theta_I))
   }
 
-  # Extract true RR from project configuration for the specified cause
   rr_scalar_default <- get_inc_rr_by_cause(cause_id)
   rr_by_sex <- stats::setNames(rep(rr_scalar_default, length(sexes)), sexes)
   for (sx in sexes) {
@@ -165,7 +160,6 @@ simulate_PIM_data <- function(cause_id = "lung",
   lev_per <- sort(unique(grid$period))
   lev_coh <- sort(unique(grid$cohort))
 
-  # --------- PREVALENCE (Binomial DGP with APC structure) ----------
   lev_age_p <- sort(unique(prev_stock_grid$age))
   lev_per_p <- sort(unique(prev_stock_grid$period))
   lev_coh_p <- sort(unique(prev_stock_grid$cohort))
@@ -181,7 +175,7 @@ simulate_PIM_data <- function(cause_id = "lung",
   sex_shift_prev[is.na(sex_shift_prev)] <- 0
 
   stock_age_clamped <- pmin(pmax(prev_stock_grid$age, age_min_p), age_max_p)
-  
+
   etaP_stock <- -2.0 + sex_shift_prev +
     aP[as.character(stock_age_clamped)] +
     pP[as.character(prev_stock_grid$period)] +
@@ -237,7 +231,7 @@ simulate_PIM_data <- function(cause_id = "lung",
   build_z_from_prev_stock <- function(prev_df) {
     rr_vec <- suppressWarnings(as.numeric(rr_by_sex[as.character(grid$sex)]))
     rr_vec[!is.finite(rr_vec) | rr_vec <= 1] <- rr_scalar_default
-    
+
     z_stock <- prev_df %>%
       dplyr::arrange(sex, cohort, age) %>%
       dplyr::group_by(sex, cohort) %>%
@@ -246,7 +240,7 @@ simulate_PIM_data <- function(cause_id = "lung",
         L_q <- get_prev_inc_quit_horizon(cause_id = cause_id, sex = sx)
         w_vec <- .prev_rr_schedule_vec(cause_id = cause_id, sex = sx, L_q = L_q)
         rr_use <- as.numeric(rr_by_sex[sx])
-        
+
         df$q_eff <- .calculate_stock_former_q_eff(as.numeric(df$p_curr), w_vec, L_q)
         df$z_prev <- log1p(df$q_eff * (rr_use - 1))
         df
@@ -259,7 +253,6 @@ simulate_PIM_data <- function(cause_id = "lung",
                         by = c("sex", "age", "period", "cohort"))
   }
 
-  # --------- True z_prev (baseline and scenario) ----------
   z_base <- if (identical(beta_mode, "fixed_rr_offset")) {
     build_z_from_prev_stock(apply_prev_scenario(prev_stock, "freeze"))
   } else {
@@ -285,26 +278,19 @@ simulate_PIM_data <- function(cause_id = "lung",
     z_scen <- z_base %>% dplyr::mutate(z_prev = z_prev + dz) %>% dplyr::arrange(grid_id)
   }
 
-  # Preserve the exact z regressors used in the DGP incidence equation
   zI_base_true_used <- z_base %>% dplyr::transmute(sex, age, period, cohort, grid_id, z_prev_used = z_prev)
   zI_scen_true_used <- z_scen %>% dplyr::transmute(sex, age, period, cohort, grid_id, z_prev_used = z_prev)
 
-  # --------- INCIDENCE (Poisson DGP with APC + g(z)) ----------
   set_stage_seed(200000L)
   aI <- .make_rw1(length(lev_age), 0.02); names(aI) <- lev_age
-  # Stabilize projection period so that scenarios are visible
+
   pI_raw <- .make_rw1(length(lev_per), 0.015)
-  # Do not flatten: let the RW1 trend continue into the future
-  # so that Truth and Estimator share the same dynamic structure.
+
   pI <- pI_raw; names(pI) <- lev_per
   cI <- .make_rw1(length(lev_coh), 0.03); names(cI) <- lev_coh
   sex_shift_inc <- inc_sex_shift[as.character(grid$sex)]
   sex_shift_inc[is.na(sex_shift_inc)] <- 0
 
-  # Synchronize intercept:
-  # If the estimator uses offset(z - mean_z), the estimated intercept is log_rate(mean_z).
-  # The DGP uses exp(-8.5 + sex_shift + z).
-  # For them to align, the DGP should generate cases consistent with a stable baseline.
   etaI_apc <- -8.5 + sex_shift_inc +
     aI[as.character(grid$age)] + pI[as.character(grid$period)] + cI[as.character(grid$cohort)]
 
@@ -312,27 +298,24 @@ simulate_PIM_data <- function(cause_id = "lung",
     dplyr::select(sex, age, period, cohort, grid_id) %>%
     dplyr::left_join(z_base, by = c("sex", "age", "period", "cohort", "grid_id")) %>%
     dplyr::arrange(grid_id)
-    
-  # IMPORTANT: Ensure z_prev in the DGP is exactly what the estimator will use
-  # but with non-linearity if dgp == "misspec_tanh"
+
   g_z <- function(z, dgp_type) {
     if (dgp_type == "misspec_tanh") {
-      # We apply a tanh-type saturation to break linearity
-      # Scale z by its historical standard deviation so that the effect is visible
-      return(2.0 * tanh(z / 1.5)) 
+
+      return(2.0 * tanh(z / 1.5))
     }
-    return(z) # spec_linear (default)
+    return(z)
   }
 
   etaI_z_base <- g_z(z_base_used$z_prev, dgp)
   etaI_base <- etaI_apc + etaI_z_base
   rateI_base <- exp(etaI_base)
-  
+
   z_scen_used <- grid %>%
     dplyr::select(sex, age, period, cohort, grid_id) %>%
     dplyr::left_join(z_scen, by = c("sex", "age", "period", "cohort", "grid_id")) %>%
     dplyr::arrange(grid_id)
-  
+
   etaI_scen <- etaI_apc + g_z(z_scen_used$z_prev, dgp)
   rateI_scen <- exp(etaI_scen)
 
@@ -348,8 +331,6 @@ simulate_PIM_data <- function(cause_id = "lung",
   pop_all <- grid %>%
     dplyr::transmute(sex, age, period, exposure = exposure)
 
-  # --------- MORTALITY (CONSISTENT DGP: INCIDENCE ⊗ KERNEL) ----------
-  # Extract reference kernel for metadata (using M as default)
   wL <- get_postdx_kernel(cause_id = cause_id, sex = sexes[1])$weight
 
   build_mort_from_inc <- function(sex_lab) {
@@ -543,52 +524,46 @@ build_inputs_sim <- function(sim,
     )
   )
 }
-# build_prev_index_for_inc: helper for simulations (uses gammaP_all, A_I, w_I) and returns z_prev
+
 build_prev_index_for_inc <- function(df_inc_grid, gammaP_all, A_I, w_I = 1, base_year = 2022) {
-  # Simplified re-implementation for simulation
+
   grid <- df_inc_grid %>%
     dplyr::mutate(cohort_prev = period - A_I - age) %>%
     dplyr::left_join(gammaP_all, by = c("cohort_prev" = "cohort")) %>%
     dplyr::mutate(z_prev = w_I * dplyr::coalesce(gammaP, 0))
-  
-  # Calculate s_histP (historical standard deviation for normalization if needed)
-  # Here we keep it simple: z_prev is directly the lagged cohort effect
+
   attr(grid, "s_histP") <- 1
   grid
 }
 
-# build_prev_rr_offset_for_inc: helper for simulations in fixed_rr_offset mode
 build_prev_rr_offset_for_inc <- function(df_inc_grid, gammaP_all, A_I, rr_inc, prev_base_prob, base_year = 2022) {
   req <- c("age", "period")
   miss <- setdiff(req, names(df_inc_grid))
   if (length(miss)) stop("build_prev_rr_offset_for_inc: missing columns: ", paste(miss, collapse = ", "))
-  
-  # 1) Base index (lagged cohort effect)
+
   idx <- build_prev_index_for_inc(df_inc_grid = df_inc_grid, gammaP_all = gammaP_all, A_I = A_I, w_I = 1, base_year = base_year)
-  
-  # 2) Anchor to base prevalence
-  # Simplification: we assume that gammaP is already centered or that prev_base_prob captures the mean level
+
   out <- idx %>%
     dplyr::mutate(sex_chr = as.character(sex))
-  
+
   if (length(prev_base_prob) == 1L) {
     out$base_p <- as.numeric(prev_base_prob)
   } else {
     out$base_p <- as.numeric(prev_base_prob[out$sex_chr])
   }
-  
+
   if (length(rr_inc) == 1L) {
     out$rr_val <- as.numeric(rr_inc)
   } else {
     out$rr_val <- as.numeric(rr_inc[out$sex_chr])
   }
-  
+
   out <- out %>%
     dplyr::mutate(
       q_eff = plogis(qlogis(pmin(pmax(base_p, 1e-6), 1-1e-6)) + z_prev),
       z_prev_offset = log1p(q_eff * (rr_val - 1))
     ) %>%
     dplyr::select(dplyr::all_of(names(df_inc_grid)), q_eff, z_prev = z_prev_offset)
-  
+
   out
 }

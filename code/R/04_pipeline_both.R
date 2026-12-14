@@ -1,5 +1,5 @@
-# 6) Wrapper for both sexes and total summation
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
+
 source("R/04b_rebuilder_helpers.R")
 
 run_pipeline_both <- function(
@@ -41,8 +41,7 @@ run_pipeline_both <- function(
   gammaP_method <- match.arg(gammaP_method)
   mort_trend_scenario <- match.arg(mort_trend_scenario)
   prev_inc_channel_mode <- "stock_former"
-  
-  # ---------- Sex-specific Estimation ----------
+
   resM <- run_pipeline_sex(
       sex_sel = "M",
       period_min_m = PERIOD_M_MIN, period_max_m = PERIOD_M_MAX,
@@ -74,7 +73,7 @@ run_pipeline_both <- function(
       rr_mort = rr_mort,
       sd_theta_IP = sd_theta_IP
     )
-  
+
   resF <- run_pipeline_sex(
       sex_sel = "F",
       period_min_m = PERIOD_M_MIN, period_max_m = PERIOD_M_MAX,
@@ -106,23 +105,22 @@ run_pipeline_both <- function(
       rr_mort = rr_mort,
       sd_theta_IP = sd_theta_IP
     )
-  
-  if (is.null(resM) && is.null(resF)) stop("run_pipeline_both: no se pudo estimar ni M ni F.")
-  # ---------- Helpers for safe joins ----------
+
+  if (is.null(resM) && is.null(resF)) stop("run_pipeline_both: estimation failed for both sexes.")
+
   add_missing_cols <- function(df, cols) {
     if (is.null(df)) return(NULL)
     for (nm in cols) if (!nm %in% names(df)) df[[nm]] <- NA_real_
     df
   }
-  
-  # ---------- annual_bapc (combined) ----------
+
   ab_m <- if (!is.null(resM) && !is.null(resM$annual_bapc) && nrow(resM$annual_bapc) > 0)
     dplyr::rename(resM$annual_bapc,
                   deaths_hat_M = deaths_hat, deaths_lwr_M = deaths_lwr, deaths_upr_M = deaths_upr) else NULL
   ab_f <- if (!is.null(resF) && !is.null(resF$annual_bapc) && nrow(resF$annual_bapc) > 0)
     dplyr::rename(resF$annual_bapc,
                   deaths_hat_F = deaths_hat, deaths_lwr_F = deaths_lwr, deaths_upr_F = deaths_upr) else NULL
-  
+
   if (is.null(ab_m) && is.null(ab_f)) {
     comb <- tibble::tibble(period = integer(), deaths_hat = double(), deaths_lwr = double(), deaths_upr = double())
   } else if (is.null(ab_m)) {
@@ -132,7 +130,7 @@ run_pipeline_both <- function(
   } else {
     comb <- dplyr::full_join(ab_m, ab_f, by = "period")
   }
-  
+
   comb <- comb %>%
     dplyr::mutate(
       deaths_hat = dplyr::coalesce(.data$deaths_hat_M, 0) + dplyr::coalesce(.data$deaths_hat_F, 0),
@@ -141,15 +139,14 @@ run_pipeline_both <- function(
     ) %>%
     dplyr::select(period, deaths_hat, deaths_lwr, deaths_upr) %>%
     dplyr::arrange(period)
-  
-  # ---------- annual_anchor (combined anchor) ----------
+
   aa_m <- if (!is.null(resM) && !is.null(resM$annual_anchor) && nrow(resM$annual_anchor) > 0)
     dplyr::rename(resM$annual_anchor,
                   deaths_hat_M = deaths_hat, deaths_lwr_M = deaths_lwr, deaths_upr_M = deaths_upr) else NULL
   aa_f <- if (!is.null(resF) && !is.null(resF$annual_anchor) && nrow(resF$annual_anchor) > 0)
     dplyr::rename(resF$annual_anchor,
                   deaths_hat_F = deaths_hat, deaths_lwr_F = deaths_lwr, deaths_upr_F = deaths_upr) else NULL
-  
+
   if (is.null(aa_m) && is.null(aa_f)) {
     comb_anchor <- tibble::tibble(period = integer(), deaths_hat = double(), deaths_lwr = double(), deaths_upr = double())
   } else if (is.null(aa_m)) {
@@ -159,7 +156,7 @@ run_pipeline_both <- function(
   } else {
     comb_anchor <- dplyr::full_join(aa_m, aa_f, by = "period")
   }
-  
+
   comb_anchor <- comb_anchor %>%
     dplyr::mutate(
       deaths_hat = dplyr::coalesce(.data$deaths_hat_M, 0) + dplyr::coalesce(.data$deaths_hat_F, 0),
@@ -168,15 +165,14 @@ run_pipeline_both <- function(
     ) %>%
     dplyr::select(period, deaths_hat, deaths_lwr, deaths_upr) %>%
     dplyr::arrange(period)
-  
-  # ---------- annual_anchor_noP (combined no-P counterfactual) ----------
+
   an_m <- if (!is.null(resM) && !is.null(resM$annual_anchor_noP) && nrow(resM$annual_anchor_noP) > 0)
     dplyr::rename(resM$annual_anchor_noP,
                   deaths_hat_M = deaths_hat, deaths_lwr_M = deaths_lwr, deaths_upr_M = deaths_upr) else NULL
   an_f <- if (!is.null(resF) && !is.null(resF$annual_anchor_noP) && nrow(resF$annual_anchor_noP) > 0)
     dplyr::rename(resF$annual_anchor_noP,
                   deaths_hat_F = deaths_hat, deaths_lwr_F = deaths_lwr, deaths_upr_F = deaths_upr) else NULL
-  
+
   if (is.null(an_m) && is.null(an_f)) {
     comb_noP <- tibble::tibble(period = integer(), deaths_hat = double(), deaths_lwr = double(), deaths_upr = double())
   } else if (is.null(an_m)) {
@@ -186,7 +182,7 @@ run_pipeline_both <- function(
   } else {
     comb_noP <- dplyr::full_join(an_m, an_f, by = "period")
   }
-  
+
   comb_noP <- comb_noP %>%
     dplyr::mutate(
       deaths_hat = dplyr::coalesce(.data$deaths_hat_M, 0) + dplyr::coalesce(.data$deaths_hat_F, 0),
@@ -196,10 +192,9 @@ run_pipeline_both <- function(
     dplyr::select(period, deaths_hat, deaths_lwr, deaths_upr) %>%
     dplyr::arrange(period)
 
-  # ---------- obs_annual (observed total) ----------
   obs_m <- if (!is.null(resM) && !is.null(resM$obs_annual) && nrow(resM$obs_annual) > 0) resM$obs_annual else NULL
   obs_f <- if (!is.null(resF) && !is.null(resF$obs_annual) && nrow(resF$obs_annual) > 0) resF$obs_annual else NULL
-  
+
   if (is.null(obs_m) && is.null(obs_f)) {
     obs_tot <- tibble::tibble(period = integer(), obs = double())
   } else if (is.null(obs_m)) {
@@ -211,7 +206,7 @@ run_pipeline_both <- function(
       dplyr::mutate(obs = dplyr::coalesce(.data$obs.x, 0) + dplyr::coalesce(.data$obs.y, 0)) %>%
       dplyr::select(period, obs) %>% dplyr::arrange(period)
   }
-  
+
   last_hist_year <- max(
     c(
       if (!is.null(resM) && !is.null(resM$diag$last_hist_year)) resM$diag$last_hist_year else -Inf,
@@ -225,7 +220,7 @@ run_pipeline_both <- function(
     tryCatch(resF$diag$projection_horizon_frontier, error = function(e) NULL)
   )
   horizon_common_year <- projection_common_max_year_from_res_both(list(resM = resM, resF = resF), policy = "endogenous_max", default = NA_integer_)
-  
+
   res_both <- list(
     params = list(
       anchor_pseudo_w = anchor_pseudo_w, sd_cohfix = sd_cohfix, sd_beta = sd_beta,
@@ -255,23 +250,16 @@ run_pipeline_both <- function(
       max_projection_year_endogenous = horizon_common_year
     )
   )
-  
-  # ---------- Scores combinados (M + F) ----------
+
   scores_M <- if (!inherits(resM, "try-error") && !is.null(resM$fit_scores)) resM$fit_scores else NULL
   scores_F <- if (!inherits(resF, "try-error") && !is.null(resF$fit_scores)) resF$fit_scores else NULL
   res_both$fit_scores <- dplyr::bind_rows(scores_M, scores_F)
-  
-  # === exportar diagnóstico de PREV para este único escenario ===
+
   cause_label_rb <- tryCatch(unique(mort_hist_tbl$cause)[1], error = function(e) "unknown_cause")
   try(emit_diag_prev(res_both, cause_label = cause_label_rb, also_print = emit_prev_diag_console, write_csv = emit_prev_diag_write), silent = TRUE)
-  
+
   return(res_both)
 }
-
-
-
-# =============================================================
-
 
 run_pipeline_both_from_inputs <- function(inputs,
                                           cfg_row,
@@ -303,8 +291,8 @@ run_pipeline_both_from_inputs <- function(inputs,
     inc_hist_tbl  = inputs$inc_hist_tbl,
     path_prev_dta = if (!is.null(inputs$prev_path)) inputs$prev_path else PATH_PREV_DTA,
     prev_micro_df = if (is.data.frame(inputs$prev_data)) inputs$prev_data else NULL,
-    gammaP_method = gammaP_method, 
-    trend_type = trend_type, 
+    gammaP_method = gammaP_method,
+    trend_type = trend_type,
     use_age_slope = FALSE,
     mort_trend_scenario = MORT_TREND_SCENARIO, delta_tech = DELTA_TECH,
     prev_inc_channel_mode = PREV_INC_CHANNEL_MODE,
@@ -314,11 +302,6 @@ run_pipeline_both_from_inputs <- function(inputs,
     ...
   )
 }
-
-# freeze-benchmark rebuild helper for mortality anchor
-# Extracted from the current simulation wrapper and formalized as a reusable helper.
-# The benchmark residual comes from the base/freeze branch, and the scenario-specific
-# mortality anchor is rebuilt by combining that residual with the scenario-specific offset.
 
 .rebuild_anchor_freeze_benchmark <- function(res_base, res_scen, overwrite_main = TRUE, ...) {
   `%||%` <- function(x, y) if (is.null(x)) y else x
@@ -390,19 +373,18 @@ run_pipeline_both_from_inputs <- function(inputs,
   }
   .rebuild_combined <- function(res_both) {
     if (is.null(res_both) || is.null(res_both$resM) || is.null(res_both$resF) || is.null(res_both$combined)) return(res_both)
-    
+
     add_missing_cols <- function(df, cols) {
       if (is.null(df)) return(NULL)
       for (nm in cols) if (!nm %in% names(df)) df[[nm]] <- NA_real_
       df
     }
 
-    # Helper for aggregating sex-specific tables
     .agg_sexes <- function(m_tbl, f_tbl) {
       if (is.null(m_tbl) && is.null(f_tbl)) return(NULL)
       m_rn <- if (!is.null(m_tbl)) dplyr::rename(m_tbl, deaths_hat_M = deaths_hat, deaths_lwr_M = deaths_lwr, deaths_upr_M = deaths_upr) else NULL
       f_rn <- if (!is.null(f_tbl)) dplyr::rename(f_tbl, deaths_hat_F = deaths_hat, deaths_lwr_F = deaths_lwr, deaths_upr_F = deaths_upr) else NULL
-      
+
       if (is.null(m_rn)) {
         res <- add_missing_cols(f_rn, c("deaths_hat_M","deaths_lwr_M","deaths_upr_M"))
       } else if (is.null(f_rn)) {
@@ -420,13 +402,11 @@ run_pipeline_both_from_inputs <- function(inputs,
         dplyr::arrange(period)
     }
 
-    # Update SBAPC (always changes)
     res_both$combined$annual_anchor <- .agg_sexes(res_both$resM$annual_anchor, res_both$resF$annual_anchor)
-    
-    # Update Benchmarks (should be identical if sex-specifics are identical)
+
     res_both$combined$annual_bapc <- .agg_sexes(res_both$resM$annual_bapc, res_both$resF$annual_bapc)
     res_both$combined$annual_anchor_noP <- .agg_sexes(res_both$resM$annual_anchor_noP, res_both$resF$annual_anchor_noP)
-    
+
     res_both
   }
   mm <- .rebuild_one_sex(res_base$resM, res_scen$resM)
@@ -438,18 +418,12 @@ run_pipeline_both_from_inputs <- function(inputs,
   list(res_base = res_base, res_scen = res_scen)
 }
 
-# freeze-benchmark rebuild helper for scenario branches in simulation
-# Reconstructs scenario-specific incidence from the freeze/base branch,
-# then rebuilds mortality from that scenario-specific incidence and the
-# freeze residual benchmark.
-
 .rebuild_incidence_freeze_benchmark <- function(res_base,
                                                 inputs,
                                                 cfg_row,
                                                 prev_cfg_scen,
                                                 overwrite_main = TRUE, ...) {
   `%||%` <- function(x, y) if (is.null(x)) y else x
-
 
   .norm_sex <- function(x) toupper(substr(as.character(x)[1], 1, 1))
 
@@ -493,7 +467,6 @@ run_pipeline_both_from_inputs <- function(inputs,
     stop("No encontré pop_all en inputs para reconstruir incidencia freeze-benchmark.")
   }
 
-  # Usamos asignación simple; R maneja el copy-on-write eficientemente sin desbordar el buffer de serialización
   res_scen <- res_base
 
   .rebuild_one_sex <- function(base_sex, scen_sex, sex_sel) {
@@ -528,10 +501,6 @@ run_pipeline_both_from_inputs <- function(inputs,
       return(list(base = base_sex, scen = scen_sex))
     }
 
-    # Rebuild the smoking-exposure channel with the same stock-former helper used by
-    # the main PREV->INC engine. Do not apply the legacy q_eff correction shortcut here.
-    # CRITICAL: We MUST pass the full grid (history + future) to the stock builder 
-    # to preserve the memory of former smokers across the 2022/2023 boundary.
     full_stock_grid <- base_full %>%
       dplyr::select(dplyr::any_of(c(
         "sex", "age", "period", "cohort",
@@ -570,36 +539,31 @@ run_pipeline_both_from_inputs <- function(inputs,
       "offset_prev_rr", "rr_inc", "quit_horizon_years"
     )
 
-    # Scoped Stock Surface
     scen_stock_to_join <- stock_surface[, intersect(names(stock_surface), c(join_keys_scen, stock_cols)), drop = FALSE]
-    
-    # Ensure join keys are same type (Character)
+
     fut$sex <- as.character(fut$sex)
     scen_stock_to_join$sex <- as.character(scen_stock_to_join$sex)
-    
-    # Universal Merge (Base R is safer here for complex joins)
+
     fut_merged <- merge(
-      fut, 
-      scen_stock_to_join, 
-      by = join_keys_scen, 
-      all.x = TRUE, 
+      fut,
+      scen_stock_to_join,
+      by = join_keys_scen,
+      all.x = TRUE,
       suffixes = c("", "_scen")
     )
-    
+
     fut <- tibble::as_tibble(fut_merged)
 
-    # Diagnostic check for join integrity
     n_miss <- sum(is.na(fut$offset_prev_rr_scen))
     if (n_miss > 0 && n_miss < nrow(fut)) {
        .bapc_verbose(sprintf("[REBUILD] Warning: %d/%d rows in %s scenario didn't match rebuilt stock. Coalescing.", n_miss, nrow(fut), scen))
     }
 
-    # Extract sensitivity coefficient (theta). 
     bz_hat <- get_incidence_sensitivity_coef(
-      beta_mode = base_sex$meta$beta_mode, 
+      beta_mode = base_sex$meta$beta_mode,
       beta_P_eff = base_sex$inc_fit$beta_P_eff
     )
-    
+
     fut <- fut %>%
       dplyr::mutate(
         off_epi_base = .safe_num(dplyr::coalesce(offset_prev_rr, 0)),
@@ -607,8 +571,7 @@ run_pipeline_both_from_inputs <- function(inputs,
         bz_hat = bz_hat,
         rate_scen = apply_incidence_scenario_shift(rate_hat, off_epi_scen, off_epi_base, bz_hat)
       )
-    
-    # --- DIAGNOSTIC PRINT ---
+
     if (isTRUE(BAPC_VERBOSE)) {
       avg_ratio <- mean(fut$rate_scen / fut$rate_hat, na.rm=TRUE)
       message(sprintf(">>> [REBUILD] Scenario: %s | Avg Inc Multiplier: %.4f", prev_cfg_scen$scenario, avg_ratio))
@@ -616,23 +579,20 @@ run_pipeline_both_from_inputs <- function(inputs,
 
     fut <- fut %>%
       dplyr::mutate(
-        # Preserve uncertainty relatives
+
         rel_lwr = pmax(rate_lwr / pmax(rate_hat, 1e-12), 1e-12),
         rel_upr = pmax(rate_upr / pmax(rate_hat, 1e-12), 1e-12),
         rate_lwr_scen = pmax(rate_scen * rel_lwr, 1e-12),
         rate_upr_scen = pmax(rate_scen * rel_upr, 1e-12),
-        
-        # Update Case Counts
+
         mu_scen = rate_scen * E,
         mu_lwr_scen = rate_lwr_scen * E,
         mu_upr_scen = rate_upr_scen * E
       )
 
-    # Metadata updates
     fut$offset_prev_rr <- fut$off_epi_scen
-    fut$z_prev <- fut$off_epi_scen # Synchronize z_prev for diagnostics
-    
-    # Update other stock columns from the joined surface
+    fut$z_prev <- fut$off_epi_scen
+
     stock_meta_cols <- setdiff(stock_cols, c("offset_prev_rr", "z_prev"))
     for (col in stock_meta_cols) {
       col_scen <- paste0(col, "_scen")
@@ -647,14 +607,13 @@ run_pipeline_both_from_inputs <- function(inputs,
     mu_scen <- fut$mu_scen
     mu_lwr_scen <- fut$mu_lwr_scen
     mu_upr_scen <- fut$mu_upr_scen
-    
+
     off_total_scen <- fut$off_epi_scen + (.safe_num(fut$coef_fc_offset_I) - fut$off_epi_base)
-    
+
     eta_offset_scen <- dplyr::coalesce(.safe_num(fut$inc_tech_offset), 0) + off_total_scen
     eta_apc_base <- .safe_num(fut$eta_apc_manual)
     eta_total_scen <- ifelse(is.finite(eta_apc_base), eta_apc_base + eta_offset_scen, log(pmax(rate_scen, 1e-12)))
 
-    # --- DIAGNOSTIC PRINT MORTALITY ---
     if (isTRUE(BAPC_VERBOSE)) {
       avg_mort_mult <- mean(exp(eta_total_scen) / exp(eta_apc_base + dplyr::coalesce(.safe_num(fut$inc_tech_offset),0) + .safe_num(fut$coef_fc_offset_I)), na.rm=TRUE)
       message(sprintf(">>> [REBUILD] Scenario: %s | Avg Mort Multiplier: %.4f", prev_cfg_scen$scenario, avg_mort_mult))
@@ -679,9 +638,8 @@ run_pipeline_both_from_inputs <- function(inputs,
       ) %>%
       dplyr::select(dplyr::any_of(join_keys_scen), dplyr::ends_with("_new"))
 
-    # Diagnostic columns to preserve/update
-    stock_diag_cols <- c("p_cur", "q_eff", "z_prev", "delta_p_cur", "quit_flow", 
-                         "p_never", "p_former_total", "noncurrent_rescale", 
+    stock_diag_cols <- c("p_cur", "q_eff", "z_prev", "delta_p_cur", "quit_flow",
+                         "p_never", "p_former_total", "noncurrent_rescale",
                          "offset_prev_rr", "rr_inc", "quit_horizon_years")
 
     join_keys <- intersect(c("sex", "age", "period", "cohort"), names(base_full))
@@ -690,16 +648,13 @@ run_pipeline_both_from_inputs <- function(inputs,
         fut_rebuilt,
         by = join_keys
       )
-    
-    # Apply new values where they exist (future)
+
     update_cols <- intersect(names(scen_full), paste0(stock_diag_cols, "_new"))
     for (uc in update_cols) {
       target <- gsub("_new$", "", uc)
       scen_full[[target]] <- dplyr::coalesce(.safe_num(scen_full[[uc]]), .safe_num(scen_full[[target]]))
     }
-    
-    # Update rates and case counts
-    # Update rates and case counts safely
+
     for (nm in c("rate_hat", "rate_lwr", "rate_upr", "mu_hat", "mu_lwr", "mu_upr")) {
       new_nm <- paste0(nm, "_new")
       if (new_nm %in% names(scen_full)) {
@@ -708,23 +663,16 @@ run_pipeline_both_from_inputs <- function(inputs,
       }
     }
 
-    # If q_eff was absent historically, keep it absent; otherwise future gets rebuilt values.
     if ("q_eff" %in% names(scen_full)) {
       n_sf <- nrow(scen_full)
       q_eff_new_vec <- if ("q_eff_new" %in% names(scen_full)) .safe_num(scen_full$q_eff_new) else rep(NA_real_, n_sf)
       q_eff_old_vec <- if ("q_eff" %in% names(scen_full)) .safe_num(scen_full$q_eff) else rep(NA_real_, n_sf)
       scen_full$q_eff <- dplyr::coalesce(q_eff_new_vec, q_eff_old_vec)
     }
-    
-    # Rebuild logic:
-    # 1. We take the BAPC benchmark incidence from the base object (inertial trend, no scenarios)
-    # 2. We take the Scenario Incidence from the current fit (includes prevalence impact)
-    # 3. We rebuild mortality using these two distinct info levels.
-    
+
     inc_bapc_rates_all <- base_sex$inc_fit_bapc$rates_all_full %>%
       dplyr::select(sex, age, period, rate_hat)
-    
-    # Validation: Ensure BAPC incidence is available
+
     if (is.null(inc_bapc_rates_all) || nrow(inc_bapc_rates_all) == 0) {
       .bapc_verbose("[.rebuild_one_sex] Warning: BAPC benchmark incidence not found. Falling back to freeze incidence for decomposition line.")
       inc_bapc_rates_all <- base_full %>% dplyr::select(sex, age, period, rate_hat)
@@ -743,7 +691,7 @@ run_pipeline_both_from_inputs <- function(inputs,
       "rate_from_lp_over_E","rate_from_lp_over_E_times_offset","rate_blend_geom","rate_blend_geom_times_offset",
       "rate_blend_arith","rate_blend_logmid","rate_hat","rate_lwr","rate_upr"
     )
-    
+
     for (nm in replace_cols) {
       new_nm <- paste0(nm, "_new")
       if (new_nm %in% names(scen_full)) {
@@ -765,11 +713,11 @@ run_pipeline_both_from_inputs <- function(inputs,
     for (col in stock_diag_cols) {
       col_scen <- paste0(col, "_scen")
       if (col_scen %in% names(zf_rebuilt)) {
-        # target_col already exists in zf_rebuilt (from the base object)
+
         zf_rebuilt[[col]] <- dplyr::coalesce(.safe_num(zf_rebuilt[[col_scen]]), .safe_num(zf_rebuilt[[col]]))
       }
     }
-    
+
     zf_rebuilt <- zf_rebuilt %>%
       dplyr::select(dplyr::any_of(c("sex", "age", "period", "cohort", "q_eff", "z_prev",
                                     "p_cur", "delta_p_cur", "quit_flow", "p_never", "p_former_total",
@@ -791,24 +739,15 @@ run_pipeline_both_from_inputs <- function(inputs,
     scen_sex$diag$scenario_build_benchmark <- "freeze"
     scen_sex$diag$scenario_name <- as.character(prev_cfg_scen$scenario %||% NA_character_)
 
-    # 2. Get scenario offsets (Full and NoP)
-    # Mortality Offset Calculation
-    # mort_data_cond: Uses Scenario Incidence (I|P) + Scenario Prevalence (P_scen)
-    # mort_data_noP: Uses BAPC benchmark incidence (I) + base prevalence (P_base)
-    
-    # Setup join keys for mortality
     key_candidates_m <- c("sex", "age", "period", "cohort")
     join_keys_m <- intersect(key_candidates_m, names(scen_full))
 
-    # Template for Informed Scenario (M | I_scen | P_scen)
     mort_template_scen <- .prep_mort_template_attach(base_sex$mort_anchor_data_cond) %>%
       dplyr::left_join(
         scen_full %>% dplyr::select(dplyr::all_of(join_keys_m), mort_offset_epi = offset_prev_rr),
         by = join_keys_m
       )
 
-    # Template for Uninformed Scenario (M | I_scen | P_base) 
-    # Note: Even if I is informed by P, we want to see the effect of NOT informing M about the P-delta.
     mort_template_noP <- .prep_mort_template_attach(base_sex$mort_anchor_data_cond) %>%
       dplyr::left_join(
         base_full %>% dplyr::select(dplyr::all_of(join_keys_m), mort_offset_epi = offset_prev_rr),
@@ -822,7 +761,7 @@ run_pipeline_both_from_inputs <- function(inputs,
       cause_id = cause_id_cur,
       sex_sel = sex_sel
     )
-    
+
     mort_data_noP <- attach_external_mortality_offset(
       mort_all = mort_template_noP,
       inc_rates_all = inc_bapc_rates_all,
@@ -831,8 +770,7 @@ run_pipeline_both_from_inputs <- function(inputs,
       sex_sel = sex_sel
     )
     pred_base <- tibble::as_tibble(base_sex$mort_anchor_pred_detail)
-    
-    # Recover keys in pred_base and mort_data_cond if missing
+
     pred_base <- recover_demographic_keys(pred_base)
     mort_data_cond <- recover_demographic_keys(mort_data_cond)
 
@@ -847,25 +785,23 @@ run_pipeline_both_from_inputs <- function(inputs,
 
     n_pred <- nrow(pred_s)
     offset_joined <- if ("offset_total" %in% names(pred_s)) .safe_num(pred_s$offset_total) else rep(NA_real_, n_pred)
-    # SAFE JOIN APPROACH: Use suffixes to distinguish base from new
+
     pred_s <- pred_base %>%
       dplyr::left_join(
-        mort_data_cond %>% 
+        mort_data_cond %>%
           dplyr::mutate(offset_total_new = .safe_num(log_mort_ext) + .safe_num(mort_anchor_tech_offset)) %>%
           dplyr::select(dplyr::all_of(join_keys_m), offset_total_new),
         by = join_keys_m
       ) %>%
       dplyr::mutate(
-        # Delta approach
+
         .off_delta = .safe_num(offset_total_new) - .safe_num(offset_total),
         .off_ratio = exp(dplyr::coalesce(.off_delta, 0)),
-        
-        # Apply change to baseline estimates
+
         mu_hat = mu_hat * .off_ratio,
         mu_lwr = mu_lwr * .off_ratio,
         mu_upr = mu_upr * .off_ratio,
-        
-        # Update current offset for future consistency
+
         offset_total = offset_total_new
       ) %>%
       dplyr::select(-.off_delta, -.off_ratio, -offset_total_new)
@@ -873,8 +809,7 @@ run_pipeline_both_from_inputs <- function(inputs,
     scen_sex$annual_anchor <- summarise_annual_prediction(pred_s)
     scen_sex$annual_anchor_raw <- scen_sex$annual_anchor
     scen_sex$mort_anchor_pred_detail <- pred_s
-    
-    # PRESERVE BENCHMARKS: Copy directly from base to ensure absolute consistency
+
     scen_sex$annual_bapc <- base_sex$annual_bapc
     scen_sex$annual_anchor_noP <- base_sex$annual_anchor_noP
     scen_sex$inc_annual_bapc <- base_sex$inc_annual_bapc
@@ -890,12 +825,6 @@ run_pipeline_both_from_inputs <- function(inputs,
 
   list(res_base = res_base, res_scen = res_scen)
 }
-
-
-
-# =============================================================
-# Freeze-benchmark reconstruction path (active replication strategy)
-# =============================================================
 
 .rebuild_scenario_freeze_benchmark <- function(res_base,
                                                inputs,

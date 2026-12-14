@@ -1,9 +1,5 @@
-# =============================================================
-# Runtime setup for project execution
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
-# Make user-level R libraries visible across R 4.x patch/minor versions.
-# R.version$minor is "5.3" for R 4.5.3, so do not test it as "4.5".
 .candidate_user_libs <- unique(c(
   Sys.getenv("BAPC_R_LIB", unset = ""),
   Sys.getenv("R_LIBS_USER", unset = ""),
@@ -19,8 +15,6 @@ if (!exists("project_root")) {
   project_root <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
 }
 
-# Prefer a project-local package library when present. This keeps replication
-# dependencies out of Dropbox and out of system-level R folders.
 .r_minor <- paste(R.version$major, strsplit(R.version$minor, ".", fixed = TRUE)[[1]][1], sep = ".")
 .project_lib_roots <- unique(c(
   file.path(project_root, ".Rlib"),
@@ -32,9 +26,6 @@ if (length(.project_libs)) {
   .libPaths(unique(c(.project_libs, .libPaths())))
 }
 
-# 0) Configuration and Paths
-# =============================================================
-
 default_results <- file.path(project_root, "results")
 results_override <- Sys.getenv("BAPC_RESULTS_DIR", unset = "")
 if (!nzchar(results_override)) {
@@ -43,7 +34,7 @@ if (!nzchar(results_override)) {
 
 inla_tmp_override <- Sys.getenv("BAPC_INLA_TMPDIR", unset = "")
 if (!nzchar(inla_tmp_override)) {
-  inla_tmp_override <- getOption("BAPC_INLA_TMPDIR", "C:/tmp_inla")
+  inla_tmp_override <- getOption("BAPC_INLA_TMPDIR", file.path(tempdir(), "sbapc"))
 }
 
 BAPC_PATHS <- list(
@@ -53,24 +44,18 @@ BAPC_PATHS <- list(
   inla_tmp     = inla_tmp_override
 )
 
-# Only the truly project-local folders live inside the project.
-# INLA tmp is external on purpose.
 invisible(lapply(
   unname(BAPC_PATHS[c("runtime", "results")]),
   dir.create, recursive = TRUE, showWarnings = FALSE
 ))
 dir.create(BAPC_PATHS$inla_tmp, recursive = TRUE, showWarnings = FALSE)
 
-# Force all temp-related paths away from Dropbox before loading INLA.
 Sys.setenv(
   INLA_TMPDIR = BAPC_PATHS$inla_tmp,
   TMPDIR      = BAPC_PATHS$inla_tmp,
   TMP         = BAPC_PATHS$inla_tmp,
   TEMP        = BAPC_PATHS$inla_tmp
 )
-
-# 1) Packages and options
-# =============================================================
 
 required_pkgs <- c(
   "sn","dplyr","tidyr","readr","tibble","purrr","forecast","urca","tseries",
@@ -95,23 +80,12 @@ suppressPackageStartupMessages({
   library(INLA); library(stringi)
 })
 
-# ---------------------------
-# GLOBAL INLA CONFIGURATION
-# ---------------------------
-# Setting this here ensures every script uses the thread-safe shared tmp.
 options(INLA.tmpdir = BAPC_PATHS$inla_tmp)
 INLA::inla.setOption(working.directory = BAPC_PATHS$inla_tmp)
 
-# Avoid multi-threading issues in parallel workers.
 INLA::inla.setOption(num.threads = 1L)
 Sys.setenv(OMP_NUM_THREADS = "1")
 
-# 2) Real-data path defaults
-# =============================================================
-# Simulation replication is self-contained and does not require empirical
-# Uruguay files. Empirical replication uses analysis-ready inputs in the public
-# repository by default. Alternatively, set the BAPC_PATH_* environment
-# variables or R options before sourcing this file.
 .repo_root <- normalizePath(file.path(project_root, ".."), winslash = "/", mustWork = FALSE)
 .public_data_dir <- file.path(.repo_root, "data", "analysis_ready")
 if (is.null(getOption("BAPC_PATH_MORT_CSV"))) {

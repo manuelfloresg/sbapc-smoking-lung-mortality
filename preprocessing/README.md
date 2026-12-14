@@ -1,0 +1,3 @@
+# Input reconstruction
+
+`prepare_uruguay_data.R` reconstructs annual incidence from included registry totals and population, conserves source blocks and open-age totals before rounding, prepares the 2016 temporal split, and writes numerical audits. Source registry blocks are separated before interpolation and calibration for the holdout exercise. `verify_data.R` checks dimensions, keys, finite/nonnegative counts, temporal support, cause-sex pairs, open-group conservation and included input hashes. Neither script fits a statistical model. Effective source and fitting windows differ and are documented in `data/metadata/data_provenance.json`.

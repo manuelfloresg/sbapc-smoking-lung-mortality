@@ -1,0 +1,7 @@
+"artifact","generator","generator_hash","config","run_id","md5"
+"output/figures/section5/fig_uruguay_lung_mortality_by_sex.pdf","scripts/publish_conditional_bands.R","md5:00ae24dccd26d977507aa7b5d4b5cf01","configs/conditional_bands.json","conditional_bands","85eeaf8e25884042d377620f962d3f47"
+"output/figures/section5/fig_uruguay_lung_mortality_by_sex.png","scripts/publish_conditional_bands.R","md5:00ae24dccd26d977507aa7b5d4b5cf01","configs/conditional_bands.json","conditional_bands","4474205a6b52cf131844107570c74ec6"
+"output/figures/section5/fig_uruguay_lung_mortality_by_sex.svg","scripts/publish_conditional_bands.R","md5:00ae24dccd26d977507aa7b5d4b5cf01","configs/conditional_bands.json","conditional_bands","22135cc2414eb4c3cc47bf642aed3e72"
+"output/supporting/section5/fig_uruguay_lung_mortality_by_sex_data.csv","scripts/publish_conditional_bands.R","md5:00ae24dccd26d977507aa7b5d4b5cf01","configs/conditional_bands.json","conditional_bands","53bb637506a5d3d9d2befc3eac77e87e"
+"output/tables/conditional_bands/joint_annual_summaries.csv","scripts/publish_conditional_bands.R","md5:00ae24dccd26d977507aa7b5d4b5cf01","configs/conditional_bands.json","conditional_bands","56091e5bfae0e8931b4e0e0520c899df"
+"output/tables/analysis/all_sites_policy_projections.csv","scripts/publish_conditional_bands.R","md5:00ae24dccd26d977507aa7b5d4b5cf01","configs/conditional_bands.json","conditional_bands","371e821a4282067712714a7702717675"

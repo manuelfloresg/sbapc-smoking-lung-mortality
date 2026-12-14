@@ -1,45 +1,9 @@
-# Data Availability and Reproducibility Notes
+# Data availability and scope
 
-## Included Data
+Included are aggregate Uruguay smoking survey cells, single-age demographic denominators, processed mortality inputs, source-grouped incidence/mortality totals, reconstruction checks, temporal-split inputs, and fixed synthetic simulation summaries. The analysis files preserve source variable names and cancer-category labels, including Spanish labels where these are data values.
 
-The repository includes analysis-ready, non-identifiable datasets under:
+Individual survey microdata, clinical or death records and institutional source workbooks are not distributed. Access to these source materials remains subject to the originating institutions' conditions. The MIT software license does not override third-party data conditions.
 
-```text
-data/analysis_ready/
-```
+Population covers 1950-2070 and supplied ages 0-100. The terminal age category's exact 100+ coverage is not independently established. Incidence source totals cover 2002-2021; endpoint years and ages 85-89 involve documented imputations. Single-age mortality is PCLM-disaggregated and must be distinguished from source-grouped assessment counts. Mortality aggregates retain neighboring-year imputations for 1973 and 2011.
 
-The required empirical inputs are documented in:
-
-```text
-data/metadata/uruguay_inputs_required.csv
-```
-
-These inputs reproduce the empirical Uruguay application. The smoking
-prevalence input is included as aggregate binomial cells rather than individual
-survey records.
-
-## Non-Redistributed Raw Source Files
-
-Raw source files obtained directly from Uruguayan institutions are not
-redistributed. This includes, as applicable, raw tabulations or files received
-from:
-
-- the Ministry of Public Health;
-- the National Cancer Registry;
-- other institutional providers of cancer incidence, mortality, population, or
-  survey microdata.
-
-## Fixed External Inputs
-
-The empirical pipeline uses fixed external transmission inputs, including
-incidence relative risks, risk-reversal schedules, and post-diagnosis mortality
-probabilities. These are documented in the code and in the appendix outputs.
-The external-input sensitivity analysis is deterministic and should not be
-interpreted as posterior uncertainty.
-
-## Uncertainty Labels
-
-Simulation figures report empirical percentile ranges across simulation
-replications. Uruguay mortality figures report approximate 95 percent credible
-intervals for expected annual deaths derived from INLA marginal summaries.
-External-input sensitivity figures report deterministic sensitivity envelopes.
+The replication workflow uses the supplied aggregate files directly; source workbooks are not needed to execute it. The scientific provenance and limitations are in `data/metadata/data_provenance.json`. Seed-level simulation files contain synthetic numerical results and no participant records.

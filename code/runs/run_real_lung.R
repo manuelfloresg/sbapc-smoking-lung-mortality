@@ -1,7 +1,4 @@
-# =============================================================
-# Run empirical pipeline for lung cancer only
-# Same estimation architecture; distinct scenario set lives in config only
-# =============================================================
+# Replication implementation. Effective settings are supplied by configs/.
 
 `%||%` <- function(x, y) if (is.null(x)) y else x
 source(file.path(dirname(sys.frame(1)$ofile %||% getwd()), "_source_all.R"))

@@ -1,77 +1,10 @@
-# Local R libraries and generated outputs
-.Rlib/
-results/
-runtime/
-
-# Project generated outputs, caches, and diagnostics
-code/results/
+run_outputs/
 code/runtime/
-code/diag_prev_simulated.csv
-code/dump_inla_err.rda
-code/scratch/
-
-# R session state
+code/results/
+test_outputs/
 .Rhistory
 .RData
-.Ruserdata/
 .Rproj.user/
-
-# Temporary files
-tmp/
-temp/
-logs/
-*.tmp
 *.log
-
-# Local/private data sources. Public replication data should live under
-# data/analysis_ready/ or data/metadata/ and be added intentionally.
-data/raw/
-data/private/
-data/restricted/
-data/source/
-data/scratch/
-**/raw_data/
-**/raw_data_*/
-
-# Common non-redistributable or heavy data/intermediate formats
-*.rds
-*.RDS
 *.rda
-*.Rda
 *.RData
-*.dta
-*.sav
-*.xlsx
-*.xls
-*.parquet
-*.feather
-*.fst
-*.sqlite
-*.db
-*.zip
-*.7z
-*.rar
-*.tar
-*.gz
-
-# Secrets and local environment overrides
-.env
-.env.*
-*.pem
-*.key
-*.token
-secrets/
-credentials/
-
-# Keep public replication metadata and lightweight products trackable.
-!data/
-!data/analysis_ready/
-!data/analysis_ready/README.md
-!data/analysis_ready/uruguay_mortality_smooth_cancer.csv
-!data/analysis_ready/uruguay_population_1950_2070.dta
-!data/analysis_ready/uruguay_smoking_prevalence_aggregated.csv
-!data/analysis_ready/uruguay_incidence_smooth_1998_2022.csv
-!data/metadata/
-!data/metadata/**
-!output/
-!output/**

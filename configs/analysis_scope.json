@@ -1,0 +1,27 @@
+{
+  "method": "Sequential plug-in P-to-I-to-M transmission",
+  "empirical_bands": "Approximate pointwise 95% posterior intervals for expected annual mortality from joint conditional mortality-layer draws, aggregated within each sample before taking quantiles.",
+  "upstream_uncertainty_propagated": false,
+  "joint_aggregate_posterior_intervals": true,
+  "future_process_innovations": false,
+  "future_Poisson_count_variation": false,
+  "fixed_external_inputs": [
+    "relative risks",
+    "risk-reversion schedules",
+    "post-diagnosis mortality schedules",
+    "population"
+  ],
+  "policy_origin": 2022,
+  "first_scenario_year": 2023,
+  "quit": "Current-smoking prevalence is zero from 2023; former-smoker risk memory persists.",
+  "scenario_differences": "Point contrasts, without probability or significance statements from the level ribbons.",
+  "simulation_evidence": "200 supplied seed-level results per design; regenerate products without new simulation fitting.",
+  "conditional_band_run_id": "conditional_bands",
+  "conditional_band_source_run_id": "application",
+  "conditional_band_aggregation": "Sum ages within each mortality draw; combine sites and sexes using independent conditional fitted posteriors; fixed upstream offsets do not contribute uncertainty or covariance.",
+  "conditional_band_points": "Original plug-in point summaries are preserved; they need not equal sampled posterior means or medians.",
+  "conditional_band_extrapolation": "Reconstruct the declared future age/period/cohort and trend rules from joint historical parameter draws; do not introduce future latent random-walk innovations.",
+  "conditional_band_probabilities": "Pointwise posterior probabilities under the conditional model; no simultaneous or repeated-sampling coverage claim.",
+  "interval_coverage_validated": false,
+  "multisite_figure": "Point-only stacked areas; joint aggregate intervals are supplied as numerical outputs."
+}

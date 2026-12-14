@@ -1,0 +1,3 @@
+mode,cause_sex_pairs,age_min,age_max,rows,registry_last_year,year_start,year_end,INLA_estimation,max_abs_open85_conservation_error
+full,17,0,89,38250,2021,1998,2022,FALSE,5.684341886080802e-14
+training2016,17,0,89,29070,2016,1998,2016,FALSE,5.684341886080802e-14

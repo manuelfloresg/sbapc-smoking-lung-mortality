@@ -1,0 +1,919 @@
+cause_id,label,site_label,period,deaths,scenario,scenario_label,source,common_endogenous_year
+lung,Lung,Lung,1998,1186.1769066036902,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,1999,1120.8135760759517,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2000,1162.2729706043456,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2001,1187.355960258553,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2002,1185.1147325829343,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2003,1201.9531312537101,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2004,1117.731297341154,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2005,1169.1662453195809,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2006,1155.9981818147307,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2007,1179.621409368563,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2008,1234.0182159288615,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2009,1230.2231587434328,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2010,1239.7561295543683,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2011,1210.0751035419503,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2012,1180.3323313509018,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2013,1238.476560304813,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2014,1323.9605674318336,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2015,1311.9959704264643,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2016,1310.5387460341633,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2017,1263.7434959075172,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2018,1336.6130911174537,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2019,1401.6940010852154,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2020,1321.1832962233575,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2021,1246.449906903686,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2022,1260.8982441441615,freeze,Frozen at 2022,Observed,2048
+lung,Lung,Lung,2023,1280.2459819214237,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2024,1275.8879679449815,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2025,1271.456628153178,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2026,1267.283932384243,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2027,1263.9717539478336,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2028,1261.4195531835271,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2029,1258.89589415702,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2030,1256.4504807604862,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2031,1254.5377997347139,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2032,1252.9566090014682,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2033,1251.441442209626,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2034,1249.6458168010388,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2035,1247.7981744751335,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2036,1246.547056305376,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2037,1246.0491628632703,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2038,1246.3410381518393,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2039,1247.5326441844945,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2040,1249.6830500963715,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2041,1252.7703395817157,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2042,1256.6021050185286,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2043,1261.0247319246187,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2044,1265.7672799805814,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2045,1270.4812680038842,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2046,1275.3505219939493,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2047,1280.7005221624822,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,2048,1286.666860382017,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,1998,452.0541615587075,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,1999,441.0877724132819,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2000,421.5497971505747,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2001,461.22080401957646,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2002,427.51860886323607,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2003,392.46122664669883,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2004,400.1713786576511,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2005,378.1666631964497,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2006,384.63064057476186,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2007,446.78030662554136,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2008,351.5033188611839,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2009,378.0869075671628,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2010,394.84671967936526,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2011,405.689490663214,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2012,416.68907540174115,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2013,419.70581220343206,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2014,398.8372553238616,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2015,388.62373120487956,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2016,389.4365442531363,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2017,338.12930674058384,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2018,379.17710910246933,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2019,360.42616519481936,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2020,314.6787855462129,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2021,371.4207776854023,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2022,332.72945052088966,freeze,Frozen at 2022,Observed,2048
+stomach,Stomach,Stomach,2023,331.5764675834207,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2024,333.8309133128563,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2025,337.25920227748884,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2026,341.40148363818787,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2027,346.24898874477776,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2028,351.63641501896177,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2029,356.79994648847924,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2030,361.9313574370434,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2031,367.5589913709705,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2032,373.5941500191751,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2033,379.87875766410826,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2034,386.1232207601588,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2035,392.27624498610965,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2036,398.5100370782592,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2037,404.8998422422668,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2038,411.56217352561555,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2039,418.2264890201506,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2040,424.74448124031596,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2041,431.3104103668365,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2042,437.76646745777657,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2043,444.1807532631466,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2044,450.4530387428897,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2045,456.3465365043779,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2046,461.93576178038387,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2047,467.31138156961,freeze,Frozen at 2022,Projected,2048
+stomach,Stomach,Stomach,2048,472.3697052817934,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,1998,360.4921987022261,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,1999,377.4539957682777,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2000,391.1544727127121,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2001,378.7651290320231,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2002,425.9665053734476,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2003,402.1702608466778,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2004,405.67143432472204,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2005,400.23353259271437,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2006,407.66870510083197,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2007,407.77010715625505,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2008,451.0089681311648,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2009,465.0271371083376,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2010,464.4299545203929,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2011,476.46613325500914,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2012,488.8858163270693,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2013,522.4822031113752,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2014,542.0183088675341,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2015,566.8630014174189,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2016,595.2004032685284,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2017,546.151592480787,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2018,560.1976113016586,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2019,601.7297166337637,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2020,641.0107648945686,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2021,616.870071565823,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2022,596.3743074582937,freeze,Frozen at 2022,Observed,2048
+pancreas,Pancreas,Pancreas,2023,614.1689216017924,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2024,620.1858781404314,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2025,625.8186253519061,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2026,631.3348984439187,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2027,637.2471661037239,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2028,644.3982892121539,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2029,651.0478711744427,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2030,656.9665021304386,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2031,663.7570403242288,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2032,670.8510347690732,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2033,678.3786215227668,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2034,686.1035454660848,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2035,693.9118006830741,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2036,702.142049667321,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2037,710.8252389538509,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2038,719.7320527805898,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2039,728.9107468597404,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2040,738.3698672694474,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2041,748.0360859424817,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2042,757.6638599840447,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2043,767.1467857524092,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2044,776.3429862637049,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2045,785.0859884859066,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2046,793.6839682877414,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2047,802.3495209460025,freeze,Frozen at 2022,Projected,2048
+pancreas,Pancreas,Pancreas,2048,810.9118552163311,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,1998,207.8826621032545,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,1999,209.05744105701237,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2000,216.97353023678392,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2001,204.0893853242672,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2002,193.363468821268,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2003,181.0296455324792,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2004,192.03426827276243,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2005,189.00932947354244,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2006,207.08725510913555,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2007,190.3531260979977,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2008,215.1023938995396,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2009,214.83113861048815,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2010,189.032036894464,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2011,197.36163002667766,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2012,205.68368757570204,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2013,213.80720157947832,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2014,210.00190786467738,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2015,190.75938132572173,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2016,220.09916631914794,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2017,230.81466551167279,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2018,220.14266157046157,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2019,221.0566430039899,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2020,253.9992277982305,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2021,237.03343018071976,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2022,228.0718367609341,freeze,Frozen at 2022,Observed,2048
+bladder,Bladder,Bladder,2023,229.05230244688306,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2024,231.3554070740554,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2025,234.23234383361597,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2026,237.5162017005427,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2027,241.3285426651476,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2028,245.70148114196598,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2029,250.09708226273153,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2030,254.35130147630412,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2031,258.8835087841594,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2032,263.66513437863915,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2033,268.51016818643507,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2034,273.33881920520247,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2035,278.2485509865571,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2036,283.54282140371936,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2037,289.29633979543473,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2038,295.37025288948604,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2039,301.79026373513625,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2040,308.5036817785067,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2041,315.3838666574685,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2042,322.21991057823436,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2043,328.7276674766233,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2044,334.62840290834424,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2045,339.58626131039136,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2046,343.61873807430266,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2047,346.85148864593725,freeze,Frozen at 2022,Projected,2048
+bladder,Bladder,Bladder,2048,349.2168682555765,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,1998,130.9226340863249,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,1999,113.90493030216753,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2000,133.36078489048253,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2001,123.34104914329691,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2002,125.88268581727897,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2003,135.040382671695,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2004,150.76353469815734,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2005,138.8391047897447,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2006,117.74511748926645,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2007,137.5538549328497,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2008,135.75222393813098,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2009,127.33636882147613,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2010,109.14004249484734,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2011,111.00713340376436,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2012,112.89849725668896,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2013,123.82452445903124,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2014,125.09827092773025,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2015,135.1652304367608,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2016,144.40917779734727,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2017,108.01025835843235,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2018,125.75620720928258,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2019,131.82269112542997,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2020,130.01872270284903,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2021,138.72337742156833,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2022,127.07658986924679,freeze,Frozen at 2022,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2023,122.27835946109536,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2024,121.33679067405095,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2025,120.66312122492837,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2026,120.27770072392228,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2027,120.1627149375183,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2028,120.22742235937292,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2029,120.38576595562365,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2030,120.62371378060323,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2031,121.02568695124621,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2032,121.65192101596946,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2033,122.42634721838039,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2034,123.28061364235941,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2035,124.2527671655578,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2036,125.4314629190383,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2037,126.79930584068333,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2038,128.26724192695025,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2039,129.8194841893983,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2040,131.43039096003284,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2041,133.09073995813696,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2042,134.7810453386233,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2043,136.50267604632046,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2044,138.21140348179065,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2045,139.83393221753627,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2046,141.45140586658684,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2047,143.12335707609725,freeze,Frozen at 2022,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2048,144.84369820588927,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,1998,271.0358589934451,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,1999,296.99855638690906,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2000,293.9259795443989,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2001,249.9779377640711,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2002,262.8818128044037,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2003,275.64287396591004,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2004,281.05327847913657,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2005,258.00937410162794,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2006,242.99181604241363,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2007,264.7972819346856,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2008,226.08014462667734,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2009,229.48786941089432,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2010,214.96845022863687,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2011,233.70557154087808,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2012,252.3929336382849,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2013,210.04814618454756,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2014,191.06067356015012,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2015,228.96432091099658,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2016,247.81891538675472,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2017,190.96734936076453,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2018,202.81150486706758,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2019,222.7572545670489,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2020,205.86212345586318,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2021,178.99887439118197,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2022,200.0564894370924,freeze,Frozen at 2022,Observed,2048
+esophagus,Esophagus,Esophagus,2023,191.92933409657505,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2024,191.09962982965664,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2025,190.6400380475093,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2026,190.5161931749012,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2027,190.70397488159836,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2028,191.12440244310682,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2029,191.56959977357127,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2030,192.04682078768496,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2031,192.7025304634443,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2032,193.51085620327112,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2033,194.33376286548736,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2034,195.0438972764644,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2035,195.66203446594972,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2036,196.3282259979748,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2037,197.01925970431083,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2038,197.62069202609769,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2039,198.1403301118744,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2040,198.5699207544522,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2041,198.87671975751675,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2042,199.00125193723895,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2043,198.88931211274397,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2044,198.42951826579716,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2045,197.5254214383192,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2046,196.33926864840527,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2047,195.08223606136193,freeze,Frozen at 2022,Projected,2048
+esophagus,Esophagus,Esophagus,2048,193.82992412058323,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,1998,185.07368598438643,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,1999,188.9891084390058,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2000,189.6712754263613,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2001,177.8345967097338,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2002,186.36262657311403,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2003,205.99874822176588,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2004,197.8378772829547,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2005,212.04610845559694,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2006,170.30442671798218,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2007,208.89485039588058,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2008,188.3501229081458,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2009,216.35396595043449,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2010,207.51709971431265,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2011,206.86150249236508,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2012,206.16076313702348,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2013,219.97488551072564,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2014,235.6496809110273,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2015,233.80276754429553,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2016,295.06579403237197,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2017,216.0294685012274,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2018,247.91536143923213,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2019,259.8879933663122,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2020,264.15194998396146,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2021,256.0240646990998,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2022,225.79376768557876,freeze,Frozen at 2022,Observed,2048
+kidney,Kidney,Kidney,2023,241.14326948122783,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2024,242.82270140735025,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2025,244.39320698021274,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2026,245.8880452902937,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2027,247.59007697571315,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2028,249.46433939911003,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2029,251.11913476626083,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2030,252.67820512410577,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2031,254.50650451558457,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2032,256.5931556825644,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2033,258.76378967974665,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2034,260.85042774739395,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2035,262.8242442789536,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2036,264.8474569934731,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2037,266.9365954373325,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2038,269.0745722846257,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2039,271.18759186543406,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2040,273.2602982178587,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2041,275.4364357878622,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2042,277.6154758856782,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2043,279.78713819674385,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2044,281.85988272123063,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2045,283.6650722329412,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2046,285.34430306304864,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2047,287.0778534647412,freeze,Frozen at 2022,Projected,2048
+kidney,Kidney,Kidney,2048,288.8930884700429,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,1998,136.4160950438064,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,1999,118.05518177541592,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2000,103.10940413189955,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2001,124.12765623026404,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2002,124.07294333359516,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2003,119.08424524454149,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2004,130.0568571872334,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2005,119.40079754183803,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2006,121.00701803452765,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2007,122.86905383469173,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2008,114.88763009278847,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2009,101.0908442102504,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2010,106.85701817229975,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2011,108.92085458594082,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2012,111.09589446977405,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2013,107.09268189203316,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2014,118.04715643728626,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2015,99.05828324922192,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2016,120.07185054908406,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2017,85.10893192575078,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2018,110.11184144970899,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2019,124.00575033906398,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2020,103.12004148652485,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2021,88.10668124953096,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2022,74.87244739243624,freeze,Frozen at 2022,Observed,2048
+larynx,Larynx,Larynx,2023,79.32459007158849,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2024,78.44994999441023,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2025,77.79047696758401,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2026,77.36872549473424,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2027,77.21980021649722,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2028,77.37079252436288,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2029,77.68915146249536,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2030,78.15449062992082,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2031,78.77291847844768,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2032,79.51078188049223,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2033,80.25091753113566,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2034,80.8784561508657,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2035,81.34081656084767,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2036,81.665721817052,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2037,81.88742807142617,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2038,82.02483648782282,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2039,82.07909257074925,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2040,82.07690262925738,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2041,82.09113919293533,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2042,82.14865451824852,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2043,82.29077307733323,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2044,82.55540550814187,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2045,82.93362810160994,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2046,83.4997750072369,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2047,84.27870256640227,freeze,Frozen at 2022,Projected,2048
+larynx,Larynx,Larynx,2048,85.28147331945783,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,1998,100.28498972922938,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,1999,80.0136847382981,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2000,86.10802358907794,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2001,95.28623645843874,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2002,99.00518608992094,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2003,99.08272988837045,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2004,77.75576699206802,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2005,101.2990203507329,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2006,96.71035527937713,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2007,93.86817415259793,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2008,99.408856588241,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2009,74.87665416066528,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2010,77.89286050106985,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2011,76.80132734587801,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2012,75.73556170785031,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2013,90.78256686882604,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2014,87.00290280984349,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2015,80.40286644166024,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2016,78.80082807993381,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2017,89.76579381381728,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2018,72.00338260488286,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2019,93.41073940067135,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2020,104.19910390584323,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2021,105.70255647234526,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2022,93.73108545487872,freeze,Frozen at 2022,Observed,2048
+cervix,Cervix,Cervix,2023,92.33103404255864,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2024,92.7706187834909,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2025,93.35714623228093,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2026,94.06699039763947,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2027,94.89880400060686,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2028,95.81366536225563,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2029,96.74125510649857,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2030,97.66813279903545,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2031,98.615213522408,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2032,99.56478140187758,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2033,100.49735153641285,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2034,101.40480593312034,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2035,102.29198895635649,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2036,103.18049215554572,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2037,104.06333124972683,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2038,104.91813164723138,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2039,105.75266213482016,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2040,106.56564023484464,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2041,107.35788499613419,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2042,108.12765319697985,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2043,108.86060139736685,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2044,109.54039224664602,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2045,110.14973258318497,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2046,110.70768721263288,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2047,111.24603012858239,freeze,Frozen at 2022,Projected,2048
+cervix,Cervix,Cervix,2048,111.77948193790034,freeze,Frozen at 2022,Projected,2048
+lung,Lung,Lung,1998,1186.1769066036902,quit,Quit,Observed,2048
+lung,Lung,Lung,1999,1120.8135760759517,quit,Quit,Observed,2048
+lung,Lung,Lung,2000,1162.2729706043456,quit,Quit,Observed,2048
+lung,Lung,Lung,2001,1187.355960258553,quit,Quit,Observed,2048
+lung,Lung,Lung,2002,1185.1147325829343,quit,Quit,Observed,2048
+lung,Lung,Lung,2003,1201.9531312537101,quit,Quit,Observed,2048
+lung,Lung,Lung,2004,1117.731297341154,quit,Quit,Observed,2048
+lung,Lung,Lung,2005,1169.1662453195809,quit,Quit,Observed,2048
+lung,Lung,Lung,2006,1155.9981818147307,quit,Quit,Observed,2048
+lung,Lung,Lung,2007,1179.621409368563,quit,Quit,Observed,2048
+lung,Lung,Lung,2008,1234.0182159288615,quit,Quit,Observed,2048
+lung,Lung,Lung,2009,1230.2231587434328,quit,Quit,Observed,2048
+lung,Lung,Lung,2010,1239.7561295543683,quit,Quit,Observed,2048
+lung,Lung,Lung,2011,1210.0751035419503,quit,Quit,Observed,2048
+lung,Lung,Lung,2012,1180.3323313509018,quit,Quit,Observed,2048
+lung,Lung,Lung,2013,1238.476560304813,quit,Quit,Observed,2048
+lung,Lung,Lung,2014,1323.9605674318336,quit,Quit,Observed,2048
+lung,Lung,Lung,2015,1311.9959704264643,quit,Quit,Observed,2048
+lung,Lung,Lung,2016,1310.5387460341633,quit,Quit,Observed,2048
+lung,Lung,Lung,2017,1263.7434959075172,quit,Quit,Observed,2048
+lung,Lung,Lung,2018,1336.6130911174537,quit,Quit,Observed,2048
+lung,Lung,Lung,2019,1401.6940010852154,quit,Quit,Observed,2048
+lung,Lung,Lung,2020,1321.1832962233575,quit,Quit,Observed,2048
+lung,Lung,Lung,2021,1246.449906903686,quit,Quit,Observed,2048
+lung,Lung,Lung,2022,1260.8982441441615,quit,Quit,Observed,2048
+lung,Lung,Lung,2023,1279.964815700301,quit,Quit,Projected,2048
+lung,Lung,Lung,2024,1231.9922445904226,quit,Quit,Projected,2048
+lung,Lung,Lung,2025,1161.9723961468844,quit,Quit,Projected,2048
+lung,Lung,Lung,2026,1110.0373844833175,quit,Quit,Projected,2048
+lung,Lung,Lung,2027,1058.323176302035,quit,Quit,Projected,2048
+lung,Lung,Lung,2028,1008.3586740382234,quit,Quit,Projected,2048
+lung,Lung,Lung,2029,963.0960593530631,quit,Quit,Projected,2048
+lung,Lung,Lung,2030,924.2850632405425,quit,Quit,Projected,2048
+lung,Lung,Lung,2031,886.9071311735886,quit,Quit,Projected,2048
+lung,Lung,Lung,2032,850.1582316147837,quit,Quit,Projected,2048
+lung,Lung,Lung,2033,813.208502199215,quit,Quit,Projected,2048
+lung,Lung,Lung,2034,781.3377549392051,quit,Quit,Projected,2048
+lung,Lung,Lung,2035,755.5825647011229,quit,Quit,Projected,2048
+lung,Lung,Lung,2036,731.7347549929639,quit,Quit,Projected,2048
+lung,Lung,Lung,2037,709.1147470887129,quit,Quit,Projected,2048
+lung,Lung,Lung,2038,687.0229604887688,quit,Quit,Projected,2048
+lung,Lung,Lung,2039,667.2085262036541,quit,Quit,Projected,2048
+lung,Lung,Lung,2040,649.861095687145,quit,Quit,Projected,2048
+lung,Lung,Lung,2041,633.3603630480673,quit,Quit,Projected,2048
+lung,Lung,Lung,2042,617.3408481885771,quit,Quit,Projected,2048
+lung,Lung,Lung,2043,601.4530312365921,quit,Quit,Projected,2048
+lung,Lung,Lung,2044,588.0264874505256,quit,Quit,Projected,2048
+lung,Lung,Lung,2045,577.188359044103,quit,Quit,Projected,2048
+lung,Lung,Lung,2046,566.9228139187203,quit,Quit,Projected,2048
+lung,Lung,Lung,2047,557.1611957374738,quit,Quit,Projected,2048
+lung,Lung,Lung,2048,547.7285907534257,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,1998,452.0541615587075,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,1999,441.0877724132819,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2000,421.5497971505747,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2001,461.22080401957646,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2002,427.51860886323607,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2003,392.46122664669883,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2004,400.1713786576511,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2005,378.1666631964497,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2006,384.63064057476186,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2007,446.78030662554136,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2008,351.5033188611839,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2009,378.0869075671628,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2010,394.84671967936526,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2011,405.689490663214,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2012,416.68907540174115,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2013,419.70581220343206,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2014,398.8372553238616,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2015,388.62373120487956,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2016,389.4365442531363,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2017,338.12930674058384,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2018,379.17710910246933,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2019,360.42616519481936,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2020,314.6787855462129,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2021,371.4207776854023,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2022,332.72945052088966,quit,Quit,Observed,2048
+stomach,Stomach,Stomach,2023,331.566922588123,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2024,333.5418168774289,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2025,336.3595129965231,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2026,339.7461901429069,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2027,343.7275435089722,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2028,348.173829922146,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2029,352.3325595219038,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2030,356.40705443354346,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2031,360.92296947969334,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2032,365.78804089949807,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2033,370.84358291700215,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2034,375.8316649684633,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2035,380.7074927530592,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2036,385.613589805737,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2037,390.6178711104877,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2038,395.8318838326298,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2039,400.9765895283142,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2040,405.910912667843,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2041,410.8305757372601,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2042,415.58213628651447,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2043,415.1817828873408,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2044,413.6945533372208,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2045,415.95820252452654,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2046,418.79816864021757,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2047,422.25394874392055,quit,Quit,Projected,2048
+stomach,Stomach,Stomach,2048,425.72590022570614,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,1998,360.4921987022261,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,1999,377.4539957682777,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2000,391.1544727127121,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2001,378.7651290320231,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2002,425.9665053734476,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2003,402.1702608466778,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2004,405.67143432472204,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2005,400.23353259271437,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2006,407.66870510083197,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2007,407.77010715625505,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2008,451.0089681311648,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2009,465.0271371083376,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2010,464.4299545203929,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2011,476.46613325500914,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2012,488.8858163270693,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2013,522.4822031113752,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2014,542.0183088675341,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2015,566.8630014174189,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2016,595.2004032685284,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2017,546.151592480787,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2018,560.1976113016586,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2019,601.7297166337637,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2020,641.0107648945686,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2021,616.870071565823,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2022,596.3743074582937,quit,Quit,Observed,2048
+pancreas,Pancreas,Pancreas,2023,614.115721781768,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2024,618.6324433806569,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2025,621.1088973910392,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2026,622.91335123173,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2027,624.6944746510716,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2028,627.4372461020214,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2029,629.435938579094,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2030,630.4977638867397,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2031,632.2188464607482,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2032,634.0198321665231,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2033,616.6906615549807,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2034,597.4229730350228,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2035,595.3167458507994,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2036,595.92646259049,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2037,599.1441188373868,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2038,603.0955948209154,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2039,607.7792469499379,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2040,612.603387089664,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2041,617.5102882329661,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2042,622.2780505270846,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2043,626.8146758418595,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2044,632.3189526861418,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2045,638.8634773305146,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2046,645.6445483798299,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2047,652.7055406584226,quit,Quit,Projected,2048
+pancreas,Pancreas,Pancreas,2048,659.7588620447599,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,1998,207.8826621032545,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,1999,209.05744105701237,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2000,216.97353023678392,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2001,204.0893853242672,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2002,193.363468821268,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2003,181.0296455324792,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2004,192.03426827276243,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2005,189.00932947354244,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2006,207.08725510913555,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2007,190.3531260979977,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2008,215.1023938995396,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2009,214.83113861048815,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2010,189.032036894464,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2011,197.36163002667766,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2012,205.68368757570204,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2013,213.80720157947832,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2014,210.00190786467738,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2015,190.75938132572173,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2016,220.09916631914794,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2017,230.81466551167279,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2018,220.14266157046157,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2019,221.0566430039899,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2020,253.9992277982305,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2021,237.03343018071976,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2022,228.0718367609341,quit,Quit,Observed,2048
+bladder,Bladder,Bladder,2023,229.04522037176113,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2024,230.79281717242006,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2025,232.3408704238962,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2026,233.83267747979465,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2027,235.45878100017737,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2028,237.54842908919724,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2029,239.75160591488776,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2030,241.8772871468713,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2031,244.30853182550314,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2032,246.97644230732368,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2033,244.9790461979081,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2034,241.460340496303,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2035,241.4694052692026,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2036,242.87204143938186,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2037,245.70912560571884,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2038,249.69056624518413,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2039,254.77441114688892,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2040,260.08167181286103,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2041,265.50194748665047,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2042,270.8509505797009,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2043,275.87581334562014,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2044,280.33042669824374,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2045,283.91237978088463,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2046,286.6212168132116,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2047,288.561356784911,quit,Quit,Projected,2048
+bladder,Bladder,Bladder,2048,289.6725957205521,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,1998,130.9226340863249,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,1999,113.90493030216753,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2000,133.36078489048253,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2001,123.34104914329691,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2002,125.88268581727897,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2003,135.040382671695,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2004,150.76353469815734,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2005,138.8391047897447,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2006,117.74511748926645,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2007,137.5538549328497,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2008,135.75222393813098,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2009,127.33636882147613,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2010,109.14004249484734,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2011,111.00713340376436,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2012,112.89849725668896,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2013,123.82452445903124,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2014,125.09827092773025,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2015,135.1652304367608,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2016,144.40917779734727,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2017,108.01025835843235,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2018,125.75620720928258,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2019,131.82269112542997,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2020,130.01872270284903,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2021,138.72337742156833,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2022,127.07658986924679,quit,Quit,Observed,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2023,122.26490993355853,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2024,119.06519093146746,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2025,113.08559316880638,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2026,106.8525947169519,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2027,101.15846625115012,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2028,95.64451936363088,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2029,90.96039379128192,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2030,87.38706811673057,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2031,84.42628654827482,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2032,81.85209801959411,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2033,79.20719570739803,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2034,76.25779298271661,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2035,73.10978123454828,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2036,69.87126940359963,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2037,66.56319930608451,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2038,63.65078918913966,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2039,61.91973940450415,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2040,61.24824992266622,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2041,61.171239488544394,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2042,61.47351600519118,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2043,61.984980842377,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2044,62.55158044738251,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2045,63.05636596166222,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2046,63.54302906797424,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2047,64.0519396354904,quit,Quit,Projected,2048
+oralphar,Oral cavity and pharynx,Oropharynx,2048,64.58572515491575,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,1998,271.0358589934451,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,1999,296.99855638690906,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2000,293.9259795443989,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2001,249.9779377640711,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2002,262.8818128044037,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2003,275.64287396591004,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2004,281.05327847913657,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2005,258.00937410162794,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2006,242.99181604241363,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2007,264.7972819346856,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2008,226.08014462667734,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2009,229.48786941089432,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2010,214.96845022863687,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2011,233.70557154087808,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2012,252.3929336382849,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2013,210.04814618454756,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2014,191.06067356015012,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2015,228.96432091099658,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2016,247.81891538675472,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2017,190.96734936076453,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2018,202.81150486706758,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2019,222.7572545670489,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2020,205.86212345586318,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2021,178.99887439118197,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2022,200.0564894370924,quit,Quit,Observed,2048
+esophagus,Esophagus,Esophagus,2023,191.90866980727986,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2024,188.19033602797157,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2025,181.3214375477359,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2026,173.39756664643244,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2027,164.82692926874094,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2028,155.97503381563538,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2029,148.65330843596738,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2030,143.4263884802243,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2031,138.98859327535703,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2032,135.0065950872746,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2033,131.06825236684176,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2034,128.16153997121606,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2035,126.50027752097571,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2036,125.30325957231119,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2037,124.35967943435818,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2038,123.40585432867753,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2039,122.39811568831345,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2040,121.28279188282917,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2041,120.0383151550584,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2042,118.6260317001969,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2043,117.01389182616123,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2044,115.3885030909118,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2045,113.73898233162701,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2046,111.97079543105431,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2047,110.19172379032833,quit,Quit,Projected,2048
+esophagus,Esophagus,Esophagus,2048,108.42076455699792,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,1998,185.07368598438643,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,1999,188.9891084390058,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2000,189.6712754263613,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2001,177.8345967097338,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2002,186.36262657311403,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2003,205.99874822176588,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2004,197.8378772829547,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2005,212.04610845559694,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2006,170.30442671798218,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2007,208.89485039588058,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2008,188.3501229081458,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2009,216.35396595043449,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2010,207.51709971431265,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2011,206.86150249236508,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2012,206.16076313702348,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2013,219.97488551072564,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2014,235.6496809110273,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2015,233.80276754429553,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2016,295.06579403237197,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2017,216.0294685012274,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2018,247.91536143923213,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2019,259.8879933663122,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2020,264.15194998396146,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2021,256.0240646990998,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2022,225.79376768557876,quit,Quit,Observed,2048
+kidney,Kidney,Kidney,2023,241.13647312583416,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2024,242.4095364751232,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2025,243.0558282566524,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2026,243.38379457301397,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2027,243.705172709703,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2028,244.01790316141154,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2029,243.98993610868337,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2030,243.80870098535584,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2031,243.83500081240982,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2032,244.05134545874967,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2033,244.60021593307354,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2034,245.41603066012618,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2035,246.24672302174037,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2036,247.22273290593176,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2037,248.33045091686915,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2038,249.51171787156065,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2039,250.63650987914195,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2040,251.6881087956848,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2041,252.8110731622726,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2042,253.90762562503807,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2043,252.42998162285727,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2044,250.21413223308502,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2045,249.74413277399688,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2046,249.42968558588277,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2047,249.43783508691243,quit,Quit,Projected,2048
+kidney,Kidney,Kidney,2048,249.9431584133562,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,1998,136.4160950438064,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,1999,118.05518177541592,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2000,103.10940413189955,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2001,124.12765623026404,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2002,124.07294333359516,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2003,119.08424524454149,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2004,130.0568571872334,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2005,119.40079754183803,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2006,121.00701803452765,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2007,122.86905383469173,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2008,114.88763009278847,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2009,101.0908442102504,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2010,106.85701817229975,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2011,108.92085458594082,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2012,111.09589446977405,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2013,107.09268189203316,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2014,118.04715643728626,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2015,99.05828324922192,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2016,120.07185054908406,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2017,85.10893192575078,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2018,110.11184144970899,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2019,124.00575033906398,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2020,103.12004148652485,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2021,88.10668124953096,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2022,74.87244739243624,quit,Quit,Observed,2048
+larynx,Larynx,Larynx,2023,79.31860819753273,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2024,78.4273054487726,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2025,77.74015900132663,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2026,76.80889185260597,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2027,75.38614419541723,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2028,73.67221063454177,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2029,71.64293575726303,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2030,69.39417806985031,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2031,67.03553323961268,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2032,64.6458002573863,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2033,62.35909758720766,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2034,60.21975782798222,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2035,58.10354406932535,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2036,55.99049512524813,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2037,53.860178411048736,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2038,51.6976013546506,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2039,49.44696533919793,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2040,47.13077723748259,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2041,44.81511303430764,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2042,42.51637257415608,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2043,39.70145748400875,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2044,37.05087681280726,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2045,35.332713295416205,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2046,34.26406029541445,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2047,33.75138292475083,quit,Quit,Projected,2048
+larynx,Larynx,Larynx,2048,33.69094678765388,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,1998,100.28498972922938,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,1999,80.0136847382981,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2000,86.10802358907794,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2001,95.28623645843874,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2002,99.00518608992094,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2003,99.08272988837045,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2004,77.75576699206802,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2005,101.2990203507329,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2006,96.71035527937713,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2007,93.86817415259793,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2008,99.408856588241,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2009,74.87665416066528,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2010,77.89286050106985,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2011,76.80132734587801,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2012,75.73556170785031,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2013,90.78256686882604,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2014,87.00290280984349,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2015,80.40286644166024,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2016,78.80082807993381,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2017,89.76579381381728,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2018,72.00338260488286,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2019,93.41073940067135,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2020,104.19910390584323,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2021,105.70255647234526,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2022,93.73108545487872,quit,Quit,Observed,2048
+cervix,Cervix,Cervix,2023,92.31785045744516,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2024,92.34124309086846,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2025,91.9055841068039,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2026,91.1709481334749,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2027,90.24380785431627,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2028,89.61489474521304,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2029,89.51435738344256,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2030,89.8102807242102,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2031,90.41122053199317,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2032,91.17832170483656,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2033,91.80077538431816,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2034,92.29260279947691,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2035,92.87837835438188,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2036,93.53145894235598,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2037,94.24772709214069,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2038,94.98209420865535,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2039,95.74316463256534,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2040,96.48552513895832,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2041,97.20991816404805,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2042,97.9146934593131,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2043,98.5863027809107,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2044,99.20932067931938,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2045,99.7672149455827,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2046,100.27808584235999,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2047,100.77232616974882,quit,Quit,Projected,2048
+cervix,Cervix,Cervix,2048,101.26445058004094,quit,Quit,Projected,2048

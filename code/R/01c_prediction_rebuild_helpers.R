@@ -1,4 +1,5 @@
-# Common helpers for rebuilding prediction details consistently
+# Replication implementation. Effective settings are supplied by configs/.
+
 safe_offset_numeric <- function(x) {
   dplyr::coalesce(as.numeric(x), 0)
 }
@@ -29,13 +30,11 @@ build_anchor_prediction_detail <- function(data_df, lp_df, sex_sel) {
       eta_lp_hat = as.numeric(lp_df$mean),
       eta_lp_lwr = as.numeric(lp_df$`0.025quant`),
       eta_lp_upr = as.numeric(lp_df$`0.975quant`),
-      # FIX:
-      # tratar SIEMPRE el predictor lineal como predictor total y recuperar
-      # el residual restando offset_total tanto en histórico como en futuro.
+
       eta_resid_hat = eta_lp_hat - offset_total,
       eta_resid_lwr = eta_lp_lwr - offset_total,
       eta_resid_upr = eta_lp_upr - offset_total,
-      mu_hat_legacy = exp(eta_lp_hat),
+      mu_hat_lp = exp(eta_lp_hat),
       mu_hat = exp(eta_resid_hat + offset_total),
       mu_lwr = pmax(0, exp(eta_resid_lwr + offset_total)),
       mu_upr = pmax(0, exp(eta_resid_upr + offset_total)),

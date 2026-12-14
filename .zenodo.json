@@ -1,0 +1,22 @@
+{
+  "title": "A sequential Bayesian age-period-cohort framework for cancer projections under smoking scenarios",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Flores, Manuel"
+    }
+  ],
+  "version": "1.1.0",
+  "license": "mit",
+  "description": "Replication software, aggregate analysis inputs and manuscript products for sequential smoking-scenario cancer projections. Includes nine cancer sites, cohort-reference comparisons, retrospective point-forecast assessment, and joint mortality-stage posterior intervals conditional on fixed upstream estimates, external inputs, population and extrapolation rules. Configurations, numerical provenance and generators cover the manuscript figures and tables. Three simulation designs are represented by supplied results for 200 seeds per design; the default workflow regenerates their reported figures and tables. Simulation fitting is available separately. The MIT license applies to code; source-data conditions and exclusions are specified in DATA_AVAILABILITY.md.",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "Bayesian age-period-cohort models",
+    "smoking",
+    "cancer projections",
+    "conditional uncertainty",
+    "reproducible research",
+    "Uruguay"
+  ]
+}
